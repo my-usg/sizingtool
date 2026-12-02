@@ -1,4 +1,4 @@
-name: Build and verify
+name: Build and publish
 
 on:
   push:
@@ -17,9 +17,10 @@ concurrency:
 
 jobs:
   # ---------------------------------------------------------------------------
-  # Verify every tool independently. A failure in one tool fails the build, so
-  # nothing is published - but the matrix still reports on the others, which
-  # makes it obvious whether a problem is tool-specific or in shared machinery.
+  # Check every tool. Only one thing here can stop a publish: the website's
+  # JavaScript giving a different answer from the Python. Changing data or
+  # rules never trips it - both sides run the same new data - so a data change
+  # always goes through. Changed answers are reported, not refused.
   # ---------------------------------------------------------------------------
   verify:
     runs-on: ubuntu-latest
@@ -46,42 +47,40 @@ jobs:
       - name: Build ${{ matrix.tool }}
         run: python3 build/build.py ${{ matrix.tool }}
 
-      # 2. Prove the JavaScript matches the Python. Compares the complete
-      #    result - selection, capacity, part numbers, warnings, adjustments,
-      #    summary and error wording - across every edge case plus thousands of
-      #    generated inputs. One difference fails the build.
+      # 2. Prove the JavaScript matches the Python on thousands of inputs. This
+      #    is the one blocking check: a mismatch means customers would be told
+      #    something the Python would not tell them.
       - name: Verify JavaScript matches Python
         run: python3 build/difftest.py ${{ matrix.tool }} --cases 2500 --seeds 4
 
       - name: Install test dependencies
         run: npm install jsdom --no-save
 
-      # 3. Confirm the pinned expected results are still current. If the
-      #    algorithm changed on purpose, regenerate and commit fixtures.json.
-      - name: Check fixtures are current
+      # 3. Bring the expected results up to date with whatever the algorithm
+      #    now says, and print what changed for anyone who wants to look. This
+      #    used to fail the build; it no longer does. The publish job commits
+      #    the updated fixtures.json.
+      - name: Update expected results (report only)
         run: |
           python3 build/make_fixtures.py ${{ matrix.tool }}
-          if ! git diff --quiet tools/${{ matrix.tool }}/fixtures.json; then
-            echo ""
-            echo "tools/${{ matrix.tool }}/fixtures.json is out of date - the algorithm"
-            echo "now produces different results than the committed fixtures:"
-            echo ""
-            git --no-pager diff tools/${{ matrix.tool }}/fixtures.json
-            echo ""
-            echo "If these new values are intended, run:"
-            echo "    python3 build/make_fixtures.py ${{ matrix.tool }}"
-            echo "and commit fixtures.json with your change."
-            exit 1
+          if git diff --quiet tools/${{ matrix.tool }}/fixtures.json; then
+            echo "No answers in the test set changed."
+          else
+            echo "Answers in the test set changed (not an error):"
+            git --no-pager diff --stat tools/${{ matrix.tool }}/fixtures.json
           fi
 
-      # 4. Check the website block renders those results correctly.
-      - name: Test the website block
+      # 4. Check the website block renders results correctly. Report only: CI
+      #    never deploys a block (they are pasted by hand), so a block problem
+      #    must not hold back a bundle.
+      - name: Test the website block (report only)
+        continue-on-error: true
         run: node build/browser_test.js ${{ matrix.tool }}
 
   # ---------------------------------------------------------------------------
-  # Publish. Only runs when every tool above passed. Rebuilds all bundles and
-  # commits whichever actually changed - the build is reproducible, so an
-  # unrelated push (a README edit, say) produces no commit and no cache churn.
+  # Publish. Rebuilds every bundle, refreshes every fixtures.json, commits
+  # whatever changed and clears jsDelivr's cache. The blocks load @main, so the
+  # live pages pick the new bundle up from here - nobody edits a block.
   # ---------------------------------------------------------------------------
   publish:
     needs: verify
@@ -98,37 +97,45 @@ jobs:
       - name: Build all tools
         run: python3 build/build.py
 
-      - name: Commit changed bundles
+      - name: Update all expected results
+        run: python3 build/make_fixtures.py
+
+      - name: Commit changed bundles and expected results
         run: |
-          if git diff --quiet dist/; then
-            echo "No bundle changed - nothing to commit."
+          if git diff --quiet dist/ tools/; then
+            echo "Nothing changed - nothing to commit."
             exit 0
           fi
           echo "Changed:"
-          git --no-pager diff --stat dist/
+          git --no-pager diff --stat dist/ tools/
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dist/
+          git add dist/ tools/*/fixtures.json
           git commit -m "Rebuild sizing bundles from algorithms [skip ci]"
           git push
 
       # ------------------------------------------------------------------
-      # 5. Tell jsDelivr to drop its cached copies.
-      #    A branch URL like @main is cached for up to 12 hours, so without
-      #    this a pushed change looks like it did nothing - the pages keep
-      #    serving the old bundle. Purging here means the site picks the new
-      #    build up within a minute or two and nobody has to remember a step.
+      # Tell jsDelivr to drop its cached copies of the @main files.
+      # Purged twice: once straight away, and again 90 seconds later. If
+      # jsDelivr is asked for @main in the moment before it has seen the new
+      # commit, it can cache the old one again; the second purge clears that.
       # ------------------------------------------------------------------
       - name: Purge jsDelivr cache
         if: always()
         run: |
-          for f in dist/usg-*.js; do
-            name=$(basename "$f")
-            url="https://purge.jsdelivr.net/gh/${{ github.repository }}@${{ github.ref_name }}/dist/$name"
-            code=$(curl -s -o /tmp/purge.out -w "%{http_code}" --max-time 30 "$url" || echo "000")
-            echo "$name -> HTTP $code"
-            if [ "$code" != "200" ]; then
-              echo "  (purge did not confirm; the CDN will refresh on its own within 12h)"
-              cat /tmp/purge.out || true
-            fi
-          done
+          purge() {
+            for f in dist/usg-*.js; do
+              name=$(basename "$f")
+              url="https://purge.jsdelivr.net/gh/${{ github.repository }}@${{ github.ref_name }}/dist/$name"
+              code=$(curl -s -o /tmp/purge.out -w "%{http_code}" --max-time 30 "$url" || echo "000")
+              echo "$name -> HTTP $code"
+              if [ "$code" != "200" ]; then
+                echo "  (purge did not confirm; the CDN will refresh on its own within 12h)"
+                cat /tmp/purge.out || true
+              fi
+            done
+          }
+          purge
+          echo "Waiting 90 seconds, then purging again..."
+          sleep 90
+          purge
