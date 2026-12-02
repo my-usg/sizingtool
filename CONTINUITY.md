@@ -3,7 +3,7 @@
 Everything a new person (or a future me) needs to pick this up. Written to be
 read top to bottom once, then used as reference.
 
-Last updated 9 November 2026, against `VERSION` 1.1.0.
+Last updated 2 December 2026, against `VERSION` 1.1.0.
 
 ---
 
@@ -33,7 +33,7 @@ tools/<tool>/algorithm.py        the Python you edit  (source of truth)
       ▼
 dist/usg-<tool>.js               generated bundle, committed to the repo
       │
-      │  served by jsDelivr from GitHub, at a pinned commit (section 3)
+      │  served by jsDelivr from GitHub, at @main (section 3)
       ▼
 tools/<tool>/block.html          pasted into the Concrete page; loads the
                                  bundle with a <script src> and renders results
@@ -54,90 +54,77 @@ Nearly every "I made the change but nothing happened" moment traces to this.
 
 | What you changed | Where it lives | How it reaches the site |
 | --- | --- | --- |
-| `algorithm.py`, `wrapper.js` — sizing results, validation messages, unit conversion, **and everything in the PDF's Inputs table** | `dist/usg-*.js`, served by jsDelivr | push, wait for CI, **re-pin the blocks to the new commit**, paste them |
+| `algorithm.py`, `wrapper.js` — sizing results, validation messages, unit conversion, **and everything in the PDF's Inputs table** | `dist/usg-*.js`, served by jsDelivr | **push** — CI rebuilds and publishes, and the pages pick it up within minutes. No block is touched |
 | `block.html` — page markup, styling, PDF layout, page copy, form fields | the pasted block | re-paste the block; instant |
 
-### The blocks load a pinned commit, not `@main`
+### The blocks load `@main` — a push goes live on its own
 
-Each block loads its bundle from a **specific commit**:
+Each block loads its bundle from the `main` branch:
 
 ```
-https://cdn.jsdelivr.net/gh/my-usg/sizingtool@<commit>/dist/usg-<tool>.js
+https://cdn.jsdelivr.net/gh/my-usg/sizingtool@main/dist/usg-<tool>.js
 ```
 
-The commit each block uses today is in section 5.
+Nobody edits or re-pastes a block to release an algorithm change. (From
+October to December 2026 the blocks were pinned to a commit hash instead, which
+meant editing the hash in every block and re-pasting it on every release. That
+was dropped on 2 December 2026.)
 
-They used to load `@main`. That was abandoned after a release where GitHub had
-the new bundle, CI was green, the purge links had been opened — and jsDelivr
-still served the old bundle for hours, because it caches which commit "main"
-points to separately from the files themselves. A commit-pinned address can
-never be stale: that commit's files never change. The cost is one edit per
-release.
+**What happens when you push** a change to `algorithm.py`, `wrapper.js` or
+`VERSION`:
 
-**Every change to a bundle needs the blocks updated and re-pasted.** Pushing
-and a green CI run put the new bundle on GitHub; nothing reaches a customer
-until the block's script address points at a commit that contains it.
+1. CI builds each tool and runs the translation check (`difftest.py`). That is
+   the **only** thing that can stop a release, and a data or rule change never
+   trips it: it runs the website's JavaScript and the Python on the same new
+   data and fails only if they disagree, which would mean the site telling
+   customers something the Python would not.
+2. CI regenerates every `fixtures.json` and prints which answers in the test
+   set changed — in the Actions log, under **"Update expected results"**. This
+   is a report, not a gate (it used to fail the build).
+3. CI commits the rebuilt `dist/` and fixtures as **"Rebuild sizing bundles
+   from algorithms [skip ci]"**, then purges jsDelivr's cache twice, 90 seconds
+   apart.
+4. A few minutes after the run goes green the pages serve the new bundle.
+   Check with `USGSizing.versions` (below) against section 5.
 
-**The release routine**, for anything that changes a bundle (`algorithm.py`,
-`wrapper.js`, `VERSION`):
+**The trade-off.** Any push to `main` reaches customers within minutes, with
+nothing in between but the translation check. A mistyped capacity goes live as
+fast as a fix does. So after an algorithm push, read the "Update expected
+results" step in the Actions log and make sure the changed answers are the ones
+you meant. To undo a change, revert it and push.
 
-1. **Push, and wait for the Actions run to go green.**
-2. **Find the commit CI made.** When a bundle changes, CI commits the rebuilt
-   `dist/` itself, a few minutes after your push, as **"Rebuild sizing bundles
-   from algorithms [skip ci]"**. *That* commit is the one to pin — your own
-   commit still holds the old `dist/`, so pinning it changes nothing. Copy its
-   short 7-character hash from the repo's commit list. No rebuild commit means
-   no bundle changed, or Actions lacks write permission (section 14).
-3. **See which tools it changed.** Open the rebuild commit on GitHub: its
-   changed-files list names exactly the `dist/usg-*.js` files that moved, and
-   those are the blocks that must be re-pinned. Note each one's new hashes —
-   open `https://raw.githubusercontent.com/my-usg/sizingtool/<hash>/dist/usg-<tool>.js`
-   and search for `sources:`.
-4. **Edit the pin.** In each affected `tools/<tool>/block.html`, change only the
-   hash in the script line near the top (about line 21):
+**If a page still shows the old hash** a few minutes after a green run:
 
-   ```html
-   <script src="https://cdn.jsdelivr.net/gh/my-usg/sizingtool@OLDHASH/dist/usg-<tool>.js"></script>
-   ```
+1. Hard-refresh (Ctrl+Shift+R), or open the page in a private window — the
+   browser may be holding its own copy.
+2. In the Actions run, confirm the **publish** job ran and committed. It is
+   skipped when any "verify" job fails.
+3. Open the purge link for that bundle, **on its own**:
+   `https://purge.jsdelivr.net/gh/my-usg/sizingtool@main/dist/usg-<tool>.js`
+4. Failing all that, jsDelivr refreshes `@main` by itself within 12 hours.
 
-   The tool name and path stay as they are. On GitHub, open the file, press the
-   pencil, change the seven characters, commit. From a clone, one command does
-   them all:
+If `@main` ever proves unreliable in practice, the fix is to serve `dist/` from
+GitHub Pages (enable Pages for the repo and add `https://my-usg.github.io` to
+the site's `script-src`) — not to go back to pinning.
 
-   ```
-   sed -i 's#sizingtool@OLDHASH/#sizingtool@NEWHASH/#' tools/*/block.html
-   ```
+**Freezing a page on purpose.** Put a commit hash in place of `main` in a
+block's script address and that page stays on that commit's bundle until the
+address is changed back. Useful for an emergency rollback without touching the
+repo; easy to forget, so note it in section 5 if you do it.
 
-   Re-pinning a block whose bundle did not change is harmless — it loads a
-   byte-identical file — and keeps every block on one hash, but it is not
-   required. Section 5 records each block's pin either way.
-5. **Paste** each updated block into its Concrete page, replacing the old one,
-   and publish.
-6. **Check the console** on each page (below). `sources` must show the new
-   value; the old one means the paste did not take or the wrong hash went in.
-7. **Commit the blocks and section 5**, so the repo shows what is live. That
-   commit changes no bundle, so CI adds no rebuild commit after it — and the
-   block ends up pointing at a commit older than the one it sits in. That is
-   expected; there is no need to re-pin to it.
-
-**CI does not check the pin.** The browser test swaps each block's jsDelivr
-script for the local `dist/` file, so a block pinned to the wrong commit, or to
-a typo, passes every test. Step 6 is the only check.
-
-**Purging does not move a pinned page.** The purge links and CI's purge step
-clear `@main` addresses. A pinned page asks for `@<hash>`, whose files never
-change, so no purge can bring it forward — only a new pin can. On 9 November
-2026 two clean purges and a refresh still showed the
-October bundle, because the block was pinned to `a822d31`. If a page shows an
-old hash after a release, look at the pin before anything else.
+**Pull before you commit from a local copy.** CI commits `dist/` and fixtures
+back to `main` after every algorithm push, so a local copy goes stale. A stale
+`dist/` or `fixtures.json` is harmless now — CI rebuilds both from the
+algorithms — but an old `algorithm.py` uploaded over a newer one undoes the
+newer change.
 
 **Order matters when a release changes both a block and its bundle.** The
-block goes live the moment it is pasted; its bundle only when the pin moves.
-Pasted against the old bundle, a new block can be actively wrong — the IRV
-default (section 6) made the form send 0, which the old algorithm read as "no
-IRV can pass", so every IRV request fell back to a monitor until the bundle
+block goes live the moment it is pasted; the bundle a few minutes after the
+push. Pasted against the old bundle, a new block can be actively wrong — the
+IRV default (section 6) made the form send 0, which the old algorithm read as
+"no IRV can pass", so every IRV request fell back to a monitor until the bundle
 caught up. The same would have happened with the MAIP units, read as psi. So:
-push, re-pin, *then* paste.
+push, confirm the new `sources` hash is live, *then* paste.
 
 ### Checking what a live page is running
 
@@ -159,7 +146,8 @@ change — a validation message, a unit conversion, a summary line — moves
 `sources` and leaves `algorithm` alone, so check `sources` against section 5.
 
 The address of the bundle actually loaded is in the page source (search for
-`sizingtool@`) or the Network tab; the seven characters after `@` are the pin.
+`sizingtool@`) or the Network tab. It should read `@main`; anything else is a
+frozen page (above).
 
 ---
 
@@ -186,7 +174,7 @@ build/
 └─ browser_test.js           drives a block in a headless browser
 
 dist/usg-<tool>.js          generated bundles - PUBLISHED via jsDelivr
-.github/workflows/build.yml  build, verify, commit dist, purge the CDN
+.github/workflows/build.yml  build, check, commit dist + fixtures, purge the CDN
 README.md, DEPLOYING.md, VERSION
 ```
 
@@ -194,25 +182,24 @@ README.md, DEPLOYING.md, VERSION
 
 ## 5. The eight tools
 
-| Tool | Page | Bundle | `algorithm` | `sources` | Block pinned to |
-| --- | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `ab4ee3ccf0ac` | `6d78d64eba68` | `7ccdaff` |
-| model-046 | `…/model-046` | `usg-model-046.js` | `d929fe2c5c0c` | `6415985e9e0e` | `a822d31` |
-| model-121 | `…/model-121-122` | `usg-model-121.js` | `5dcb0364c49d` | `fcd0af94eaca` | `7ccdaff` |
-| model-143 | `…/model-143` | `usg-model-143.js` | `44b42e7b8685` | `ddccc66697e5` | `a822d31` |
-| model-243 | `…/model-243` | `usg-model-243.js` | `f82dfa029475` | `e9eafe6b88f6` | `a822d31` |
-| model-461 | `…/model-441-461` | `usg-model-461.js` | `88ff4f73f9ed` | `0666de818623` | `a822d31` |
-| model-496 | `…/model-496` | `usg-model-496.js` | `860b588597c6` | `cf51bf643122` | `a822d31` |
-| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `8bf4279e24d0` | `bc6888fe47aa` | `a822d31` |
+| Tool | Page | Bundle | `algorithm` | `sources` |
+| --- | --- | --- | --- | --- |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `08f7d4498b48` | `5e50fa6df261` |
+| model-046 | `…/model-046` | `usg-model-046.js` | `cb860a1ca1ef` | `9a008b9c2b9a` |
+| model-121 | `…/model-121-122` | `usg-model-121.js` | `5dcb0364c49d` | `fcd0af94eaca` |
+| model-143 | `…/model-143` | `usg-model-143.js` | `44b42e7b8685` | `ddccc66697e5` |
+| model-243 | `…/model-243` | `usg-model-243.js` | `f82dfa029475` | `e9eafe6b88f6` |
+| model-461 | `…/model-441-461` | `usg-model-461.js` | `88ff4f73f9ed` | `0666de818623` |
+| model-496 | `…/model-496` | `usg-model-496.js` | `860b588597c6` | `cf51bf643122` |
+| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `8bf4279e24d0` | `bc6888fe47aa` |
 
-Update this table at step 7 of every release. Two pins are in use after the
-9 November 2026 release (the 121 outlet pipe size): the all-models and model-121
-blocks moved to `7ccdaff`, CI's rebuild commit for it, and the other six stayed
-on `a822d31`. Their bundles are byte-identical at both commits, so moving them
-to `7ccdaff` at the next paste is safe and would put every page back on one
-hash. Before that release the all-models and model-121 rows read `5044addece3f`
-/ `e975e0379483` and `1e01c0428b8d` / `dcc9d94c2511`; a page still showing
-either is running the old bundle.
+All eight blocks load `@main`. These are the hashes after the 2 December 2026
+release (new `data046` in both the 046 and all-models copies). Update the table
+whenever a push changes a bundle — CI's rebuild commit lists the files that
+moved, and each one's hashes are near the end of it (search for `sources:`).
+Before that release the 046 and all-models rows read `d929fe2c5c0c` /
+`6415985e9e0e` and `ab4ee3ccf0ac` / `6d78d64eba68`; a page still showing either
+is running the old bundle.
 
 Bundles join a shared `window.USGSizing` namespace rather than replacing it
 (`sizeAllModels`, `sizeModel046`, …), so two tools could coexist on one page.
@@ -257,15 +244,19 @@ another.
    translator does not support (see section 8).
 3. `python3 build/difftest.py <tool>` — must report zero mismatches.
 4. `python3 build/fault_sweep.py <tool>` — should report no new faults.
-5. `python3 build/make_fixtures.py <tool>` — read the diff. **Intended** changes
-   will alter fixtures; confirm the new numbers are right, then commit them.
+5. `python3 build/make_fixtures.py <tool>` — read the diff to see which
+   answers changed and confirm they are the ones you meant. Optional before a
+   push: CI regenerates and commits fixtures itself and prints the same diff.
 6. `node build/browser_test.js <tool>`.
 7. **Run the full `difftest.py` with no tool named**, not just the tool you
    changed. It compares every tool's Python against the bundle committed in
    `dist/`, so it also catches a change somebody else made and never rebuilt —
    that is how a dropped `data496` column was found.
-8. Commit `algorithm.py` **and** `fixtures.json`, push, then follow the release
-   routine in section 3.
+8. Commit `algorithm.py` and push. It goes live on its own (section 3); read
+   the "Update expected results" step in the Actions log once it has run.
+
+Steps 2-7 are good practice, not requirements: CI runs the build and the
+translation check itself, and nothing else can stop a push.
 
 Two copies of the same logic is the normal state here: all-models carries its
 own copy of every family's functions. Change one, change the other, and say
@@ -275,8 +266,7 @@ in the commit which ones.
 
 Edit `tools/<tool>/block.html`, run `node build/browser_test.js <tool>`, then
 re-paste the block. No push required for the site, but push anyway so GitHub
-matches what is live — and **keep the block's existing pin**: a block-only
-change does not move the commit its script loads.
+matches what is live. Leave the script address at `@main`.
 
 jsdom, which the browser test uses, does no layout, so it cannot tell whether
 fields line up or a label wraps. For layout work, render the block in headless
@@ -408,9 +398,11 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   the exact JavaScript the site loads, comparing the **entire** result object:
   every selection field, capacity, part number, warning, adjustment, summary
   line, error message, and every cell of every capacity table. ~10,000 inputs
-  per tool. Any difference fails the build.
+  per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures.json`. 422 checks currently. As
+  checks the rendered page against `fixtures.json`. 430 checks currently. In CI
+  it is **report only**: CI never deploys a block, so a block problem must not
+  hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,
   the account-pricing note and its position, the Items Needed layout and seat
   display names (`ITEMS_LAYOUT` lists the tools held to them — all eight), and
@@ -421,9 +413,11 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   fails.
 * **`build/fault_sweep.py`** walks each tool's input ranges looking for inputs
   the algorithm cannot answer (a spring colour missing from a table, and so on).
-* **`fixtures.json`** pins exact expected output. CI fails if it is stale, which
-  is what stops an accidental algorithm edit from silently changing what
-  customers are told.
+* **`fixtures.json`** pins exact expected output. Since 2 December 2026 CI no
+  longer fails when it is stale: it regenerates it, commits it, and prints the
+  answers that changed in the "Update expected results" step. That keeps data
+  changes from being blocked, but it moves the job of catching an *accidental*
+  change from the build to whoever reads that log.
 
 ### Real bugs the differential test caught
 
@@ -579,7 +573,7 @@ separate copies. The input is pinned as an edge case in both.
 > it; in the results, also delete the two Contact for a Quote lines). Delete
 > `QUOTE_URL` and its note. Set `QUOTE_MODE = false` in the browser test, run
 > it - the full cart checks must pass - then paste the blocks. It is a
-> block-only change, so keep each block's existing pin (section 3). This was
+> block-only change, so no push is needed for it to work (section 3). This was
 > rehearsed when it was switched off: following the notes gives back the
 > original blocks line for line, and the original 422 checks pass.
 >
@@ -686,9 +680,9 @@ price endpoint is same-origin and needs nothing.
 The repository **must stay public** — jsDelivr cannot read a private repo, and
 neither can a visitor's browser.
 
-The purge links and CI's purge step only matter for `@main` addresses. With
-the blocks pinned to a commit (section 3) the purge is irrelevant, and a
-release never waits on jsDelivr's cache.
+CI's purge step is what makes a push show up within minutes: without it
+jsDelivr may keep serving the previous `@main` bundle for up to 12 hours. It
+purges twice, 90 seconds apart (section 3).
 
 ---
 
@@ -810,9 +804,8 @@ Details that were deliberate and are easy to undo by accident:
    numbers.
 4. **Confirm the workflow in GitHub is current.** Runs finish in about 46
    seconds, which is short for eight tools at ~10,000 cases each. Open a run:
-   the current workflow shows eight "verify" jobs and a "publish" job. With the
-   blocks pinned the purge no longer matters, but a workflow that verifies less
-   than it should does.
+   the current workflow shows eight "verify" jobs and a "publish" job, and the
+   publish job waits 90 seconds between its two purges.
 5. **Quantity** is editable for the control line kit only; regulators are fixed
    at 1 each. Add boxes for them if customers should be able to order several.
 6. **Lead time status vocabulary.** The integration guide documents
@@ -874,10 +867,11 @@ Details that were deliberate and are easy to undo by accident:
 
    If USG reads any of these differently, it is a data change to
    `pipe_size121` in **both** `tools/model-121/` and `tools/all-models/`.
-17. **README.md, DEPLOYING.md and the comment above each block's script tag
-   still describe `@main` and the purge** as the way a change goes live, and
-   README shows an `@main` script address. That was true before the pins and
-   now sends a reader down the wrong path. Bring them in line with section 3.
+17. **Watch the first few releases on `@main`** (section 3). The blocks went
+   back to it on 2 December 2026 after an earlier report that `@main` stayed
+   stale for hours after a purge — a report never confirmed, since the stale
+   page seen on 9 November turned out to be pinned. If a page lags more than a
+   few minutes after a green run, move `dist/` to GitHub Pages.
 18. **Pricing and Add to Cart are switched off** (section 10), with Contact for
    a Quote in their place. Turn them back on when Holland is ready; the steps
    are in section 10.
@@ -886,27 +880,23 @@ Details that were deliberate and are easy to undo by accident:
 
 ## 14. Things that bit us, in one list
 
-* **A pushed algorithm change is not live until the blocks are re-pinned and
-  re-pasted.** A green CI run means GitHub has the bundle, not that any page
-  loads it. Check `USGSizing.versions`, and compare `sources` with section 5.
-* **Pin CI's commit, not yours.** Your commit carries the old `dist/`; the
-  rebuilt bundles arrive in the "Rebuild sizing bundles" commit after it.
-* **Purging cannot fix a pinned page.** It only clears `@main` addresses, which
-  the blocks no longer use. On 9 November 2026 the purge "worked" twice and the
-  page still ran October's bundle (section 3).
+* **Pinned blocks froze the site.** From October to December 2026 each block
+  loaded a commit hash, so a pushed change did nothing until the hash was
+  edited and the block re-pasted, and purging could not help. On 9 November two
+  purges "worked" and the page still ran October's bundle. The blocks load
+  `@main` now; a hash in a script address freezes that page (section 3).
+* **Picking the wrong commit to pin** was the other half of that: a commit made
+  from a stale local copy carried the old `dist/`. Pull before committing.
 * When opening purge links, open them **one at a time**. Pasting two together
   makes one long address; jsDelivr reports `finished` for a path that does not
   exist, and neither file is purged.
-* `@main` jsDelivr URLs can serve the old bundle for hours even after a
-  successful purge. The blocks are pinned to a commit for that reason
-  (section 3).
 * **Releasing a block before its bundle.** The IRV field started sending 0
   before the bundle that understands 0 was live, and every IRV request fell
-  back to a monitor. Re-pin first, paste second.
-* **Changing a data table without regenerating fixtures** fails CI, and it is
-  easy to forget because the algorithm builds and difftests cleanly. A green
-  build locally means nothing until `make_fixtures.py` has run and its diff has
-  been read.
+  back to a monitor. Push first, confirm the bundle is live, paste second.
+* **Changing a data table without regenerating fixtures** used to fail CI at
+  "Check fixtures are current" (the 046 data change on 2 December 2026 did).
+  CI now regenerates them itself — but the diff it prints is the only place an
+  unintended change shows up, so read it.
 * **Files with the same name overwrite each other** when attached together —
   every tool's algorithm is `algorithm.py`. Rename before sending files for
   review, or one silently goes missing.

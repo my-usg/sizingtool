@@ -220,12 +220,12 @@ https://cdn.jsdelivr.net/gh/my-usg/sizingtool@COMMIT_SHA/dist/usg-all-models.js
 | Symptom | Cause |
 | --- | --- |
 | "The sizing algorithm could not be loaded" | CSP is missing `cdn.jsdelivr.net`, or the bundle 404s because CI has not committed `dist/` yet. |
-| The site shows old results | The CDN or browser is still holding the old bundle. Check the purge step in the Actions log, then hard-refresh (Ctrl+F5). Confirm with `USGSizing.versions`. |
+| The site shows old results | The CDN or browser is still holding the old bundle. Check the purge step in the Actions log, then hard-refresh (Ctrl+F5). Confirm with `USGSizing.versions`. Also check the block's script address says `@main` - a commit hash there freezes the page. |
 | Build fails at "Commit rebuilt bundle" with a permissions error | Step 3: workflow permissions are read-only. |
 | Build fails with `Unsupported stmt ... at line N` | The Python uses a construct the transpiler does not handle. See the supported subset in the README. |
 | A new tool builds locally but CI ignores it | Its slug is missing from `matrix.tool` in `.github/workflows/build.yml`. |
 | Build fails at "Verify JavaScript matches Python" | The generated JavaScript disagrees with the Python. Do not publish; the log prints the exact input and both results. |
-| Build fails at "Check fixtures are current" | The algorithm now produces different results. If intended, run `python3 build/make_fixtures.py <tool>` and commit. |
+| Build failed at "Check fixtures are current" | An old workflow. That check was removed on 2 December 2026; CI now regenerates fixtures and reports changed answers in "Update expected results" without failing. |
 | Download PDF does nothing | CSP is missing `cdnjs.cloudflare.com`; the tool falls back to a print view. |
 
 ---

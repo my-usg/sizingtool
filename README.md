@@ -342,7 +342,8 @@ rendered page. Check a real download after changing PDF layout.
 | A new **input** the user supplies | A control in `block.html`, a line in its `buildInput()`, and the field in `wrapper.js` + `reference.py`. |
 | Renaming the injected globals, the entry function's signature or return, or `match` dict keys | Update `wrapper.js`, `reference.py` and `tool.json`. |
 
-Intended behaviour changes will fail the fixtures check. That is the point: read
-the diff, confirm the new numbers are what you wanted, run
-`python3 build/make_fixtures.py <tool>`, and commit the updated `fixtures.json`
-alongside your change.
+Behaviour changes no longer fail the build. CI regenerates `fixtures.json`,
+commits it, and prints which answers changed in the "Update expected results"
+step of the Actions log - read it after any algorithm push to confirm the new
+numbers are what you wanted. Only the JavaScript-vs-Python check can stop a
+publish.
