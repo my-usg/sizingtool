@@ -3,7 +3,7 @@
     "Test inputs for this tool.",
     "'edge_cases' feed the differential test (build/difftest.py) alongside",
     "randomised inputs. 'fixtures' are named cases whose exact rendered output",
-    "is pinned in fixtures.json and checked in the browser test.",
+    "is pinned in fixtures_143.json and checked in the browser test.",
     "Add a case here whenever you fix a bug, so it can never come back."
   ],
   "edge_cases": [

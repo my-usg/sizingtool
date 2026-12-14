@@ -7,7 +7,7 @@
 
 For each generated input this runs:
 
-    Python:     tools/<slug>/reference.py  ->  tools/<slug>/algorithm.py
+    Python:     tools/<slug>/reference_<model>.py  ->  tools/<slug>/algorithm_<model>.py
     JavaScript: dist/<output>               (the exact file the website loads)
 
 and compares the ENTIRE result object - selection fields, capacity, part
@@ -16,9 +16,9 @@ difference fails the build, so a mistranslation cannot reach the website.
 
 This covers the whole pipeline, not just the algorithm: unit conversion,
 validation wording and ordering, number formatting and rounding are all
-included, because those live in the tool's wrapper.js and can drift too.
+included, because those live in the tool's wrapper_<model>.js and can drift too.
 
-Generated inputs come from tools/<slug>/scenarios.json ("edge_cases") plus a
+Generated inputs come from tools/<slug>/scenarios_<model>.json ("edge_cases") plus a
 randomiser seeded per run, so every branch of the form is exercised.
 """
 
@@ -33,6 +33,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+
+def tool_file(tool_dir: Path, stem: str, ext: str) -> Path:
+    """A tool's own file, named for its model: tools/model-143/algorithm_143.py,
+    tools/all-models/tool_all-models.json. The suffix is the folder name with
+    any leading "model-" dropped."""
+    suffix = tool_dir.name[len("model-"):] if tool_dir.name.startswith("model-") else tool_dir.name
+    return tool_dir / f"{stem}_{suffix}{ext}"
+
+
+def is_tool(tool_dir: Path) -> bool:
+    return tool_file(tool_dir, "tool", ".json").exists()
+
 import importlib.util  # noqa: E402
 import logging  # noqa: E402
 
@@ -42,9 +54,9 @@ logging.getLogger("usg-sizing").setLevel(logging.CRITICAL)
 
 
 def load_reference(tool_dir: Path):
-    """Import tools/<slug>/reference.py as a module."""
+    """Import tools/<slug>/reference_<model>.py as a module."""
     spec = importlib.util.spec_from_file_location(
-        f"reference_{tool_dir.name.replace('-', '_')}", tool_dir / "reference.py"
+        f"reference_{tool_dir.name.replace('-', '_')}", tool_file(tool_dir, "reference", ".py")
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -57,17 +69,17 @@ def discover(slugs):
         dirs = []
         for slug in slugs:
             d = tools_dir / slug
-            if not (d / "tool.json").exists():
+            if not is_tool(d):
                 sys.exit(f"no such tool: {slug}")
             dirs.append(d)
         return dirs
-    found = sorted(p.parent for p in tools_dir.glob("*/tool.json"))
+    found = sorted(d for d in tools_dir.iterdir() if d.is_dir() and is_tool(d))
     if not found:
         sys.exit("no tools found")
     return found
 
 def random_case(rng: random.Random, spec: dict) -> dict:
-    """Generate one input from the tool's "random" spec in scenarios.json.
+    """Generate one input from the tool's "random" spec in scenarios_<model>.json.
 
     Keeping the spec with the tool (rather than in this file) means each tool
     fuzzes only inputs its own form can actually produce - no 3/8" pipe on a
@@ -121,14 +133,14 @@ def canon(obj) -> str:
 
 
 def check_tool(tool_dir: Path, cases_per_seed: int, seeds: int) -> int:
-    cfg = json.loads((tool_dir / "tool.json").read_text(encoding="utf-8"))
+    cfg = json.loads(tool_file(tool_dir, "tool", ".json").read_text(encoding="utf-8"))
     slug = cfg["slug"]
     bundle = ROOT / "dist" / cfg["output"]
     if not bundle.exists():
         sys.exit(f"{bundle.relative_to(ROOT)} missing - run python3 build/build.py {slug} first")
 
     reference = load_reference(tool_dir)
-    scenarios = json.loads((tool_dir / "scenarios.json").read_text(encoding="utf-8"))
+    scenarios = json.loads(tool_file(tool_dir, "scenarios", ".json").read_text(encoding="utf-8"))
     edge_cases = [s["input"] for s in scenarios["edge_cases"]]
     random_spec = scenarios.get("random", {})
 

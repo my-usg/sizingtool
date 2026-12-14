@@ -6,7 +6,7 @@
     "boundaries (1, 2 and 3 psi outlet, with and without a monitor) and the",
     "min-flow rule, which only this tool and all-models have.",
     "'fixtures' are named cases whose exact rendered output is pinned in",
-    "fixtures.json and checked in the browser test."
+    "fixtures_121.json and checked in the browser test."
   ],
   "edge_cases": [
     {

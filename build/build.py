@@ -4,8 +4,8 @@
     python3 build/build.py                # build every tool
     python3 build/build.py all-models     # build one tool
 
-For each tool it reads tools/<slug>/tool.json, transpiles
-tools/<slug>/algorithm.py to JavaScript, and writes dist/<output>.
+For each tool it reads tools/<slug>/tool_<model>.json, transpiles
+tools/<slug>/algorithm_<model>.py to JavaScript, and writes dist/<output>.
 
 The build is REPRODUCIBLE: identical sources produce a byte-identical bundle.
 No timestamp is embedded, so dist/ only changes when the sources actually
@@ -28,23 +28,35 @@ DIST = ROOT / "dist"
 VERSION_FILE = ROOT / "VERSION"
 
 
+def tool_file(tool_dir: Path, stem: str, ext: str) -> Path:
+    """A tool's own file, named for its model: tools/model-143/algorithm_143.py,
+    tools/all-models/tool_all-models.json. The suffix is the folder name with
+    any leading "model-" dropped."""
+    suffix = tool_dir.name[len("model-"):] if tool_dir.name.startswith("model-") else tool_dir.name
+    return tool_dir / f"{stem}_{suffix}{ext}"
+
+
+def is_tool(tool_dir: Path) -> bool:
+    return tool_file(tool_dir, "tool", ".json").exists()
+
+
 def discover(slugs: list[str] | None) -> list[Path]:
     if slugs:
         dirs = []
         for slug in slugs:
             d = TOOLS_DIR / slug
-            if not (d / "tool.json").exists():
-                sys.exit(f"no such tool: {slug} (expected {d / 'tool.json'})")
+            if not is_tool(d):
+                sys.exit(f"no such tool: {slug} (expected {tool_file(d, 'tool', '.json')})")
             dirs.append(d)
         return dirs
-    found = sorted(p.parent for p in TOOLS_DIR.glob("*/tool.json"))
+    found = sorted(d for d in TOOLS_DIR.iterdir() if d.is_dir() and is_tool(d))
     if not found:
         sys.exit(f"no tools found under {TOOLS_DIR}")
     return found
 
 
 def transpile(tool_dir: Path, cfg: dict) -> str:
-    algorithm = tool_dir / "algorithm.py"
+    algorithm = tool_file(tool_dir, "algorithm", ".py")
     result = subprocess.run(
         [
             sys.executable,
@@ -69,10 +81,10 @@ def transpile(tool_dir: Path, cfg: dict) -> str:
 
 
 def build_one(tool_dir: Path) -> Path:
-    cfg = json.loads((tool_dir / "tool.json").read_text(encoding="utf-8"))
+    cfg = json.loads(tool_file(tool_dir, "tool", ".json").read_text(encoding="utf-8"))
     slug = cfg["slug"]
-    algorithm = tool_dir / "algorithm.py"
-    wrapper_path = tool_dir / "wrapper.js"
+    algorithm = tool_file(tool_dir, "algorithm", ".py")
+    wrapper_path = tool_file(tool_dir, "wrapper", ".js")
 
     try:
         ast.parse(algorithm.read_text(encoding="utf-8"))
@@ -105,7 +117,7 @@ def build_one(tool_dir: Path) -> Path:
  * Holland Supply Company
  *
  * GENERATED FILE - DO NOT EDIT.
- * Built from tools/{slug}/algorithm.py by build/build.py.
+ * Built from tools/{slug}/{algorithm.name} by build/build.py.
  * Edit the Python, push, and CI regenerates this file.
  *
  * tool:      {slug}

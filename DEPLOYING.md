@@ -59,7 +59,7 @@ is the single most common thing to miss.
 
 Watch it go green. It will:
 
-1. transpile each tool's `algorithm.py` to JavaScript,
+1. transpile each tool's `algorithm_<model>.py` to JavaScript,
 2. run ~10,000 inputs through both Python and the generated JavaScript and
    compare every field,
 3. drive the website block in a headless browser against expected results,
@@ -100,18 +100,18 @@ Each tool has its own block and its own page:
 
 | Page | Block file |
 | --- | --- |
-| `/resources/regulator-sizing-tools/general` | `tools/all-models/block.html` |
-| `/resources/regulator-sizing-tools/model-143` | `tools/model-143/block.html` |
-| `/resources/regulator-sizing-tools/model-046` | `tools/model-046/block.html` |
-| `/resources/regulator-sizing-tools/model-243` | `tools/model-243/block.html` |
-| `/resources/regulator-sizing-tools/model-496` | `tools/model-496/block.html` |
-| `/resources/regulator-sizing-tools/model-121-122` | `tools/model-121/block.html` |
-| `/resources/regulator-sizing-tools/model-243-rpc` | `tools/model-rpc/block.html` |
-| `/resources/regulator-sizing-tools/model-441-461` | `tools/model-461/block.html` |
+| `/resources/regulator-sizing-tools/general` | `blocks/block_all-models.html` |
+| `/resources/regulator-sizing-tools/model-143` | `blocks/block_143.html` |
+| `/resources/regulator-sizing-tools/model-046` | `blocks/block_046.html` |
+| `/resources/regulator-sizing-tools/model-243` | `blocks/block_243.html` |
+| `/resources/regulator-sizing-tools/model-496` | `blocks/block_496.html` |
+| `/resources/regulator-sizing-tools/model-121-122` | `blocks/block_121.html` |
+| `/resources/regulator-sizing-tools/model-243-rpc` | `blocks/block_rpc.html` |
+| `/resources/regulator-sizing-tools/model-441-461` | `blocks/block_461.html` |
 
 Open the page, edit its HTML block, and replace the contents with that file.
 Any page that does not exist yet will need creating;
-if you use different URLs, update `"page"` in that tool's `tool.json` so the
+if you use different URLs, update `"page"` in that tool's `tool_<model>.json` so the
 tests mirror reality.
 
 Keep the "Preliminary selection only" disclaimer paragraph and the Report a Bug
@@ -178,7 +178,7 @@ Then check each on a phone, and check the Download PDF Summary buttons.
 ## Publishing a change
 
 ```bash
-# edit tools/<tool>/algorithm.py, then
+# edit tools/<tool>/algorithm_<model>.py, then
 git commit -am "Describe the change" && git push
 ```
 
@@ -187,7 +187,7 @@ Python, commits the new bundle, and purges jsDelivr's cache so the pages pick
 it up within a minute or two. Watch the Actions tab go green, then hard-refresh
 the page (Ctrl+F5).
 
-You only need to re-paste a block when `tools/<tool>/block.html` itself changed
+You only need to re-paste a block when `blocks/block_<model>.html` itself changed
 - that is page markup and PDF layout, which the CDN does not serve.
 
 To confirm which build a page is running, open its console and enter
@@ -241,11 +241,11 @@ What moved:
 
 | Before | Now |
 | --- | --- |
-| `algorithm/all_models.py` | `tools/all-models/algorithm.py` |
-| `src/wrapper.js` | `tools/all-models/wrapper.js` |
-| `tools/sizing_reference.py` | `tools/all-models/reference.py` |
-| `web/sizing-tool-block.html` | `tools/all-models/block.html` |
-| `tests/fixtures.json` | `tools/all-models/fixtures.json` |
+| `algorithm/all_models.py` | `tools/all-models/algorithm_all-models.py` |
+| `src/wrapper.js` | `tools/all-models/wrapper_all-models.js` |
+| `tools/sizing_reference.py` | `tools/all-models/reference_all-models.py` |
+| `web/sizing-tool-block.html` | `blocks/block_all-models.html` |
+| `tests/fixtures.json` | `tools/all-models/fixtures_all-models.json` |
 | `tools/transpile.py`, `tools/build.py`, `tools/difftest.py`, `tools/run_js.js` | `build/` |
 | `tests/make_fixtures.py`, `tests/browser_test.js` | `build/` |
 

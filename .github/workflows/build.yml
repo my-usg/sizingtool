@@ -59,15 +59,15 @@ jobs:
       # 3. Bring the expected results up to date with whatever the algorithm
       #    now says, and print what changed for anyone who wants to look. This
       #    used to fail the build; it no longer does. The publish job commits
-      #    the updated fixtures.json.
+      #    the updated fixtures_<model>.json.
       - name: Update expected results (report only)
         run: |
           python3 build/make_fixtures.py ${{ matrix.tool }}
-          if git diff --quiet tools/${{ matrix.tool }}/fixtures.json; then
+          if git diff --quiet -- 'tools/${{ matrix.tool }}/fixtures_*.json'; then
             echo "No answers in the test set changed."
           else
             echo "Answers in the test set changed (not an error):"
-            git --no-pager diff --stat tools/${{ matrix.tool }}/fixtures.json
+            git --no-pager diff --stat -- 'tools/${{ matrix.tool }}/fixtures_*.json'
           fi
 
       # 4. Check the website block renders results correctly. Report only: CI
@@ -78,7 +78,7 @@ jobs:
         run: node build/browser_test.js ${{ matrix.tool }}
 
   # ---------------------------------------------------------------------------
-  # Publish. Rebuilds every bundle, refreshes every fixtures.json, commits
+  # Publish. Rebuilds every bundle, refreshes every fixtures file, commits
   # whatever changed and clears jsDelivr's cache. The blocks load @main, so the
   # live pages pick the new bundle up from here - nobody edits a block.
   # ---------------------------------------------------------------------------
@@ -110,7 +110,7 @@ jobs:
           git --no-pager diff --stat dist/ tools/
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dist/ tools/*/fixtures.json
+          git add dist/ tools/*/fixtures_*.json
           git commit -m "Rebuild sizing bundles from algorithms [skip ci]"
           git push
 

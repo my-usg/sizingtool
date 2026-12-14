@@ -1,11 +1,11 @@
-"""Python reference for wrapper.js in this folder.
+"""Python reference for wrapper_496.js in this folder.
 
 The same logic the browser wrapper implements, kept in Python so the
 differential test can prove the shipped JavaScript agrees with Python end to
 end - unit conversion, table building and number formatting included, not just
 the algorithm.
 
-This is a direct port of the logic in the Streamlit front end (model243.py):
+This is a direct port of the logic in the Streamlit front end (model496.py):
 same rules, same message wording, same ordering.
 """
 
@@ -17,37 +17,20 @@ from typing import Any, Dict, List
 
 log = logging.getLogger("usg-sizing")
 
-ALGORITHM = Path(__file__).resolve().parent / "algorithm.py"
+ALGORITHM = Path(__file__).resolve().parent / "algorithm_496.py"
 _CODE = compile(ALGORITHM.read_text(encoding="utf-8"), str(ALGORITHM), "exec")
 
-PIPE_OPTIONS = ["N/A", '1-1/4"', '1-1/2"', '2"']
+PIPE_OPTIONS = ["N/A", '3/8"', '1/2"', '3/4"', '1"']
 INLET_UNITS = ["psi", "bar", "kPa"]
 OUTLET_UNITS = ["psi", "in wc", "oz", "bar", "kPa"]
 FLOW_UNITS = ["CFH", "CMH", "BTUH"]
 GAS_TYPES = ["Natural Gas", "Propane", "Other"]
 
-# The 243 tabulates several regulator families. Which set is shown depends on
-# the outlet pressure and the protection type - see the branch chain below.
-STD_IRV_BODIES = [
-    ('Model 243-8, 1-1/4" Body', "R243081Q"),
-    ('Model 243-8, 1-1/2" Body', "R243081H"),
-    ('Model 243-8, 2" Body', "R2430802"),
-    ('Model 243-12, 1-1/4" Body', "R243121Q"),
-    ('Model 243-12, 1-1/2" Body', "R243121H"),
-    ('Model 243-12, 2" Body', "R2431202"),
-]
-STD_MON_BODIES = STD_IRV_BODIES + [
-    ("Model 243-12-1 with External Control Line", "R24312EX"),
-]
-STD_243_8_BODIES = [
-    ('Model 243-8, 1-1/4" Body', "R243081Q"),
-    ('Model 243-8, 1-1/2" Body', "R243081H"),
-    ('Model 243-8, 2" Body', "R2430802"),
-]
-HP_BODIES = [
-    ('Model 243-8HP, 1-1/4" Body', "R243HP1Q"),
-    ('Model 243-8HP, 1-1/2" Body', "R243HP1H"),
-    ('Model 243-8HP, 2" Body', "R243HP02"),
+BODY_SIZES = [
+    ('Model 496, 3/8" Body', "R49638"),
+    ('Model 496, 1/2" Body', "R49612"),
+    ('Model 496, 3/4" Body', "R49634"),
+    ('Model 496, 1" Body', "R49610"),
 ]
 
 DEFAULTS = {
@@ -56,7 +39,7 @@ DEFAULTS = {
     "flow": 0, "flow_units": "CFH",
     "maop": 0, "maop_units": "psi",
     "pipe_size": "N/A",
-    "opp_required": False, "opp_pref": "IRV", "irv_pressure": 0.0, "partial_irv": False,
+    "opp_required": False, "irv_pressure": 0.0, "partial_irv": False,
     "high_efficiency": False, "high_efficiency_pct": 100,
     "override_oversize": False, "oversize_pct": 25,
     "gas_type": "Natural Gas", "specific_gravity": 0.6,
@@ -110,7 +93,7 @@ def run(payload) -> Dict[str, Any]:
     inlet_input = float(payload.inlet)
     outlet_input = float(payload.outlet)
     flow_rate = int(payload.flow)
-    # MAIP in psi, bar or kPa - see wrapper.js for why psi alone is truncated.
+    # MAIP in psi, bar or kPa - see wrapper_496.js for why psi alone is truncated.
     maop_units = payload.maop_units or "psi"
     maop_entered = float(payload.maop)
     maop = int(maop_entered) if maop_units == "psi" else to_psi(maop_entered, maop_units)
@@ -121,14 +104,9 @@ def run(payload) -> Dict[str, Any]:
     # ---- overpressure protection ----
     irv_input = 0.0
     opp_type = "None"
-    opp_pref = ""
     if payload.opp_required:
-        opp_pref = payload.opp_pref
-        if opp_pref == "IRV":
-            irv_input = float(payload.irv_pressure)
-            opp_type = "IRV"
-        else:
-            opp_type = "Monitor"
+        irv_input = float(payload.irv_pressure)
+        opp_type = "IRV"
     elif payload.partial_irv:
         opp_type = "Partial"
 
@@ -158,10 +136,10 @@ def run(payload) -> Dict[str, Any]:
 
     # ---- validation (same rules, wording and order as the original tool) ----
     errors: List[str] = []
-    if inlet_psi > 0 and (inlet_psi > 125 or inlet_psi < 0.5):
-        errors.append("Inlet pressure must be between 0.5 and 125 psi.")
-    if outlet_psi > 0 and (outlet_psi < 3.5 / 28 or outlet_psi > 10):
-        errors.append('Outlet pressure must be between 3.5" wc and 10 psi.')
+    if inlet_psi > 0 and (inlet_psi > 125 or inlet_psi < 1):
+        errors.append("Inlet pressure must be between 1 and 125 psi.")
+    if outlet_psi > 0 and (outlet_psi < 3.5 / 28 or outlet_psi > 2):
+        errors.append('Outlet pressure must be between 3.5" wc and 2 psi.')
     if inlet_psi > 0 and outlet_psi > 0 and outlet_psi >= inlet_psi:
         errors.append("Outlet pressure must be less than inlet pressure.")
     if maop != 0 and maop < inlet_psi:
@@ -181,7 +159,7 @@ def run(payload) -> Dict[str, Any]:
     # formula divides by zero (both the numerator and denominator collapse).
     # That input is always rejected above, so the figure is never needed - but
     # computing it first made Python raise ZeroDivisionError while JavaScript
-    # quietly produced NaN. Same reason in wrapper.js.
+    # quietly produced NaN. Same reason in wrapper_496.js.
     if patm < 14.4:
         ratio = (inlet_psi + patm) / (outlet_psi + patm)
         if ratio < 1.894:
@@ -231,23 +209,13 @@ def run(payload) -> Dict[str, Any]:
         gastypemult=gastypemult,
         pload=pload,
         Patm=patm,
+        result496={},
     )
 
     try:
-        result243, match243, apply243, warning243 = ns["run_regulator_selection243"](
+        result496, match496, apply496, warning496 = ns["run_regulator_selection496"](
             inlet_psi, outlet_psi, opp_type
         )
-        # Mirrors the Streamlit app: an IRV request at 2 psi or more outlet
-        # needs the high-pressure data, so the TABLES are drawn as monitor from
-        # here on. The selection above was already made with the original
-        # opp_type.
-        table_opp = opp_type
-        if table_opp == "IRV" and outlet_psi >= 2:
-            table_opp = "Monitor"
-
-        results_irv = ns["interpolate_capacity"](ns["stddata243"], inlet_psi, outlet_psi, False, False)
-        result_mon = ns["interpolate_capacity"](ns["stddata243"], inlet_psi, outlet_psi, True, False)
-        result_hp_mon = ns["interpolate_capacity"](ns["hpdata243"], inlet_psi, outlet_psi, True, False)
     except Exception as exc:
         LAST_ALGORITHM_ERROR = str(exc)
         log.exception(
@@ -262,42 +230,43 @@ def run(payload) -> Dict[str, Any]:
             ],
         }
 
-    warnings = [warning243] if warning243 else []
+    ns["result496"] = result496
 
-    if not apply243 and result243 is None:
+    warnings = [warning496] if warning496 else []
+
+    if not apply496 and result496 is None:
         return {
             "ok": True,
             "selected": False,
             "errors": [],
             "warnings": warnings,
-            "message": "Model 243 will not work for this application.",
+            "message": "Model 496 will not work for this application.",
             "stopped": True,
         }
 
     out: Dict[str, Any] = {
         "ok": True,
-        "selected": bool(apply243),
+        "selected": bool(apply496),
         "errors": [],
         "warnings": warnings,
-        "message": "Regulator selected!" if apply243 else "Model 243 will not work for this application.",
+        "message": "Regulator selected!" if apply496 else "Model 496 will not work for this application.",
     }
 
-    if apply243:
+    if apply496:
         mon_spring = None
-        if match243.get("mon_color"):
-            mon_spring = f"{match243.get('mon_color')} {match243.get('mon_range', '')}".strip()
+        if match496.get("mon_color"):
+            mon_spring = f"{match496.get('mon_color')} {match496.get('mon_range', '')}".strip()
         raw_fields = [
-            ("Model", match243.get("model")),
-            ("Diaphragm", match243.get("diap")),
-            ("Body Size", match243.get("body")),
-            ("Orifice Size", match243.get("orifice")),
-            ("Seat", match243.get("seat")),
-            ("Spring", f"{match243.get('color', '')} {match243.get('range', '')}".strip()),
+            ("Model", match496.get("model")),
+            ("Body Size", match496.get("body")),
+            ("Orifice Size", match496.get("orifice")),
+            ("Seat", match496.get("seat")),
+            ("Spring", f"{match496.get('color', '')} {match496.get('range', '')}".strip()),
             ("Monitor Spring", mon_spring),
         ]
         out["selection"] = [_kv(label, value) for label, value in raw_fields if value]
 
-        cap = match243.get("capacity")
+        cap = match496.get("capacity")
         capacity = None
         if cap and cap != "N/A":
             try:
@@ -308,7 +277,7 @@ def run(payload) -> Dict[str, Any]:
 
         # hsc_pnc* now return a dict: worker, an optional monitor, and an optional
         # control line kit with its quantity.
-        pn = ns["hsc_pnc243"](match243)
+        pn = ns["hsc_pnc496"](match496)
         out["part_numbers"] = [p for p in (pn.get("worker"), pn.get("monitor")) if p]
 
         # The control line kit is a real SKU with its own quantity. It goes in the
@@ -316,65 +285,34 @@ def run(payload) -> Dict[str, Any]:
         out["control_line"] = pn.get("controlline") or None
         out["control_line_qty"] = pn.get("controllineqty")
 
-    # ---- capacity tables, grouped into labelled sections ----
-    # Guarded like the selection run: will_irv_work243() can fault on spring
-    # colours missing from its IRV map (see README, "Known algorithm defect"),
-    # and that must produce a readable message rather than a traceback.
+    # ---- the four capacity tables (mirrors build_table) ----
+    # Guarded like the selection run: a spring or orifice lookup can fault on a
+    # value outside its table, and that must produce a readable message rather
+    # than a traceback.
     try:
-        def build_table(title, prefix, table_opp, result_map):
-            is_irv = table_opp == "IRV"
+        is_irv = opp_type == "IRV"
+        columns = ["Orifice Size", "Calculated Capacity (CFH)", "Will Reg Work"] + (
+            ["Will IRV Work"] if is_irv else []
+        )
+        tables = []
+        for title, prefix in BODY_SIZES:
             rows = []
-            for reg, capacity in result_map.items():
+            for reg, capacity in result496.items():
                 if not str(reg).startswith(prefix):
                     continue
-                orifice = ns["orifice_type243"](reg)
+                orifice = ns["orifice_type496"](reg)
                 cap_str = f"{capacity:,.0f}" if isinstance(capacity, (int, float)) else str(capacity)
-                works = ns["will_work"](capacity, reg, ns["orifice_max243"](reg))
+                works = ns["will_work"](capacity, reg, ns["orifice_max496"](reg))
                 if is_irv:
-                    rows.append([orifice, cap_str, works, ns["will_irv_work243"](reg, table_opp)])
+                    rows.append([orifice, cap_str, works, ns["will_irv_work496"](reg, opp_type)])
                 else:
                     rows.append([orifice, cap_str, works])
-            if not rows:
-                return None  # Streamlit skipped empty frames
-            headers = ["Orifice Size", "Calculated Capacity (CFH)", "Will Reg Work"] + (
-                ["Will IRV Work"] if is_irv else []
-            )
-            return {"title": title, "headers": headers, "rows": rows}
-
-        sections = []
-
-        def add_section(label, bodies, table_opp, result_map):
-            tables = [t for t in (build_table(t_, p_, table_opp, result_map) for t_, p_ in bodies) if t]
-            if tables:
-                sections.append({"label": label, "tables": tables})
-
-        # Which set is shown depends on the outlet pressure and the protection
-        # type. This is the same if/elif chain the Streamlit app used, in the
-        # same order - order matters, because several conditions overlap.
-        if outlet_psi <= 3 and table_opp in ("None", "Partial"):
-            # Standard tables - 243-8 and 243-12
-            add_section(None, STD_MON_BODIES, table_opp, result243)
-        elif outlet_psi <= 5 and table_opp in ("None", "Partial"):
-            # Standard tables - 243-8 only
-            add_section(None, STD_243_8_BODIES, table_opp, result243)
-        elif table_opp == "IRV":
-            add_section("With IRV", STD_IRV_BODIES, "IRV", results_irv)
-            add_section("With Monitor", STD_MON_BODIES, "Monitor", result_mon)
-        elif outlet_psi <= 2 and table_opp == "Monitor":
-            add_section("With Monitor", STD_MON_BODIES, "Monitor", result_mon)
-        elif outlet_psi <= 3 and table_opp == "Monitor":
-            add_section("With Monitor", STD_243_8_BODIES, "Monitor", result_mon)
-        elif outlet_psi > 5 and table_opp in ("None", "Partial"):
-            # High-pressure standard tables
-            add_section(None, HP_BODIES, table_opp, result243)
-        elif outlet_psi > 3 and table_opp == "Monitor":
-            # High-pressure monitor tables
-            add_section("With Monitor", HP_BODIES, "Monitor", result_hp_mon)
-
-        out["sections"] = sections
+            if rows:
+                tables.append({"title": title, "headers": columns, "rows": rows})
+        out["tables"] = tables
     except Exception as exc:
         LAST_ALGORITHM_ERROR = str(exc)
-        log.exception("table build error: inlet=%s outlet=%s opp=%s", inlet_psi, outlet_psi, table_opp)
+        log.exception("table build error: inlet=%s outlet=%s opp=%s", inlet_psi, outlet_psi, opp_type)
         return {
             "ok": False,
             "errors": [
@@ -383,8 +321,8 @@ def run(payload) -> Dict[str, Any]:
             ],
         }
 
-    # ---- IRV limit actually applied (mirrors wrapper.js) ----
-    irv_sized = bool(apply243 and opp_type == "IRV" and match243.get("opp") == "IRV")
+    # ---- IRV limit actually applied (mirrors wrapper_496.js) ----
+    irv_sized = bool(apply496 and opp_type == "IRV" and match496.get("opp") == "IRV")
     irv_defaulted = not (irv_input > 0)
     irv_limit = ((2 if outlet_psi < 2 else 5)) if irv_defaulted else irv_input
     irv_tag = " (default)" if irv_defaulted else ""
@@ -393,7 +331,7 @@ def run(payload) -> Dict[str, Any]:
     adjustments = [_kv("Oversized By", f"{oversize_percent:.0f}%")]
     if irv_sized:
         adjustments.append(_kv("IRV Protect Downstream Pressure To", f"{irv_limit:.1f} psi" + irv_tag))
-    if apply243 and match243.get("opp") == "Monitor":
+    if apply496 and match496.get("opp") == "Monitor":
         adjustments.append(_kv("Monitor Capacity Reduction", "30%"))
     if gastypemult != 1:
         adjustments.append(_kv("Gas Type Factor", f"{gastypemult:.4f}"))
@@ -411,13 +349,11 @@ def run(payload) -> Dict[str, Any]:
         _kv("Requested Pipe Size", pipesize_raw),
         _kv("Overpressure Protection Required", "Yes" if payload.opp_required else "No"),
     ]
-    if not payload.opp_required:
-        summary.append(_kv("Select Regulator with IRV", "Yes" if opp_type == "Partial" else "No"))
-    else:
-        summary.append(_kv("Protection Type", "IRV" if opp_pref == "IRV" else "Monitor"))
-        if opp_pref == "IRV":
-            summary.append(_kv("IRV Protect Downstream Pressure To (psi)",
+    if payload.opp_required:
+        summary.append(_kv("IRV Protect Downstream Pressure To (psi)",
                 "Default (not used)" if (irv_defaulted and not irv_sized) else f"{irv_limit:.1f}" + irv_tag))
+    else:
+        summary.append(_kv("Select Regulator with IRV", "Yes" if opp_type == "Partial" else "No"))
     summary.append(
         _kv(
             "Percent Load Feeding High-Efficiency Appliance",

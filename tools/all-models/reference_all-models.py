@@ -1,4 +1,4 @@
-"""Python reference for wrapper.js in this folder.
+"""Python reference for wrapper_all-models.js in this folder.
 
 This is the same logic the browser wrapper implements, kept in Python so the
 differential test can prove the shipped JavaScript agrees with Python end to
@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional
 
 log = logging.getLogger("usg-sizing")
 
-ALGORITHM = Path(__file__).resolve().parent / "algorithm.py"
+ALGORITHM = Path(__file__).resolve().parent / "algorithm_all-models.py"
 _CODE = compile(ALGORITHM.read_text(encoding="utf-8"), str(ALGORITHM), "exec")
 
 
@@ -129,7 +129,7 @@ def run(payload) -> Dict[str, Any]:
     outlet_input = float(payload.outlet)
     flow_rate = int(payload.flow)
     min_flow_raw = int(payload.min_flow)
-    # MAIP in psi, bar or kPa - see wrapper.js for why psi alone is truncated.
+    # MAIP in psi, bar or kPa - see wrapper_all-models.js for why psi alone is truncated.
     maop_units = payload.maop_units or "psi"
     maop_entered = float(payload.maop)
     maop = int(maop_entered) if maop_units == "psi" else to_psi(maop_entered, maop_units)
@@ -169,7 +169,7 @@ def run(payload) -> Dict[str, Any]:
 
     # Standard or V-Port orifice preference, used by the 441/461 family. The
     # algorithm expects exactly "standard" or "vport"; anything else falls back
-    # to standard - see the matching note in wrapper.js.
+    # to standard - see the matching note in wrapper_all-models.js.
     vp_preference = "vport" if payload.vp_preference == "vport" else "standard"
 
     # ---- gas type ----
@@ -204,9 +204,9 @@ def run(payload) -> Dict[str, Any]:
         errors.append("MAIP must be >= inlet pressure.")
     if min_flow > flow_rate:
         errors.append("Minimum flow must be \u2264 maximum flow rate.")
-    # Two pressure cuts - see wrapper.js. Only one of the two is ever reported.
+    # Two pressure cuts - see wrapper_all-models.js. Only one of the two is ever reported.
     # Two pressure cuts above a 600 psi differential, from the inlet or from
-    # the MAIP when one was entered - see wrapper.js.
+    # the MAIP when one was entered - see wrapper_all-models.js.
     if inlet_psi > 0 and outlet_psi > 0 and (
             inlet_psi - outlet_psi > 600 or (maop > 0 and maop - outlet_psi > 600)):
         errors.append("Pressure differential (> 600 psi) too large \u2014 consider two pressure cuts.")
@@ -221,7 +221,7 @@ def run(payload) -> Dict[str, Any]:
     # formula divides by zero (both the numerator and denominator collapse).
     # That input is always rejected above, so the figure is never needed - but
     # computing it first made Python raise ZeroDivisionError while JavaScript
-    # quietly produced NaN. Same reason in wrapper.js.
+    # quietly produced NaN. Same reason in wrapper_all-models.js.
     if patm < 14.4:
         ratio = (inlet_psi + patm) / (outlet_psi + patm)
         if ratio < 1.894:
@@ -361,7 +361,7 @@ def run(payload) -> Dict[str, Any]:
     control_line = part_number.get("controlline") or None
     control_line_qty = part_number.get("controllineqty")
 
-    # ---- IRV limit actually applied (mirrors wrapper.js) ----
+    # ---- IRV limit actually applied (mirrors wrapper_all-models.js) ----
     irv_sized = bool(opp_type == "IRV" and match.get("opp") == "IRV")
     irv_defaulted = not (irv_input > 0)
     irv_limit = ((outlet_psi + 10) if str(match.get("model") or "").startswith("046") else (2 if outlet_psi < 2 else 5)) if irv_defaulted else irv_input

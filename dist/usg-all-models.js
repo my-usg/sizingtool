@@ -3,7 +3,7 @@
  * Holland Supply Company
  *
  * GENERATED FILE - DO NOT EDIT.
- * Built from tools/all-models/algorithm.py by build/build.py.
+ * Built from tools/all-models/algorithm_all-models.py by build/build.py.
  * Edit the Python, push, and CI regenerates this file.
  *
  * tool:      all-models

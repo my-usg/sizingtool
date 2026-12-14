@@ -3,7 +3,7 @@
  * Holland Supply Company
  *
  * GENERATED FILE - DO NOT EDIT.
- * Built from tools/model-rpc/algorithm.py by build/build.py.
+ * Built from tools/model-rpc/algorithm_rpc.py by build/build.py.
  * Edit the Python, push, and CI regenerates this file.
  *
  * tool:      model-rpc

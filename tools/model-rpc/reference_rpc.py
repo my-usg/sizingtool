@@ -1,11 +1,11 @@
-"""Python reference for wrapper.js in this folder.
+"""Python reference for wrapper_rpc.js in this folder.
 
 The same logic the browser wrapper implements, kept in Python so the
 differential test can prove the shipped JavaScript agrees with Python end to
 end - unit conversion, table building and number formatting included, not just
 the algorithm.
 
-This is a direct port of the logic in the Streamlit front end (model143.py):
+This is a direct port of the logic in the Streamlit front end (modelRPC.py):
 same rules, same message wording, same ordering.
 """
 
@@ -17,19 +17,27 @@ from typing import Any, Dict, List
 
 log = logging.getLogger("usg-sizing")
 
-ALGORITHM = Path(__file__).resolve().parent / "algorithm.py"
+ALGORITHM = Path(__file__).resolve().parent / "algorithm_rpc.py"
 _CODE = compile(ALGORITHM.read_text(encoding="utf-8"), str(ALGORITHM), "exec")
 
-PIPE_OPTIONS = ["N/A", '3/4"', '1"', '1-1/4"']
+PIPE_OPTIONS = ["N/A", '1-1/4"', '1-1/2"', '2"']
+
+# This is the only tool where the user can pin a specific model variant.
+MODEL_OPTIONS = ["N/A (any)", "243-RPC", "243-RPC-A", "243-RPC-B"]
+MODEL_MAP = {
+    "N/A (any)": "RPC",
+    "243-RPC": "243-RPC",
+    "243-RPC-A": "243-RPC-A",
+    "243-RPC-B": "243-RPC-B",
+}
 INLET_UNITS = ["psi", "bar", "kPa"]
 OUTLET_UNITS = ["psi", "in wc", "oz", "bar", "kPa"]
 FLOW_UNITS = ["CFH", "CMH", "BTUH"]
 GAS_TYPES = ["Natural Gas", "Propane", "Other"]
 
 BODY_SIZES = [
-    ('Model 143, 3/4" Body', "R14334"),
-    ('Model 143, 1" Body', "R14310"),
-    ('Model 143, 1-1/4" Body', "R1431Q"),
+    ("243-RPC or 243-RPC-A", "RPCA"),
+    ("243-RPC-B", "RPCB"),
 ]
 
 DEFAULTS = {
@@ -38,7 +46,8 @@ DEFAULTS = {
     "flow": 0, "flow_units": "CFH",
     "maop": 0, "maop_units": "psi",
     "pipe_size": "N/A",
-    "opp_required": False, "irv_pressure": 0.0, "partial_irv": False,
+    "model": "N/A (any)",
+    "opp_required": False,
     "high_efficiency": False, "high_efficiency_pct": 100,
     "override_oversize": False, "oversize_pct": 25,
     "gas_type": "Natural Gas", "specific_gravity": 0.6,
@@ -92,7 +101,7 @@ def run(payload) -> Dict[str, Any]:
     inlet_input = float(payload.inlet)
     outlet_input = float(payload.outlet)
     flow_rate = int(payload.flow)
-    # MAIP in psi, bar or kPa - see wrapper.js for why psi alone is truncated.
+    # MAIP in psi, bar or kPa - see wrapper_rpc.js for why psi alone is truncated.
     maop_units = payload.maop_units or "psi"
     maop_entered = float(payload.maop)
     maop = int(maop_entered) if maop_units == "psi" else to_psi(maop_entered, maop_units)
@@ -100,14 +109,12 @@ def run(payload) -> Dict[str, Any]:
     pipesize_raw = payload.pipe_size
     pipesize_input = 0 if pipesize_raw == "N/A" else pipesize_raw
 
+    model_raw = payload.model
+    model_input = MODEL_MAP.get(model_raw, "RPC")
+
     # ---- overpressure protection ----
-    irv_input = 0.0
-    opp_type = "None"
-    if payload.opp_required:
-        irv_input = float(payload.irv_pressure)
-        opp_type = "IRV"
-    elif payload.partial_irv:
-        opp_type = "Partial"
+    # The RPC offers monitor protection only - there is no IRV option.
+    opp_type = "Monitor" if payload.opp_required else "None"
 
     # ---- oversizing ----
     pload = 0.0
@@ -135,10 +142,10 @@ def run(payload) -> Dict[str, Any]:
 
     # ---- validation (same rules, wording and order as the original tool) ----
     errors: List[str] = []
-    if inlet_psi > 0 and (inlet_psi > 125 or inlet_psi < 0.5):
-        errors.append("Inlet pressure must be between 0.5 and 125 psi.")
-    if outlet_psi > 0 and (outlet_psi < 3.5 / 28 or outlet_psi > 6):
-        errors.append('Outlet pressure must be between 3.5" wc and 6 psi.')
+    if inlet_psi > 0 and (inlet_psi > 150 or inlet_psi < 2):
+        errors.append("Inlet pressure must be between 2 and 150 psi.")
+    if outlet_psi > 0 and (outlet_psi < 3.5 / 28 or outlet_psi > 35):
+        errors.append('Outlet pressure must be between 3.5" wc and 35 psi.')
     if inlet_psi > 0 and outlet_psi > 0 and outlet_psi >= inlet_psi:
         errors.append("Outlet pressure must be less than inlet pressure.")
     if maop != 0 and maop < inlet_psi:
@@ -158,7 +165,7 @@ def run(payload) -> Dict[str, Any]:
     # formula divides by zero (both the numerator and denominator collapse).
     # That input is always rejected above, so the figure is never needed - but
     # computing it first made Python raise ZeroDivisionError while JavaScript
-    # quietly produced NaN. Same reason in wrapper.js.
+    # quietly produced NaN. Same reason in wrapper_rpc.js.
     if patm < 14.4:
         ratio = (inlet_psi + patm) / (outlet_psi + patm)
         if ratio < 1.894:
@@ -200,19 +207,19 @@ def run(payload) -> Dict[str, Any]:
         outlet_input=outlet_psi,
         flow_rate=flow_cfh,
         maop=maop_psi,
+        model_input=model_input,
         pipesize_input=pipesize_input,
         opp_type=opp_type,
-        irv_input=irv_input,
         oversizeby=oversizeby,
         oversize_percent=oversize_percent,
         gastypemult=gastypemult,
         pload=pload,
         Patm=patm,
-        result143={},
+        resultRPC={},
     )
 
     try:
-        result143, match143, apply143, warning143 = ns["run_regulator_selection143"](
+        resultRPC, matchRPC, applyRPC, warningRPC = ns["run_regulator_selectionRPC"](
             inlet_psi, outlet_psi, opp_type
         )
     except Exception as exc:
@@ -229,43 +236,42 @@ def run(payload) -> Dict[str, Any]:
             ],
         }
 
-    ns["result143"] = result143
+    ns["resultRPC"] = resultRPC
 
-    warnings = [warning143] if warning143 else []
+    warnings = [warningRPC] if warningRPC else []
 
-    if not apply143 and result143 is None:
+    if not applyRPC and resultRPC is None:
         return {
             "ok": True,
             "selected": False,
             "errors": [],
             "warnings": warnings,
-            "message": "Model 143 will not work for this application.",
+            "message": "Model RPC will not work for this application.",
             "stopped": True,
         }
 
     out: Dict[str, Any] = {
         "ok": True,
-        "selected": bool(apply143),
+        "selected": bool(applyRPC),
         "errors": [],
         "warnings": warnings,
-        "message": "Regulator selected!" if apply143 else "Model 143 will not work for this application.",
+        "message": "Regulator selected!" if applyRPC else "Model RPC will not work for this application.",
     }
 
-    if apply143:
+    if applyRPC:
         mon_spring = None
-        if match143.get("mon_color"):
-            mon_spring = f"{match143.get('mon_color')} {match143.get('mon_range', '')}".strip()
+        if matchRPC.get("mon_color"):
+            mon_spring = f"{matchRPC.get('mon_color')} {matchRPC.get('mon_range', '')}".strip()
         raw_fields = [
-            ("Model", match143.get("model")),
-            ("Body Size", match143.get("body")),
-            ("Orifice Size", match143.get("orifice")),
-            ("Seat", match143.get("seat")),
-            ("Spring", f"{match143.get('color', '')} {match143.get('range', '')}".strip()),
+            ("Model", matchRPC.get("model")),
+            ("Body Size", matchRPC.get("body")),
+            ("Orifice Size", matchRPC.get("orifice")),
+            ("Spring", f"{matchRPC.get('color', '')} {matchRPC.get('range', '')}".strip()),
             ("Monitor Spring", mon_spring),
         ]
         out["selection"] = [_kv(label, value) for label, value in raw_fields if value]
 
-        cap = match143.get("capacity")
+        cap = matchRPC.get("capacity")
         capacity = None
         if cap and cap != "N/A":
             try:
@@ -274,9 +280,22 @@ def run(payload) -> Dict[str, Any]:
                 capacity = str(cap)
         out["capacity"] = capacity
 
+        # ---- outlet pipe sizing note ----
+        out["pipe_note"] = None
+        try:
+            pipe_req = ns["body_size_minRPC"](matchRPC.get("body", ""))
+        except Exception:
+            pipe_req = None
+        if pipe_req:
+            out["pipe_note"] = (
+                "Model 243-RPC regulators have outlet pipe sizing requirements. "
+                f"This regulator was sized for use with {pipe_req} outlet pipe. "
+                "For capacities with smaller outlet piping, see regulator brochure."
+            )
+
         # hsc_pnc* now return a dict: worker, an optional monitor, and an optional
         # control line kit with its quantity.
-        pn = ns["hsc_pnc143"](match143)
+        pn = ns["hsc_pncRPC"](matchRPC)
         out["part_numbers"] = [p for p in (pn.get("worker"), pn.get("monitor")) if p]
 
         # The control line kit is a real SKU with its own quantity. It goes in the
@@ -296,19 +315,24 @@ def run(payload) -> Dict[str, Any]:
         tables = []
         for title, prefix in BODY_SIZES:
             rows = []
-            for reg, capacity in result143.items():
+            for reg, capacity in resultRPC.items():
                 if not str(reg).startswith(prefix):
                     continue
-                orifice = ns["orifice_type143"](reg)
+                orifice = ns["orifice_typeRPC"](reg)
                 cap_str = f"{capacity:,.0f}" if isinstance(capacity, (int, float)) else str(capacity)
-                works = ns["will_work"](capacity, reg, ns["orifice_max143"](reg))
+                works = ns["will_work"](capacity, reg, ns["orifice_maxRPC"](reg))
                 if is_irv:
-                    rows.append([orifice, cap_str, works, ns["will_irv_work143"](reg, opp_type)])
+                    rows.append([orifice, cap_str, works, ns["will_irv_workRPC"](reg, opp_type)])
                 else:
                     rows.append([orifice, cap_str, works])
             if rows:
                 tables.append({"title": title, "headers": columns, "rows": rows})
         out["tables"] = tables
+
+        # Shown above the tables when a monitor is in play.
+        out["tables_caption"] = (
+            "Capacity reduction due to monitor shown." if opp_type == "Monitor" else None
+        )
     except Exception as exc:
         LAST_ALGORITHM_ERROR = str(exc)
         log.exception("table build error: inlet=%s outlet=%s opp=%s", inlet_psi, outlet_psi, opp_type)
@@ -320,17 +344,9 @@ def run(payload) -> Dict[str, Any]:
             ],
         }
 
-    # ---- IRV limit actually applied (mirrors wrapper.js) ----
-    irv_sized = bool(apply143 and opp_type == "IRV" and match143.get("opp") == "IRV")
-    irv_defaulted = not (irv_input > 0)
-    irv_limit = ((2 if outlet_psi < 2 else 5)) if irv_defaulted else irv_input
-    irv_tag = " (default)" if irv_defaulted else ""
-
     # ---- sizing adjustments ----
     adjustments = [_kv("Oversized By", f"{oversize_percent:.0f}%")]
-    if irv_sized:
-        adjustments.append(_kv("IRV Protect Downstream Pressure To", f"{irv_limit:.1f} psi" + irv_tag))
-    if apply143 and match143.get("opp") == "Monitor":
+    if applyRPC and matchRPC.get("opp") == "Monitor":
         adjustments.append(_kv("Monitor Capacity Reduction", "30%"))
     if gastypemult != 1:
         adjustments.append(_kv("Gas Type Factor", f"{gastypemult:.4f}"))
@@ -345,14 +361,12 @@ def run(payload) -> Dict[str, Any]:
         _kv(f"Max Flow Rate ({payload.flow_units})", f"{flow_rate:,}"),
         _kv(f"Max Allowable Inlet Pressure ({maop_units})",
             f"{int(maop)}" if maop_units == "psi" else repr(maop_entered)),
+        # Always shown, including "N/A (any)", so the summary records whether a
+        # model was pinned.
+        _kv("Desired RPC Model", model_raw),
         _kv("Requested Pipe Size", pipesize_raw),
         _kv("Overpressure Protection Required", "Yes" if payload.opp_required else "No"),
     ]
-    if payload.opp_required:
-        summary.append(_kv("IRV Protect Downstream Pressure To (psi)",
-                "Default (not used)" if (irv_defaulted and not irv_sized) else f"{irv_limit:.1f}" + irv_tag))
-    else:
-        summary.append(_kv("Select Regulator with IRV", "Yes" if opp_type == "Partial" else "No"))
     summary.append(
         _kv(
             "Percent Load Feeding High-Efficiency Appliance",

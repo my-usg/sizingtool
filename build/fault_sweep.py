@@ -23,6 +23,18 @@ from itertools import product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def tool_file(tool_dir: Path, stem: str, ext: str) -> Path:
+    """A tool's own file, named for its model: tools/model-143/algorithm_143.py,
+    tools/all-models/tool_all-models.json. The suffix is the folder name with
+    any leading "model-" dropped."""
+    suffix = tool_dir.name[len("model-"):] if tool_dir.name.startswith("model-") else tool_dir.name
+    return tool_dir / f"{stem}_{suffix}{ext}"
+
+
+def is_tool(tool_dir: Path) -> bool:
+    return tool_file(tool_dir, "tool", ".json").exists()
 logging.getLogger("usg-sizing").setLevel(logging.CRITICAL)
 
 FAULT_MESSAGE = "could not be sized automatically"
@@ -30,7 +42,7 @@ FAULT_MESSAGE = "could not be sized automatically"
 
 def load_reference(tool_dir: Path):
     spec = importlib.util.spec_from_file_location(
-        f"ref_{tool_dir.name.replace('-', '_')}", tool_dir / "reference.py"
+        f"ref_{tool_dir.name.replace('-', '_')}", tool_file(tool_dir, "reference", ".py")
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -45,8 +57,8 @@ def grid(lo: float, hi: float, n: int) -> list[float]:
 
 
 def sweep(tool_dir: Path) -> list[dict]:
-    cfg = json.loads((tool_dir / "tool.json").read_text())
-    scenarios = json.loads((tool_dir / "scenarios.json").read_text())
+    cfg = json.loads(tool_file(tool_dir, "tool", ".json").read_text())
+    scenarios = json.loads(tool_file(tool_dir, "scenarios", ".json").read_text())
     spec = scenarios.get("random", {})
     reference = load_reference(tool_dir)
 
@@ -107,7 +119,7 @@ def main() -> int:
     slugs = sys.argv[1:]
     tools_dir = ROOT / "tools"
     dirs = ([tools_dir / s for s in slugs] if slugs
-            else sorted(p.parent for p in tools_dir.glob("*/tool.json")))
+            else sorted(d for d in tools_dir.iterdir() if d.is_dir() and is_tool(d)))
     total = 0
     print("Algorithm fault sweep\n")
     for d in dirs:

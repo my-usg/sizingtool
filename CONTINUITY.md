@@ -3,7 +3,7 @@
 Everything a new person (or a future me) needs to pick this up. Written to be
 read top to bottom once, then used as reference.
 
-Last updated 2 December 2026, against `VERSION` 1.1.0.
+Last updated 14 December 2026, against `VERSION` 1.1.0.
 
 ---
 
@@ -27,7 +27,7 @@ JavaScript.
 ## 2. How a sizing gets from Python to a visitor
 
 ```
-tools/<tool>/algorithm.py        the Python you edit  (source of truth)
+tools/<tool>/algorithm_<model>.py        the Python you edit  (source of truth)
       │
       │  build/build.py  →  build/transpile.py
       ▼
@@ -35,13 +35,13 @@ dist/usg-<tool>.js               generated bundle, committed to the repo
       │
       │  served by jsDelivr from GitHub, at @main (section 3)
       ▼
-tools/<tool>/block.html          pasted into the Concrete page; loads the
+blocks/block_<model>.html          pasted into the Concrete page; loads the
                                  bundle with a <script src> and renders results
 ```
 
-`tools/<tool>/wrapper.js` sits between the two: it does the unit conversion,
+`tools/<tool>/wrapper_<model>.js` sits between the two: it does the unit conversion,
 validation, oversize maths and result formatting that the Streamlit front end
-used to do, then calls the transpiled algorithm. `tools/<tool>/reference.py` is
+used to do, then calls the transpiled algorithm. `tools/<tool>/reference_<model>.py` is
 its Python twin, and exists purely so the tests can compare the whole pipeline
 rather than only the algorithm.
 
@@ -54,8 +54,8 @@ Nearly every "I made the change but nothing happened" moment traces to this.
 
 | What you changed | Where it lives | How it reaches the site |
 | --- | --- | --- |
-| `algorithm.py`, `wrapper.js` — sizing results, validation messages, unit conversion, **and everything in the PDF's Inputs table** | `dist/usg-*.js`, served by jsDelivr | **push** — CI rebuilds and publishes, and the pages pick it up within minutes. No block is touched |
-| `block.html` — page markup, styling, PDF layout, page copy, form fields | the pasted block | re-paste the block; instant |
+| `algorithm_<model>.py`, `wrapper_<model>.js` — sizing results, validation messages, unit conversion, **and everything in the PDF's Inputs table** | `dist/usg-*.js`, served by jsDelivr | **push** — CI rebuilds and publishes, and the pages pick it up within minutes. No block is touched |
+| `block_<model>.html` — page markup, styling, PDF layout, page copy, form fields | the pasted block | re-paste the block; instant |
 
 ### The blocks load `@main` — a push goes live on its own
 
@@ -70,7 +70,7 @@ October to December 2026 the blocks were pinned to a commit hash instead, which
 meant editing the hash in every block and re-pasting it on every release. That
 was dropped on 2 December 2026.)
 
-**What happens when you push** a change to `algorithm.py`, `wrapper.js` or
+**What happens when you push** a change to `algorithm_<model>.py`, `wrapper_<model>.js` or
 `VERSION`:
 
 1. CI builds each tool and runs the translation check (`difftest.py`). That is
@@ -78,7 +78,7 @@ was dropped on 2 December 2026.)
    trips it: it runs the website's JavaScript and the Python on the same new
    data and fails only if they disagree, which would mean the site telling
    customers something the Python would not.
-2. CI regenerates every `fixtures.json` and prints which answers in the test
+2. CI regenerates every `fixtures_<model>.json` and prints which answers in the test
    set changed — in the Actions log, under **"Update expected results"**. This
    is a report, not a gate (it used to fail the build).
 3. CI commits the rebuilt `dist/` and fixtures as **"Rebuild sizing bundles
@@ -114,8 +114,8 @@ repo; easy to forget, so note it in section 5 if you do it.
 
 **Pull before you commit from a local copy.** CI commits `dist/` and fixtures
 back to `main` after every algorithm push, so a local copy goes stale. A stale
-`dist/` or `fixtures.json` is harmless now — CI rebuilds both from the
-algorithms — but an old `algorithm.py` uploaded over a newer one undoes the
+`dist/` or `fixtures_<model>.json` is harmless now — CI rebuilds both from the
+algorithms — but an old `algorithm_<model>.py` uploaded over a newer one undoes the
 newer change.
 
 **Order matters when a release changes both a block and its bundle.** The
@@ -140,7 +140,7 @@ It answers with one entry per bundle on the page, for example:
 { 'model-121': { version: '1.1.0', algorithm: 'sha256:5dcb0364c49d', sources: 'sha256:fcd0af94eaca' } }
 ```
 
-Each tool reports two hashes. **`algorithm`** covers `algorithm.py` only;
+Each tool reports two hashes. **`algorithm`** covers `algorithm_<model>.py` only;
 **`sources`** covers the algorithm, the wrapper and `VERSION`. A wrapper-only
 change — a validation message, a unit conversion, a summary line — moves
 `sources` and leaves `algorithm` alone, so check `sources` against section 5.
@@ -154,16 +154,28 @@ frozen page (above).
 ## 4. Repository layout
 
 ```
-tools/<tool>/              one folder per sizing tool, 8 files each
-├─ algorithm.py            THE PYTHON YOU EDIT
-├─ tool.json                 entry function, injected globals, output name, page
-├─ wrapper.js                units, validation, result shaping
-├─ reference.py              Python twin of wrapper.js, for the tests
-├─ scenarios.json            test inputs: edge_cases, fixtures, fuzz ranges
-├─ fixtures.json             expected output - generated, but committed
-├─ block.html                the Concrete CMS block for that page
-└─ form-map.js               how the browser test drives that form
+tools/<tool>/                     one folder per sizing tool, 7 files each,
+│                                 every name ending in the tool's model
+├─ algorithm_<model>.py           THE PYTHON YOU EDIT
+├─ tool_<model>.json              entry function, injected globals, output name, page
+├─ wrapper_<model>.js             units, validation, result shaping
+├─ reference_<model>.py           Python twin of the wrapper, for the tests
+├─ scenarios_<model>.json         test inputs: edge_cases, fixtures, fuzz ranges
+├─ fixtures_<model>.json          expected output - generated, but committed
+└─ form-map_<model>.js            how the browser test drives that form
 
+blocks/
+└─ block_<model>.html             the Concrete CMS block for each page
+
+```
+
+`<model>` is the folder name without "model-": tools/model-143/ holds
+algorithm_143.py, tools/model-rpc/ holds algorithm_rpc.py, and
+tools/all-models/ holds algorithm_all-models.py; the 143's block is
+blocks/block_143.html. The build scripts find files by this rule, so a file
+named any other way is invisible to them.
+
+```
 build/
 ├─ transpile.py              Python → JavaScript translator
 ├─ build.py                  builds one tool or all
@@ -239,7 +251,7 @@ another.
 
 ### Change how sizing works
 
-1. Edit `tools/<tool>/algorithm.py`.
+1. Edit `tools/<tool>/algorithm_<model>.py`.
 2. `python3 build/build.py` — fails loudly if the Python uses a construct the
    translator does not support (see section 8).
 3. `python3 build/difftest.py <tool>` — must report zero mismatches.
@@ -252,7 +264,7 @@ another.
    changed. It compares every tool's Python against the bundle committed in
    `dist/`, so it also catches a change somebody else made and never rebuilt —
    that is how a dropped `data496` column was found.
-8. Commit `algorithm.py` and push. It goes live on its own (section 3); read
+8. Commit `algorithm_<model>.py` and push. It goes live on its own (section 3); read
    the "Update expected results" step in the Actions log once it has run.
 
 Steps 2-7 are good practice, not requirements: CI runs the build and the
@@ -264,7 +276,7 @@ in the commit which ones.
 
 ### Change the page, PDF layout or copy
 
-Edit `tools/<tool>/block.html`, run `node build/browser_test.js <tool>`, then
+Edit `blocks/block_<model>.html`, run `node build/browser_test.js <tool>`, then
 re-paste the block. No push required for the site, but push anyway so GitHub
 matches what is live. Leave the script address at `@main`.
 
@@ -280,11 +292,11 @@ no test would have.
 | Change | Also update |
 | --- | --- |
 | Capacity numbers, thresholds, spring ranges, selection order, part-number format | Nothing |
-| A new **output** field (new key in the `match` dict) | `wrapper.js` **and** `reference.py` field lists |
-| A new **input** the user supplies | a control in `block.html`, its `buildInput()`, plus `wrapper.js` and `reference.py`; add it to `scenarios.json`'s `random` block |
-| Renaming injected globals, the entry signature, or `match` keys | `wrapper.js`, `reference.py`, `tool.json` |
+| A new **output** field (new key in the `match` dict) | `wrapper_<model>.js` **and** `reference_<model>.py` field lists |
+| A new **input** the user supplies | a control in `block_<model>.html`, its `buildInput()`, plus `wrapper_<model>.js` and `reference_<model>.py`; add it to `scenarios_<model>.json`'s `random` block |
+| Renaming injected globals, the entry signature, or `match` keys | `wrapper_<model>.js`, `reference_<model>.py`, `tool_<model>.json` |
 
-`wrapper.js` and `reference.py` **must change together** — they are compared
+`wrapper_<model>.js` and `reference_<model>.py` **must change together** — they are compared
 field for field, so editing one alone fails the differential test. That is the
 point of having both.
 
@@ -317,15 +329,15 @@ in **two copies** — `tools/model-121/` and the 121 section of
   R1210813 at a 7" wc outlet reads the 7" wc column, where 2" pipe runs from
   just above 3 psi up to 50 psi inclusive, so 50 psi gives 2" and 51 psi gives
   3". It replaced an inlet-only rule that ignored the outlet. Note its callers:
-  all-models calls it **inside** `algorithm.py`, but model-121 calls it from
-  **`wrapper.js` and `reference.py`**, outside the algorithm, so a signature
+  all-models calls it **inside** `algorithm_<model>.py`, but model-121 calls it from
+  **`wrapper_<model>.js` and `reference_<model>.py`**, outside the algorithm, so a signature
   change there is three edits, not two (section 7). Three readings of the
   drawing are awaiting confirmation from USG (section 13).
 
 ### Pressures, units and validation
 
 * **Unit conversion lives in the wrapper**, in `toPsi()` (`to_psi()` in
-  `reference.py`): bar × 14.5, kPa ÷ 6.89476, in wc ÷ 28, oz ÷ 16. The block
+  `reference_<model>.py`): bar × 14.5, kPa ÷ 6.89476, in wc ÷ 28, oz ÷ 16. The block
   sends the number and the unit name exactly as typed; the algorithm only ever
   sees psi. Every tool has its own copy, so a factor change is sixteen edits.
 * **The MAIP takes psi, bar or kPa**, converted like the inlet. In psi it is
@@ -386,8 +398,8 @@ in **two copies** — `tools/model-121/` and the 121 section of
 ### Adding a ninth tool
 
 Copy an existing `tools/<slug>/` folder, drop in the Python, fill in
-`tool.json`, adapt `wrapper.js` + `reference.py` + `block.html` + `form-map.js`,
-add a `random` block to `scenarios.json`, and **add the slug to `matrix.tool`
+`tool_<model>.json`, adapt `wrapper_<model>.js` + `reference_<model>.py` + `block_<model>.html` + `form-map_<model>.js`,
+add a `random` block to `scenarios_<model>.json`, and **add the slug to `matrix.tool`
 in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
 
 ---
@@ -400,7 +412,7 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures.json`. 430 checks currently. In CI
+  checks the rendered page against `fixtures_<model>.json`. 430 checks currently. In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,
@@ -413,7 +425,7 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   fails.
 * **`build/fault_sweep.py`** walks each tool's input ranges looking for inputs
   the algorithm cannot answer (a spring colour missing from a table, and so on).
-* **`fixtures.json`** pins exact expected output. Since 2 December 2026 CI no
+* **`fixtures_<model>.json`** pins exact expected output. Since 2 December 2026 CI no
   longer fails when it is stale: it regenerates it, commits it, and prints the
   answers that changed in the "Update expected results" step. That keeps data
   changes from being blocked, but it moves the job of catching an *accidental*
@@ -436,7 +448,7 @@ Keep it in the pipeline. Every one of these was invisible by inspection:
 * `$GLOBALS` was hardcoded with the all-models global names, so a tool that did
   not inject a given global still reported it present via
   `'name' in globals()` — and then referenced an undefined variable. It is now
-  generated per tool from `tool.json`.
+  generated per tool from `tool_<model>.json`.
 * Computing the elevation reduction before validation made Python raise
   `ZeroDivisionError` when inlet equals outlet while JavaScript produced `NaN`.
   All eight tools had it; all now validate first.
@@ -444,14 +456,14 @@ Keep it in the pipeline. Every one of these was invisible by inspection:
 * Adding a parameter to `run_regulator_selection461` without updating its call
   site in `allmodels_selector` raised `TypeError` on every 461 selection.
 * The same again, quieter: `body_size_min121` gained an outlet argument and the
-  model-121 calls in `wrapper.js` and `reference.py` kept passing two. Python
+  model-121 calls in `wrapper_<model>.js` and `reference_<model>.py` kept passing two. Python
   raised `TypeError`, which the wrapper's `try` swallowed, so it showed **no**
   pipe note; JavaScript filled the missing argument with `undefined`, which
   compares false against every column, so it fell through to the last column
   and showed **a wrong** one. The build was clean; only this test noticed.
 
 When changing a signature, grep the whole tool folder, not just
-`algorithm.py` — call sites live in `wrapper.js` and `reference.py` too:
+`algorithm_<model>.py` — call sites live in `wrapper_<model>.js` and `reference_<model>.py` too:
 
 ```
 grep -rn "function_name" tools/
@@ -518,7 +530,7 @@ consider them:
 Do **not** simply return `None` for the monitor spring: the tool would then
 present a monitor selection with no monitor spring named, which is worse than
 declining. Whichever you choose, apply it to **both**
-`tools/all-models/algorithm.py` and `tools/model-461/algorithm.py` — they hold
+`tools/all-models/algorithm_all-models.py` and `tools/model-461/algorithm_461.py` — they hold
 separate copies. The input is pinned as an edge case in both.
 
 ### Fixed, for the record
@@ -529,7 +541,7 @@ separate copies. The input is pinned as an edge case in both.
   narrow band of inputs reaches a 121-8-HP at all — in all-models the sweep
   found none, because the 121/122 sits last in the priority order — so this was
   rare in the field and is thinly covered by tests. `model-121`'s
-  `scenarios.json` pins one case; keep it.
+  `scenarios_<model>.json` pins one case; keep it.
 
 * **all-models and model-461**: `diap_map` was keyed `'8" AL'` while the sizing
   code emits `'8" Al'`, so the lookup missed, `diap` fell through to `'EXTCON'`
@@ -897,18 +909,19 @@ Details that were deliberate and are easy to undo by accident:
   "Check fixtures are current" (the 046 data change on 2 December 2026 did).
   CI now regenerates them itself — but the diff it prints is the only place an
   unintended change shows up, so read it.
-* **Files with the same name overwrite each other** when attached together —
-  every tool's algorithm is `algorithm.py`. Rename before sending files for
-  review, or one silently goes missing.
+* **Files with the same name overwrite each other** when attached together.
+  Every tool's algorithm used to be `algorithm_<model>.py`, so one silently went
+  missing. Since 14 December 2026 each file carries its model in its name
+  (section 4), which fixed it.
 * `.github/` is a dot-folder: drag-and-drop upload skips it. Type the path in
   **Add file → Create new file** instead.
 * Actions needs **Read and write** workflow permissions, or the build passes but
   never commits the rebuilt `dist/`.
-* Editing `wrapper.js` without `reference.py` (or vice versa) fails the
+* Editing `wrapper_<model>.js` without `reference_<model>.py` (or vice versa) fails the
   differential test — by design.
 * Bulk find-and-replace across a block leaks the wrong tool's name into user
   copy. Check the PDF subtitle after any rename.
-* Adding a tooltip changes the count that `form-map.js` asserts. The 121 is at
+* Adding a tooltip changes the count that `form-map_<model>.js` asserts. The 121 is at
   8 since it gained the V-Port question.
 * jsPDF cannot initialise under jsdom, so the browser tests verify the PDF's
   *data* but not its rendered layout. Download a real PDF after changing PDF

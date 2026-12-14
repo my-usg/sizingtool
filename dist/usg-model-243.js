@@ -3,7 +3,7 @@
  * Holland Supply Company
  *
  * GENERATED FILE - DO NOT EDIT.
- * Built from tools/model-243/algorithm.py by build/build.py.
+ * Built from tools/model-243/algorithm_243.py by build/build.py.
  * Edit the Python, push, and CI regenerates this file.
  *
  * tool:      model-243

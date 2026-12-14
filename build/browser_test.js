@@ -7,10 +7,12 @@
  *   node build/browser_test.js all-models      # one tool
  *
  * Per tool it reads:
- *   tools/<slug>/tool.json       method name, bundle filename
- *   tools/<slug>/block.html      the block that gets pasted into the site
- *   tools/<slug>/fixtures.json   expected output, from the Python reference
- *   tools/<slug>/form-map.js     how to drive this tool's controls
+ *   tools/<slug>/tool_<model>.json       method name, bundle filename
+ *   blocks/block_<model>.html            the block that gets pasted into the site
+ *   tools/<slug>/fixtures_<model>.json   expected output, from the Python reference
+ *   tools/<slug>/form-map_<model>.js     how to drive this tool's controls
+ * <model> is the folder name with any leading "model-" dropped: 143, rpc,
+ * all-models.
  *   dist/<output>                the built algorithm
  */
 const fs = require('fs');
@@ -27,6 +29,15 @@ const ROOT = path.join(__dirname, '..');
 const QUOTE_MODE = true;
 const QUOTE_URL = 'https://hollandsupplycompany.com/contact';
 const TOOLS_DIR = path.join(ROOT, 'tools');
+const BLOCKS_DIR = path.join(ROOT, 'blocks');
+
+// A tool's own files are named for its model: tools/model-143/tool_143.json,
+// blocks/block_143.html. The suffix is the folder name minus "model-".
+function modelOf(slug) { return slug.startsWith('model-') ? slug.slice('model-'.length) : slug; }
+function toolFile(slug, stem, ext) {
+  return path.join(TOOLS_DIR, slug, stem + '_' + modelOf(slug) + ext);
+}
+function blockFile(slug) { return path.join(BLOCKS_DIR, 'block_' + modelOf(slug) + '.html'); }
 
 let pass = 0, fail = 0;
 function check(name, cond, extra) {
@@ -37,7 +48,7 @@ function check(name, cond, extra) {
 function discover(slugs) {
   if (slugs.length) {
     for (const slug of slugs) {
-      if (!fs.existsSync(path.join(TOOLS_DIR, slug, 'tool.json'))) {
+      if (!fs.existsSync(toolFile(slug, 'tool', '.json'))) {
         console.error('no such tool:', slug);
         process.exit(1);
       }
@@ -45,7 +56,7 @@ function discover(slugs) {
     return slugs;
   }
   return fs.readdirSync(TOOLS_DIR)
-    .filter(d => fs.existsSync(path.join(TOOLS_DIR, d, 'tool.json')))
+    .filter(d => fs.existsSync(toolFile(d, 'tool', '.json')))
     .sort();
 }
 
@@ -159,9 +170,8 @@ const ITEMS_LAYOUT = new Set(['all-models', 'model-046', 'model-121', 'model-143
 const SEAT_NAMES = { 'BUNA': 'Buna-N', 'Poly-Tan': 'Poly-U Tan', 'Poly-Red': 'Poly-U Red' };
 
 async function testTool(slug) {
-  const toolDir = path.join(TOOLS_DIR, slug);
-  const cfg = JSON.parse(fs.readFileSync(path.join(toolDir, 'tool.json'), 'utf8'));
-  const blockHtml = fs.readFileSync(path.join(toolDir, 'block.html'), 'utf8');
+  const cfg = JSON.parse(fs.readFileSync(toolFile(slug, 'tool', '.json'), 'utf8'));
+  const blockHtml = fs.readFileSync(blockFile(slug), 'utf8');
   const bundlePath = path.join(ROOT, 'dist', cfg.output);
   if (!fs.existsSync(bundlePath)) {
     console.error(`\n${slug}: dist/${cfg.output} missing - run python3 build/build.py ${slug}`);
@@ -169,8 +179,8 @@ async function testTool(slug) {
     return;
   }
   const bundle = fs.readFileSync(bundlePath, 'utf8');
-  const fixtures = JSON.parse(fs.readFileSync(path.join(toolDir, 'fixtures.json'), 'utf8'));
-  const formMap = require(path.join(toolDir, 'form-map.js'));
+  const fixtures = JSON.parse(fs.readFileSync(toolFile(slug, 'fixtures', '.json'), 'utf8'));
+  const formMap = require(toolFile(slug, 'form-map', '.js'));
   // The CDN <script> is swapped for the local bundle - the same file jsDelivr
   // will serve, so no network is needed. Everything else is byte-for-byte the
   // block that gets pasted into the site.
@@ -218,7 +228,7 @@ async function testTool(slug) {
 
   // A tool that produces a pipe requirement must surface it in the PDF too,
   // not only in the on-page info box.
-  const wrapper = fs.readFileSync(path.join(toolDir, 'wrapper.js'), 'utf8');
+  const wrapper = fs.readFileSync(toolFile(slug, 'wrapper', '.js'), 'utf8');
   // Wrappers spell it either `out.pipe_note = ...` or `pipe_note: ...` in the
   // returned object literal, so just look for the field name.
   if (wrapper.indexOf('pipe_note') !== -1) {
