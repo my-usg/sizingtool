@@ -27,10 +27,10 @@ const ROOT = path.join(__dirname, '..');
 // block with it off shows "Contact for a Quote", pointing at QUOTE_URL, in
 // place of Add to Cart, with no prices and no account-pricing note, and the
 // test holds it to that; a block listed here gets the full cart and
-// logged-in pricing checks instead. Since 14 December 2026 only the All Models
-// block has pricing on, for testing. Add a tool here when its block's pricing
-// is turned back on (CONTINUITY.md, section 10).
-const PRICING_ON = new Set(['all-models']);
+// logged-in pricing checks instead. Every block has pricing off (14 December
+// 2026). Add a tool here when its block's pricing is turned back on, e.g.
+// new Set(['all-models']) (CONTINUITY.md, section 10).
+const PRICING_ON = new Set([]);
 const QUOTE_URL = 'https://hollandsupplycompany.com/contact';
 const TOOLS_DIR = path.join(ROOT, 'tools');
 const BLOCKS_DIR = path.join(ROOT, 'blocks');

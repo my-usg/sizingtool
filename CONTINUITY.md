@@ -428,7 +428,7 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 444 checks
+  checks the rendered page against `fixtures_<model>.json`. 438 checks
   currently: eight are the USG blocks' bundle addresses (section 6), and the
   count moves with how many blocks have pricing on (`PRICING_ON`, section 10).
   Each one adds seven logged-in and anonymous price display checks
@@ -591,11 +591,7 @@ separate copies. The input is pinned as an edge case in both.
 
 ## 10. Add to Cart
 
-> **Switched off again (14 December 2026), except on the All Models block.**
-> `blocks/hsc/block_all-models.html` has pricing on, for testing the price
-> endpoint once it recognises logged-in customers. It is identical to the
-> `pricing2` version, with prices, Add to Cart and the logged-in discount
-> display. The other seven HSC blocks show **Contact
+> **Switched off again (14 December 2026).** All eight HSC blocks show **Contact
 > for a Quote** in place of Add to Cart, linking to
 > `https://hollandsupplycompany.com/contact`, with no prices, line total or
 > account-pricing note. Lead times, the quantity box and the include-kit
@@ -604,13 +600,15 @@ separate copies. The input is pinned as an edge case in both.
 > list price.
 >
 > History: off from November, restored on 14 December (commit `pricing1`),
-> logged-in pricing added the same day (`pricing2`, section 12), then off again.
+> logged-in pricing added the same day (`pricing2`, section 12), then off again
+> (`pricingundo`). The All Models block alone was switched back on for testing
+> (`price4`) and off again later that day. Pricing can be switched per block.
 >
 > **Nothing was deleted**, including the logged-in pricing. Each switched-off
 > line is a comment marked `PRICING OFF`, in four places per block; the first,
 > beside `CART_ENDPOINT`, explains the rest. Pricing is set **per block** in
 > `build/browser_test.js`: `PRICING_ON` lists the tools whose blocks have it on
-> (`all-models` today). Those get the full cart and logged-in pricing checks;
+> (none today). Those get the full cart and logged-in pricing checks;
 > every other block is held to the quote button. A block whose state does not
 > match the list fails the test.
 >
