@@ -23,12 +23,14 @@ const { JSDOM } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..');
 
-// PRICING OFF (temporary, November 2026). The blocks show "Contact for a
-// Quote", pointing at QUOTE_URL, in place of Add to Cart, with no prices and no
-// account-pricing note. While this is true the test holds them to that; set it
-// to false when pricing is turned back on, and the full cart checks below run
-// again unchanged.
-const QUOTE_MODE = true;
+// Which HSC blocks have pricing on. Pricing can be on or off per block: a
+// block with it off shows "Contact for a Quote", pointing at QUOTE_URL, in
+// place of Add to Cart, with no prices and no account-pricing note, and the
+// test holds it to that; a block listed here gets the full cart and
+// logged-in pricing checks instead. Since 14 December 2026 only the All Models
+// block has pricing on, for testing. Add a tool here when its block's pricing
+// is turned back on (CONTINUITY.md, section 10).
+const PRICING_ON = new Set(['all-models']);
 const QUOTE_URL = 'https://hollandsupplycompany.com/contact';
 const TOOLS_DIR = path.join(ROOT, 'tools');
 const BLOCKS_DIR = path.join(ROOT, 'blocks');
@@ -186,6 +188,7 @@ const ITEMS_LAYOUT = new Set(['all-models', 'model-046', 'model-121', 'model-143
 const SEAT_NAMES = { 'BUNA': 'Buna-N', 'Poly-Tan': 'Poly-U Tan', 'Poly-Red': 'Poly-U Red' };
 
 async function testTool(slug) {
+  const QUOTE_MODE = !PRICING_ON.has(slug);
   const cfg = JSON.parse(fs.readFileSync(toolFile(slug, 'tool', '.json'), 'utf8'));
   const blockHtml = fs.readFileSync(blockFile(slug), 'utf8');
   const bundlePath = path.join(ROOT, 'dist', cfg.output);

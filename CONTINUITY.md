@@ -428,10 +428,11 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 438 checks while
-  pricing is off (`QUOTE_MODE = true`, section 10), eight of them the USG
-  blocks' bundle addresses (section 6); 486 with pricing on, when 56 more check
-  the logged-in and anonymous price display (section 12). In CI
+  checks the rendered page against `fixtures_<model>.json`. 444 checks
+  currently: eight are the USG blocks' bundle addresses (section 6), and the
+  count moves with how many blocks have pricing on (`PRICING_ON`, section 10).
+  Each one adds seven logged-in and anonymous price display checks
+  (section 12): 438 with none on, 486 with all eight. In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,
@@ -590,7 +591,11 @@ separate copies. The input is pinned as an edge case in both.
 
 ## 10. Add to Cart
 
-> **Switched off again (14 December 2026).** Every HSC block shows **Contact
+> **Switched off again (14 December 2026), except on the All Models block.**
+> `blocks/hsc/block_all-models.html` has pricing on, for testing the price
+> endpoint once it recognises logged-in customers. It is identical to the
+> `pricing2` version, with prices, Add to Cart and the logged-in discount
+> display. The other seven HSC blocks show **Contact
 > for a Quote** in place of Add to Cart, linking to
 > `https://hollandsupplycompany.com/contact`, with no prices, line total or
 > account-pricing note. Lead times, the quantity box and the include-kit
@@ -603,15 +608,17 @@ separate copies. The input is pinned as an edge case in both.
 >
 > **Nothing was deleted**, including the logged-in pricing. Each switched-off
 > line is a comment marked `PRICING OFF`, in four places per block; the first,
-> beside `CART_ENDPOINT`, explains the rest. `build/browser_test.js` has
-> `QUOTE_MODE = true`, so it checks the quote button instead of the cart and
-> skips the logged-in pricing checks.
+> beside `CART_ENDPOINT`, explains the rest. Pricing is set **per block** in
+> `build/browser_test.js`: `PRICING_ON` lists the tools whose blocks have it on
+> (`all-models` today). Those get the full cart and logged-in pricing checks;
+> every other block is held to the quote button. A block whose state does not
+> match the list fails the test.
 >
 > **To turn pricing back on:** in each of the eight HSC blocks, search for
 > `PRICING OFF` and do what each note says (uncomment the line or lines after
 > it; in the results, also delete the two Contact for a Quote lines). Delete
-> `QUOTE_URL` and its note. Set `QUOTE_MODE = false` in the browser test, run
-> it (all 486 checks must pass), then paste the blocks. It is a block-only
+> `QUOTE_URL` and its note. Add the tool to `PRICING_ON` in the browser test,
+> run it (it must pass), then paste the block. It is a block-only
 > change, so no push is needed for it to work. Following the notes gives back
 > the `pricing2` blocks byte for byte; that was checked when switching off.
 > Fix the endpoint first (open item 17), or customers who are logged in will
