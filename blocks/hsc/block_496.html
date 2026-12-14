@@ -420,6 +420,14 @@
 #usg-sizing-tool .usg-price + .usg-avail { margin-top: 14px; }
 /* Price missing but an estimate present: no gap to close. */
 #usg-sizing-tool .usg-price[hidden] + .usg-avail { margin-top: 0; }
+/* The list price, struck through in front of a logged-in customer's lower
+   price. Smaller and muted so the price they pay reads first. */
+#usg-sizing-tool .usg-price .usg-listprice {
+  font-size: 18px !important; font-weight: 400 !important;
+  color: rgba(49, 51, 63, 0.55) !important; margin-right: 6px;
+  text-decoration: line-through;
+}
+#usg-sizing-tool .usg-signin[hidden] { display: none !important; }
 #usg-sizing-tool .usg-price small {
   font-size: 15px !important; font-weight: 400;
   color: rgba(49, 51, 63, 0.65) !important; margin-left: 7px;
@@ -631,9 +639,10 @@ function buildInput() {
 var CART_ENDPOINT = 'https://hollandsupplycompany.com/api/sizing-tool/add-to-cart';
 
 // The account-pricing note that sits above Add to Cart on the product pages.
-// It shows unconditionally: the tool cannot tell whether this visitor is
-// signed in or already on account pricing, and a note about better prices is
-// harmless to someone who already has them.
+// It is rendered on every result and hidden by paintInfo() once a price comes
+// back showing this visitor is on account pricing. A logged-in visitor whose
+// prices are all list price still sees it: the tool cannot tell them apart
+// from an anonymous one.
 // Both links go to the one login page - registration is reached from there -
 // so there is a single URL to keep right. Absolute, matching CART_ENDPOINT
 // above.
@@ -863,11 +872,33 @@ function currencyOf(rec) {
   return (rec.price && rec.price.currency) ||
          (rec.list_price && rec.list_price.currency) || 'USD';
 }
+// A logged-in customer's own price comes back in `price`, with list price
+// beside it in `list_price`. When theirs is lower, the list price is shown
+// struck through in front of it, so the discount is visible rather than just
+// the discounted figure. An anonymous visitor gets list price in both, so
+// nothing is struck through.
+function listOf(rec) { return rec ? amountOf(rec.list_price) : undefined; }
+function isDiscounted(rec) {
+  var v = priceOf(rec), list = listOf(rec);
+  return v !== undefined && list !== undefined && list > v;
+}
+// Whether this visitor is on account pricing for this part: the endpoint says
+// the price is theirs, or it is below list (a price-group discount can arrive
+// without the customer-specific flag).
+function hasAccountPricing(rec) {
+  return !!(rec && ((rec.price && rec.price.is_customer_specific) || isDiscounted(rec)));
+}
 function priceHtml(rec) {
   var v = priceOf(rec);
   if (v === undefined) return '';
-  var html = esc(money(v, currencyOf(rec)));
+  var cur = currencyOf(rec);
+  var html = esc(money(v, cur));
+  if (isDiscounted(rec)) {
+    html = '<s class="usg-listprice" aria-label="List price ' + esc(money(listOf(rec), cur)) + '">' +
+      esc(money(listOf(rec), cur)) + '</s> ' + html;
+  }
   if (rec.price && rec.price.is_customer_specific) html += ' <small>your account price</small>';
+  else if (isDiscounted(rec)) html += ' <small>your price</small>';
   return html;
 }
 
@@ -970,6 +1001,19 @@ function paintInfo(root) {
     }
     tot.textContent = ok ? 'Total ' + money(sum, cur) : '';
     tot.hidden = !ok;
+  }
+
+  // "You may qualify for lower pricing - log in" is wrong for a customer who is
+  // logged in and already on account pricing, so it goes once any part on
+  // screen comes back with their price. Until then - and for every anonymous
+  // visitor - it stays.
+  var note = wrap ? wrap.querySelector('.usg-signin') : null;
+  if (note) {
+    var acct = false;
+    for (i = 0; i < prices.length; i++) {
+      if (hasAccountPricing(priceCache[prices[i].getAttribute('data-price-for')])) acct = true;
+    }
+    note.hidden = acct;
   }
 }
 

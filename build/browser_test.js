@@ -570,6 +570,73 @@ async function testTool(slug) {
     check(fx.name, problems.length === 0, problems.join('; '));
   }
 
+  // Prices come from the site's price endpoint, which answers with the
+  // logged-in customer's own price when the session cookie is sent. jsdom has
+  // no fetch, so a fake one stands in for the endpoint here: once as a
+  // logged-in customer on account pricing, once as an anonymous visitor.
+  if (!QUOTE_MODE) {
+    console.log(`\n=== ${slug}: logged-in pricing ===`);
+    const fx = fixtures.find(f => f.expected && f.expected.selected &&
+      (f.expected.part_numbers || []).length);
+    const fmt = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    async function priced(loggedIn) {
+      const dom = makePage();
+      const calls = [];
+      dom.window.fetch = function (url, opts) {
+        calls.push({ url: String(url), opts: opts || {} });
+        if (String(url).indexOf('/api/chatbot/products') === 0) {
+          const sku = decodeURIComponent(String(url).split('sku=')[1] || '');
+          const body = loggedIn
+            ? { sku, price: { amount: '80.00', currency: 'USD', is_customer_specific: true, price_group: 'test' },
+                list_price: { amount: '100.00', currency: 'USD' } }
+            : { sku, price: { amount: '100.00', currency: 'USD', is_customer_specific: false },
+                list_price: { amount: '100.00', currency: 'USD' } };
+          return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(body) });
+        }
+        return Promise.resolve({ ok: false, status: 503, json: () => Promise.resolve(null) });
+      };
+      const d = driver(dom);
+      formMap.fill(d, fx.input);
+      await d.run();
+      await new Promise(r => setTimeout(r, 60));
+      const out = d.doc.getElementById('usg-output');
+      const wrap = out.querySelector('.usg-cart[data-items]');
+      const qty = (wrap.getAttribute('data-items') || '').split('|').filter(Boolean)
+        .reduce((n, p) => n + (Number(p.split('~')[1]) || 1), 0);
+      const shown = Array.from(out.querySelectorAll('.usg-price')).filter(e => !e.hidden);
+      const note = out.querySelector('.usg-signin');
+      const tot = out.querySelector('.usg-total');
+      return { calls, qty, shown, note, tot };
+    }
+    if (!fx) {
+      check('logged-in pricing: a fixture with a part number exists', false);
+    } else {
+      const a = await priced(true);
+      const priceCalls = a.calls.filter(c => c.url.indexOf('/api/chatbot/products') === 0);
+      check('price lookup sends the login cookie (credentials: include)',
+        priceCalls.length > 0 && priceCalls.every(c => c.opts.credentials === 'include'),
+        JSON.stringify(priceCalls.map(c => c.opts)));
+      check('logged in: list price struck through, account price shown and labelled',
+        a.shown.length > 0 && a.shown.every(e => {
+          const s = e.querySelector('s.usg-listprice');
+          return s && s.textContent === '$100.00' && /\$80\.00/.test(e.textContent) &&
+            /your account price/.test(e.textContent);
+        }), a.shown.map(e => e.innerHTML).join(' | '));
+      check('logged in: total uses the account price',
+        !a.tot.hidden && a.tot.textContent === 'Total ' + fmt(80 * a.qty), a.tot.textContent);
+      check('logged in: "log in for lower pricing" note is hidden', a.note && a.note.hidden);
+
+      const b = await priced(false);
+      check('anonymous: one price, nothing struck through, no account label',
+        b.shown.length > 0 && b.shown.every(e => !e.querySelector('s') &&
+          /\$100\.00/.test(e.textContent) && !/your (account )?price/.test(e.textContent)),
+        b.shown.map(e => e.innerHTML).join(' | '));
+      check('anonymous: total uses list price',
+        !b.tot.hidden && b.tot.textContent === 'Total ' + fmt(100 * b.qty), b.tot.textContent);
+      check('anonymous: "log in for lower pricing" note still shows', b.note && !b.note.hidden);
+    }
+  }
+
   console.log(`\n=== ${slug}: algorithm fails to load ===`);
   {
     const d = driver(makePage({ omitAlgorithm: true }));

@@ -428,8 +428,9 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 430 checks currently,
-  eight of them the USG blocks' bundle addresses (section 6). In CI
+  checks the rendered page against `fixtures_<model>.json`. 486 checks currently:
+  eight are the USG blocks' bundle addresses (section 6) and 56 the logged-in and
+  anonymous price display (section 12). In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,
@@ -765,6 +766,21 @@ and both slots stay hidden when a lookup fails — the panel with them.
   with `credentials: 'include'`. Without the session cookie the endpoint
   answers with list price rather than the customer's price, so the credentials
   are not optional.
+* **Logged-in pricing** (since 14 December 2026). The block shows `price`,
+  falling back to `list_price`. When `price` is below `list_price` the list
+  price is shown **struck through** in front of it, so the customer sees the
+  discount and not just a number; "your account price" follows when the
+  endpoint sets `is_customer_specific` ("your price" for a discount without
+  that flag). The line total uses the same price. The "You may qualify for
+  lower pricing… Login" note hides itself once any part on screen comes back
+  on account pricing; a logged-in customer whose prices are all list price
+  still sees it, since the tool cannot tell them from an anonymous visitor.
+  Prices are fetched once per page load, so a customer who logs in in another
+  tab must reload the sizing page. The browser test fakes the endpoint both
+  ways (logged in at $80 against $100 list, and anonymous) and checks all of
+  this, including that the request sends the login cookie. Whether the real
+  endpoint returns a logged-in customer's price is outside the test: check it
+  from the browser console while logged in, as in section 13.
 * **Lead time**: `POST` to `LEAD_TIME_ENDPOINT`, one call for the whole
   selection (it takes 1-8 items; a selection is at most three). An estimate is
   quoted *for a quantity*, so it is cached against one and re-requested when
@@ -888,7 +904,15 @@ Details that were deliberate and are easy to undo by accident:
 
    If USG reads any of these differently, it is a data change to
    `pipe_size121` in **both** `tools/model-121/` and `tools/all-models/`.
-17. **Watch the first few releases on `@main`** (section 3). The blocks went
+17. **Confirm the price endpoint returns a logged-in customer's own price.**
+   The blocks show it when it does (section 12), but that has only been tested
+   against a fake endpoint. Logged in as a customer with account pricing, on any
+   sizing tool page, run in the browser console:
+   `fetch('/api/chatbot/products?sku=R.143-1.3/4.14.11', {credentials:'include'}).then(r=>r.json()).then(console.log)`
+   — `price.amount` should be below `list_price.amount`, or
+   `price.is_customer_specific` true. If both still show list price, the fix is
+   in the endpoint, not the blocks.
+18. **Watch the first few releases on `@main`** (section 3). The blocks went
    back to it on 2 December 2026 after an earlier report that `@main` stayed
    stale for hours after a purge — a report never confirmed, since the stale
    page seen on 9 November turned out to be pinned. If a page lags more than a
