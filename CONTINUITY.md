@@ -428,7 +428,7 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 438 checks currently,
+  checks the rendered page against `fixtures_<model>.json`. 430 checks currently,
   eight of them the USG blocks' bundle addresses (section 6). In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
@@ -588,26 +588,17 @@ separate copies. The input is pinned as an edge case in both.
 
 ## 10. Add to Cart
 
-> **Switched off for now (November 2026).** Every block shows **Contact for a
-> Quote** in place of Add to Cart, linking to
-> `https://hollandsupplycompany.com/contact`, and shows no prices, line total
-> or account-pricing note. Lead times, the quantity box and the include-kit
-> checkbox still work. Nothing was deleted: each switched-off line is still in
-> the block as a comment marked `PRICING OFF` - four places per block, the
-> first beside `CART_ENDPOINT` explaining the rest. `build/browser_test.js`
-> has a matching `QUOTE_MODE = true` that checks the quote button instead of
-> the cart.
+> **Pricing and Add to Cart are on** in the HSC blocks. They were switched
+> off from November to 14 December 2026, with a "Contact for a Quote" button to
+> `https://hollandsupplycompany.com/contact` in their place, and restored by
+> following the `PRICING OFF` notes the switch-off had left in each block. The
+> restored blocks matched their pre-switch-off versions line for line, apart
+> from the newer `@main` script address. To switch pricing off again, the
+> change is in git history: commit `66fe2d3`, which also set `QUOTE_MODE = true`
+> in `build/browser_test.js` so the test checks the quote button instead of the
+> cart. `QUOTE_MODE` is `false` now.
 >
-> **To turn pricing back on:** in each of the eight HSC blocks, search for
-> `PRICING OFF` and do what each note says (uncomment the line or lines after
-> it; in the results, also delete the two Contact for a Quote lines). Delete
-> `QUOTE_URL` and its note. Set `QUOTE_MODE = false` in the browser test, run
-> it - the full cart checks must pass - then paste the blocks. It is a
-> block-only change, so no push is needed for it to work (section 3). This was
-> rehearsed when it was switched off: following the notes gives back the
-> original blocks line for line, and the original 422 checks pass.
->
-> Everything below describes the cart as it works when switched on.
+> The USG blocks have never had prices or a cart (section 6).
 
 A result with a control line kit shows an **"Include control line kit"**
 checkbox, ticked by default. Unticked, the kit leaves the cart URL and the
@@ -902,9 +893,6 @@ Details that were deliberate and are easy to undo by accident:
    stale for hours after a purge — a report never confirmed, since the stale
    page seen on 9 November turned out to be pinned. If a page lags more than a
    few minutes after a green run, move `dist/` to GitHub Pages.
-18. **Pricing and Add to Cart are switched off** (section 10), with Contact for
-   a Quote in their place. Turn them back on when Holland is ready; the steps
-   are in section 10.
 
 ---
 

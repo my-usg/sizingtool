@@ -28,7 +28,7 @@ const ROOT = path.join(__dirname, '..');
 // account-pricing note. While this is true the test holds them to that; set it
 // to false when pricing is turned back on, and the full cart checks below run
 // again unchanged.
-const QUOTE_MODE = true;
+const QUOTE_MODE = false;
 const QUOTE_URL = 'https://hollandsupplycompany.com/contact';
 const TOOLS_DIR = path.join(ROOT, 'tools');
 const BLOCKS_DIR = path.join(ROOT, 'blocks');
