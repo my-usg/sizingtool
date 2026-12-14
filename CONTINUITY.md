@@ -428,9 +428,10 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 486 checks currently:
-  eight are the USG blocks' bundle addresses (section 6) and 56 the logged-in and
-  anonymous price display (section 12). In CI
+  checks the rendered page against `fixtures_<model>.json`. 438 checks while
+  pricing is off (`QUOTE_MODE = true`, section 10), eight of them the USG
+  blocks' bundle addresses (section 6); 486 with pricing on, when 56 more check
+  the logged-in and anonymous price display (section 12). In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,
@@ -589,17 +590,35 @@ separate copies. The input is pinned as an edge case in both.
 
 ## 10. Add to Cart
 
-> **Pricing and Add to Cart are on** in the HSC blocks. They were switched
-> off from November to 14 December 2026, with a "Contact for a Quote" button to
-> `https://hollandsupplycompany.com/contact` in their place, and restored by
-> following the `PRICING OFF` notes the switch-off had left in each block. The
-> restored blocks matched their pre-switch-off versions line for line, apart
-> from the newer `@main` script address. To switch pricing off again, the
-> change is in git history: commit `66fe2d3`, which also set `QUOTE_MODE = true`
-> in `build/browser_test.js` so the test checks the quote button instead of the
-> cart. `QUOTE_MODE` is `false` now.
+> **Switched off again (14 December 2026).** Every HSC block shows **Contact
+> for a Quote** in place of Add to Cart, linking to
+> `https://hollandsupplycompany.com/contact`, with no prices, line total or
+> account-pricing note. Lead times, the quantity box and the include-kit
+> checkbox still work. It was on for one day: the price endpoint turned out not
+> to recognise a logged-in customer (open item 17), so every customer would see
+> list price.
 >
-> The USG blocks have never had prices or a cart (section 6).
+> History: off from November, restored on 14 December (commit `pricing1`),
+> logged-in pricing added the same day (`pricing2`, section 12), then off again.
+>
+> **Nothing was deleted**, including the logged-in pricing. Each switched-off
+> line is a comment marked `PRICING OFF`, in four places per block; the first,
+> beside `CART_ENDPOINT`, explains the rest. `build/browser_test.js` has
+> `QUOTE_MODE = true`, so it checks the quote button instead of the cart and
+> skips the logged-in pricing checks.
+>
+> **To turn pricing back on:** in each of the eight HSC blocks, search for
+> `PRICING OFF` and do what each note says (uncomment the line or lines after
+> it; in the results, also delete the two Contact for a Quote lines). Delete
+> `QUOTE_URL` and its note. Set `QUOTE_MODE = false` in the browser test, run
+> it (all 486 checks must pass), then paste the blocks. It is a block-only
+> change, so no push is needed for it to work. Following the notes gives back
+> the `pricing2` blocks byte for byte; that was checked when switching off.
+> Fix the endpoint first (open item 17), or customers who are logged in will
+> see list price.
+>
+> The USG blocks have never had prices or a cart (section 6). Everything below
+> describes the cart as it works when switched on.
 
 A result with a control line kit shows an **"Include control line kit"**
 checkbox, ticked by default. Unticked, the kit leaves the cart URL and the
@@ -766,7 +785,8 @@ and both slots stay hidden when a lookup fails — the panel with them.
   with `credentials: 'include'`. Without the session cookie the endpoint
   answers with list price rather than the customer's price, so the credentials
   are not optional.
-* **Logged-in pricing** (since 14 December 2026). The block shows `price`,
+* **Logged-in pricing** (written 14 December 2026; switched off with the rest
+  of pricing, section 10). The block shows `price`,
   falling back to `list_price`. When `price` is below `list_price` the list
   price is shown **struck through** in front of it, so the customer sees the
   discount and not just a number; "your account price" follows when the
@@ -904,14 +924,20 @@ Details that were deliberate and are easy to undo by accident:
 
    If USG reads any of these differently, it is a data change to
    `pipe_size121` in **both** `tools/model-121/` and `tools/all-models/`.
-17. **Confirm the price endpoint returns a logged-in customer's own price.**
-   The blocks show it when it does (section 12), but that has only been tested
-   against a fake endpoint. Logged in as a customer with account pricing, on any
-   sizing tool page, run in the browser console:
-   `fetch('/api/chatbot/products?sku=R.143-1.3/4.14.11', {credentials:'include'}).then(r=>r.json()).then(console.log)`
-   — `price.amount` should be below `list_price.amount`, or
-   `price.is_customer_specific` true. If both still show list price, the fix is
-   in the endpoint, not the blocks.
+17. **The price endpoint does not recognise a logged-in customer**, which is
+   why pricing is switched off (section 10). Tested 14 December 2026 while
+   logged in: `/api/chatbot/products` returned status 200 with
+   `"user": {"id": null, "email": null, "company_id": null}`, list price and
+   `is_customer_specific: false`, exactly as for an anonymous visitor. One
+   request from the same browser returned an HTML page instead of JSON. Both
+   are for the endpoint's maintainer; the blocks already send the session
+   cookie and show a discount when one comes back (section 12). To retest,
+   logged in as a customer with account pricing, on any sizing tool page, run
+   in the browser console:
+   `fetch('/api/chatbot/products?sku=' + encodeURIComponent('R.143-2.3/4.15.20'), {credentials:'include'}).then(r=>r.json()).then(console.log)`
+   (encode the part number as the blocks do; its `/` belongs in the value).
+   `user.id` must not be `null`, and for a part with a discount `price.amount`
+   should be below `list_price.amount`. Then turn pricing back on.
 18. **Watch the first few releases on `@main`** (section 3). The blocks went
    back to it on 2 December 2026 after an earlier report that `@main` stayed
    stale for hours after a purge — a report never confirmed, since the stale
