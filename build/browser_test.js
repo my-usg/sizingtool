@@ -8,7 +8,9 @@
  *
  * Per tool it reads:
  *   tools/<slug>/tool_<model>.json       method name, bundle filename
- *   blocks/block_<model>.html            the block that gets pasted into the site
+ *   blocks/hsc/block_<model>.html        the block pasted into hollandsupplycompany.com
+ *   blocks/usg/block_<model>_usg.html    the block pasted into the USG site (checked
+ *                                        for its bundle address only - see below)
  *   tools/<slug>/fixtures_<model>.json   expected output, from the Python reference
  *   tools/<slug>/form-map_<model>.js     how to drive this tool's controls
  * <model> is the folder name with any leading "model-" dropped: 143, rpc,
@@ -37,7 +39,21 @@ function modelOf(slug) { return slug.startsWith('model-') ? slug.slice('model-'.
 function toolFile(slug, stem, ext) {
   return path.join(TOOLS_DIR, slug, stem + '_' + modelOf(slug) + ext);
 }
-function blockFile(slug) { return path.join(BLOCKS_DIR, 'block_' + modelOf(slug) + '.html'); }
+// Two websites carry the tools, each with its own block per tool.
+function blockFile(slug) { return path.join(BLOCKS_DIR, 'hsc', 'block_' + modelOf(slug) + '.html'); }
+function usgBlockFile(slug) { return path.join(BLOCKS_DIR, 'usg', 'block_' + modelOf(slug) + '_usg.html'); }
+
+// Every block on both sites must load its bundle from @main. A commit hash in
+// that address freezes the page on that commit's bundle, so pushed changes
+// never reach it - which is what happened to the USG blocks until December
+// 2026.
+function bundleSrc(html) {
+  const m = html.match(/<script src="(https:\/\/cdn\.jsdelivr\.net\/gh\/[^"]+)"/);
+  return m ? m[1] : null;
+}
+function expectedSrc(cfg) {
+  return 'https://cdn.jsdelivr.net/gh/my-usg/sizingtool@main/dist/' + cfg.output;
+}
 
 let pass = 0, fail = 0;
 function check(name, cond, extra) {
@@ -203,8 +219,18 @@ async function testTool(slug) {
     check('prices are not fetched (PRICING OFF)',
       !/^[ \t]*for \(.*fetchPrice\(/m.test(blockHtml));
   }
-  check('loads its own bundle from jsDelivr',
-    blockHtml.indexOf('cdn.jsdelivr.net') !== -1 && blockHtml.indexOf('dist/' + cfg.output) !== -1);
+  check('loads its own bundle from jsDelivr at @main',
+    bundleSrc(blockHtml) === expectedSrc(cfg), bundleSrc(blockHtml));
+
+  // The USG site's block is not driven through the scenarios - it is an older
+  // layout with no cart - but it must still load this tool's bundle from @main.
+  if (fs.existsSync(usgBlockFile(slug))) {
+    const usgSrc = bundleSrc(fs.readFileSync(usgBlockFile(slug), 'utf8'));
+    check('USG block loads its own bundle from jsDelivr at @main',
+      usgSrc === expectedSrc(cfg), usgSrc);
+  } else {
+    check('USG block exists (' + path.relative(ROOT, usgBlockFile(slug)) + ')', false);
+  }
 
   // The PDF and print-fallback subtitles must name THIS tool. Blocks are
   // derived from one another, so a stale name leaks easily - the 461 and RPC

@@ -3,14 +3,14 @@
 Everything a new person (or a future me) needs to pick this up. Written to be
 read top to bottom once, then used as reference.
 
-Last updated 14 December 2026, against `VERSION` 1.1.0.
+Last updated 14 December 2026 (two websites), against `VERSION` 1.1.0.
 
 ---
 
 ## 1. What this is
 
-Eight gas regulator sizing tools on hollandsupplycompany.com. Each one is a
-form on a Concrete CMS page that sizes a USG regulator and returns a model,
+Eight gas regulator sizing tools, each on two websites: hollandsupplycompany.com
+and the USG site. Each one is a form on a Concrete CMS page that sizes a USG regulator and returns a model,
 capacity, part numbers, capacity tables and a downloadable PDF summary.
 
 They replaced embedded Streamlit apps (iframes pointing at `*.streamlit.app`).
@@ -35,7 +35,8 @@ dist/usg-<tool>.js               generated bundle, committed to the repo
       │
       │  served by jsDelivr from GitHub, at @main (section 3)
       ▼
-blocks/block_<model>.html          pasted into the Concrete page; loads the
+blocks/hsc/block_<model>.html      pasted into a Concrete page - one per tool
+blocks/usg/block_<model>_usg.html  on each of the two websites; each loads the
                                  bundle with a <script src> and renders results
 ```
 
@@ -164,16 +165,17 @@ tools/<tool>/                     one folder per sizing tool, 7 files each,
 ├─ fixtures_<model>.json          expected output - generated, but committed
 └─ form-map_<model>.js            how the browser test drives that form
 
-blocks/
-└─ block_<model>.html             the Concrete CMS block for each page
+blocks/                           one block per tool per website
+├─ hsc/block_<model>.html         hollandsupplycompany.com
+└─ usg/block_<model>_usg.html     the USG site - slightly different markup
 
 ```
 
 `<model>` is the folder name without "model-": tools/model-143/ holds
 algorithm_143.py, tools/model-rpc/ holds algorithm_rpc.py, and
-tools/all-models/ holds algorithm_all-models.py; the 143's block is
-blocks/block_143.html. The build scripts find files by this rule, so a file
-named any other way is invisible to them.
+tools/all-models/ holds algorithm_all-models.py; the 143's blocks are
+blocks/hsc/block_143.html and blocks/usg/block_143_usg.html. The build scripts
+find files by this rule, so a file named any other way is invisible to them.
 
 ```
 build/
@@ -205,7 +207,7 @@ README.md, DEPLOYING.md, VERSION
 | model-496 | `…/model-496` | `usg-model-496.js` | `860b588597c6` | `cf51bf643122` |
 | model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `8bf4279e24d0` | `bc6888fe47aa` |
 
-All eight blocks load `@main`. These are the hashes after the 2 December 2026
+All sixteen blocks, on both sites, load `@main`. These are the hashes after the 2 December 2026
 release (new `data046` in both the 046 and all-models copies). Update the table
 whenever a push changes a bundle — CI's rebuild commit lists the files that
 moved, and each one's hashes are near the end of it (search for `sources:`).
@@ -276,9 +278,23 @@ in the commit which ones.
 
 ### Change the page, PDF layout or copy
 
-Edit `blocks/block_<model>.html`, run `node build/browser_test.js <tool>`, then
-re-paste the block. No push required for the site, but push anyway so GitHub
-matches what is live. Leave the script address at `@main`.
+Each tool has a block on **two websites**: `blocks/hsc/block_<model>.html` for
+hollandsupplycompany.com and `blocks/usg/block_<model>_usg.html` for the USG
+site. They differ slightly (the USG blocks have no cart, prices or lead times,
+and send customers to Holland's sizing tools page instead), so a change to one
+usually needs making by hand in the other. Edit the block, run
+`node build/browser_test.js <tool>`, then re-paste it on its site. No push
+required for the site, but push anyway so GitHub matches what is live.
+
+**Leave every script address at `@main`**, on both sites. The browser test
+fails a block that loads anything else. Until 14 December 2026 the USG blocks
+were still pinned to `a822d31` / `7ccdaff`, so they never received the
+December 2 `data046` change; a copy of the HSC blocks pinned to `20b912b`
+nearly went into the repo the same day.
+
+The browser test drives only the HSC blocks through the scenarios. For the USG
+blocks it checks just the bundle address, so check a USG page by hand after
+changing its block.
 
 jsdom, which the browser test uses, does no layout, so it cannot tell whether
 fields line up or a label wraps. For layout work, render the block in headless
@@ -412,7 +428,8 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 430 checks currently. In CI
+  checks the rendered page against `fixtures_<model>.json`. 438 checks currently,
+  eight of them the USG blocks' bundle addresses (section 6). In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,
@@ -467,6 +484,7 @@ When changing a signature, grep the whole tool folder, not just
 
 ```
 grep -rn "function_name" tools/
+```
 
 ---
 
@@ -580,7 +598,7 @@ separate copies. The input is pinned as an edge case in both.
 > has a matching `QUOTE_MODE = true` that checks the quote button instead of
 > the cart.
 >
-> **To turn pricing back on:** in each of the eight blocks, search for
+> **To turn pricing back on:** in each of the eight HSC blocks, search for
 > `PRICING OFF` and do what each note says (uncomment the line or lines after
 > it; in the results, also delete the two Contact for a Quote lines). Delete
 > `QUOTE_URL` and its note. Set `QUOTE_MODE = false` in the browser test, run
@@ -910,7 +928,7 @@ Details that were deliberate and are easy to undo by accident:
   CI now regenerates them itself — but the diff it prints is the only place an
   unintended change shows up, so read it.
 * **Files with the same name overwrite each other** when attached together.
-  Every tool's algorithm used to be `algorithm_<model>.py`, so one silently went
+  Every tool's algorithm used to be named `algorithm.py`, so one silently went
   missing. Since 14 December 2026 each file carries its model in its name
   (section 4), which fixed it.
 * `.github/` is a dot-folder: drag-and-drop upload skips it. Type the path in

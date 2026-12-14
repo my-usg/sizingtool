@@ -1,0 +1,940 @@
+<!-- ============================================================
+     USG Model 441/461 Sizing Tool
+     Concrete CMS HTML block
+
+     This block contains NO sizing logic. The algorithm is maintained in
+     Python on GitHub and published as a JavaScript build that the script
+     tag below loads from jsDelivr:
+
+         https://github.com/my-usg/sizingtool
+
+     To publish a change: edit algorithm/all_models.py in that repository
+     and push. CI rebuilds and verifies it; this page picks it up
+     automatically (jsDelivr caches a branch URL for up to 12 hours).
+
+     REQUIRED: the site Content Security Policy must allow
+         script-src ... https://cdn.jsdelivr.net
+     ============================================================ -->
+<!-- Sizing algorithm, generated from the Python source. Loads @main, so a
+     push goes live on its own once GitHub Actions has rebuilt the bundle -
+     leave this line alone. (A commit hash here would freeze the page on that
+     version until someone edits the block again.) -->
+<script src="https://cdn.jsdelivr.net/gh/my-usg/sizingtool@main/dist/usg-model-461.js"></script>
+
+<div id="usg-sizing-tool">
+  <p class="hsg-crumb">
+    <a href="/resources/regulator-sizing-tools">Regulator Sizing Tools</a>
+    &nbsp;/&nbsp; Model 441 / 461
+  </p>
+
+  <h1 class="usg-h1">Model 441/461 Sizing Tool</h1>
+
+  <p class="hsg-lede">Enter your specifications to determine the best Model 441/461 regulator for your application. It returns the regulator configuration, part number, downloadable summary and sizing tables.</p>
+
+  <p class="hsg-lede">Used in district regulator stations, gate stations, commercial and industrial service, and as monitor regulators.</p>
+
+  <p class="hsg-lede">Note: The V-Port allows for increased turndown and helps reduce outlet pressure pulsation.</p>
+
+  <p class="hsg-lede hsg-lede-last">
+    <b>Not sure this is the right model?</b> The
+    <a href="/resources/regulator-sizing-tools/general">General Sizing Tool</a>
+    compares every USG regulator and recommends one for your conditions.
+  </p>
+
+  <h2 class="usg-h2">&#128203; Inputs</h2>
+
+  <p class="usg-group-label"><strong>Pressures &amp; Flow</strong></p>
+  <!-- Each line reads: label, value, units. Pressures on the left, gas load
+       on the right. On narrower screens each label moves above its fields. -->
+  <div class="usg-row usg-cols-2 usg-pf">
+    <div class="usg-col">
+    <div class="usg-pf-side usg-pf-pressures">
+      <label class="usg-label" id="usg-label-inlet" for="usg-inlet">Inlet Pressure:</label>
+      <div class="usg-numwrap"><input type="number" id="usg-inlet" min="0" max="1000" step="0.1" value="0.0"></div>
+      <select id="usg-inlet-units">
+        <option>psi</option><option>bar</option><option>kPa</option>
+      </select>
+      <label class="usg-label" id="usg-label-outlet" for="usg-outlet">Outlet Pressure:</label>
+      <div class="usg-numwrap"><input type="number" id="usg-outlet" min="0" max="1000" step="0.1" value="0.0"></div>
+      <select id="usg-outlet-units">
+        <option>psi</option><option>in wc</option><option>oz</option><option>bar</option><option>kPa</option>
+      </select>
+      <label class="usg-label" for="usg-maop">Max Allowable Inlet Pressure: <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Not required: default 0.  Regulator sized based on inlet pressure, however program will ensure configuration can handle this max inlet pressure.">i</span></label>
+      <div class="usg-numwrap"><input type="number" id="usg-maop" min="0" max="1000" step="any" value="0"></div>
+      <select id="usg-maop-units">
+        <option>psi</option><option>bar</option><option>kPa</option>
+      </select>
+    </div>
+    </div>
+    <div class="usg-col">
+    <div class="usg-pf-side usg-pf-load">
+      <label class="usg-label" id="usg-label-flow" for="usg-flow">Max Gas Load/Flow Rate:</label>
+      <div class="usg-numwrap"><input type="number" id="usg-flow" min="0" max="10000000000" step="50" value="0"></div>
+      <label class="usg-label" for="usg-minflow">Min Gas Load/Flow Rate: <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Not required: default 0 (enter 0 to use max flow)">i</span></label>
+      <div class="usg-numwrap"><input type="number" id="usg-minflow" min="0" max="10000000000" step="50" value="0"></div>
+      <label class="usg-label" for="usg-flow-units">Gas Load/Flow Rate Units:</label>
+      <select id="usg-flow-units">
+        <option>CFH</option><option>CMH</option><option>BTUH</option>
+      </select>
+    </div>
+    </div>
+  </div>
+
+  <div class="usg-row usg-cols-2 usg-top-gap">
+    <div class="usg-col">
+      <p class="usg-group-label"><strong>Overpressure Protection</strong></p>
+
+      <div class="usg-widget">
+        <label class="usg-label">Overpressure protection required? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="If overpressure protection is required the tool will size for a monitor regulator.">i</span></label>
+        <div class="usg-radio-group">
+          <label class="usg-radio"><input type="radio" name="usg-opp" value="No" checked><span>No</span></label>
+          <label class="usg-radio"><input type="radio" name="usg-opp" value="Yes"><span>Yes</span></label>
+        </div>
+      </div>
+
+      <!-- Advanced Settings: closed to begin with. Everything in it still has
+           its default and is sent with every run, opened or not. -->
+      <details class="usg-advanced">
+        <summary class="usg-group-label usg-group-next usg-adv-summary"><span class="usg-adv-chevron" aria-hidden="true">&#8250;</span><strong>⚙️ Advanced Settings</strong></summary>
+        <div class="usg-adv-body">
+
+      <div class="usg-widget">
+        <label class="usg-label">Standard or V-Port orifice preferred? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="The V-Port allows for increased turndown and helps reduce outlet pressure pulsation. If the preferred orifice cannot be sized the tool falls back to the other.">i</span></label>
+        <div class="usg-radio-group">
+          <label class="usg-radio"><input type="radio" name="usg-vp" value="Standard" checked><span>Standard</span></label>
+          <label class="usg-radio"><input type="radio" name="usg-vp" value="V-Port"><span>V-Port</span></label>
+        </div>
+      </div>
+
+      <div class="usg-widget">
+        <label class="usg-label">Override percentage regulator is oversized by? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Default is set to 25% or 100% for high-efficiency appliances">i</span></label>
+        <div class="usg-radio-group">
+          <label class="usg-radio"><input type="radio" name="usg-override" value="No" checked><span>No</span></label>
+          <label class="usg-radio"><input type="radio" name="usg-override" value="Yes"><span>Yes</span></label>
+        </div>
+      </div>
+
+      <div class="usg-widget" id="usg-oversize-block" style="display:none">
+        <label class="usg-label">Oversize regulator by: <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Recommended to oversize regulator by 20-30%">i</span></label>
+        <div class="usg-sliderwrap">
+          <input type="range" id="usg-oversize" min="0" max="100" step="1" value="25">
+          <span class="usg-slider-val" id="usg-oversize-val">25</span>
+        </div>
+      </div>
+
+      <div class="usg-widget">
+        <label class="usg-label">Altitude above 3,000 feet or atmospheric pressure below 13 psi</label>
+        <div class="usg-radio-group">
+          <label class="usg-radio"><input type="radio" name="usg-elevation" value="No" checked><span>No</span></label>
+          <label class="usg-radio"><input type="radio" name="usg-elevation" value="Yes"><span>Yes</span></label>
+        </div>
+      </div>
+
+      <div class="usg-widget usg-halfwidth" id="usg-patm-block" style="display:none">
+        <label class="usg-label">Atmospheric Pressure (psi)</label>
+        <div class="usg-numwrap">
+          <input type="number" id="usg-patm" min="8.80" max="14.73" step="0.01" value="14.40">
+        </div>
+      </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="usg-col">
+      <p class="usg-group-label"><strong>Load Type</strong></p>
+
+      <div class="usg-widget">
+        <label class="usg-label">Feeding a generator or high-efficiency boiler? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Program will select a regulator that has capacity for double the load feeding high-efficiency equipment">i</span></label>
+        <div class="usg-radio-group">
+          <label class="usg-radio"><input type="radio" name="usg-higheff" value="No" checked><span>No</span></label>
+          <label class="usg-radio"><input type="radio" name="usg-higheff" value="Yes"><span>Yes</span></label>
+        </div>
+      </div>
+
+      <div class="usg-widget" id="usg-pload-block" style="display:none">
+        <label class="usg-label">% of total load feeding high-efficiency appliances <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Program will select a regulator that has capacity for double the load feeding high-efficiency equipment">i</span></label>
+        <div class="usg-sliderwrap">
+          <input type="range" id="usg-pload" min="0" max="100" step="1" value="100">
+          <span class="usg-slider-val" id="usg-pload-val">100</span>
+        </div>
+      </div>
+
+      <p class="usg-group-label usg-group-next"><strong>Gas Type</strong></p>
+
+      <div class="usg-widget usg-halfwidth">
+        <label class="usg-label">Gas type</label>
+        <select id="usg-gastype">
+          <option>Natural Gas</option><option>Propane</option><option>Other</option>
+        </select>
+      </div>
+
+      <div id="usg-sg-block" style="display:none">
+        <div class="usg-widget usg-halfwidth">
+          <label class="usg-label">Specific gravity</label>
+          <div class="usg-numwrap">
+            <input type="number" id="usg-sg" min="0.01" max="10" step="0.01" value="0.60">
+          </div>
+        </div>
+        <div class="usg-alert usg-info">Contact USG for regulator compatibility with gases other than methane or propane.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <button type="button" class="usg-btn usg-btn-primary" id="usg-run-btn">&#9654;&nbsp; Run Sizing</button>
+  <hr class="usg-hr">
+
+  <div id="usg-output">
+    <div class="usg-alert usg-info">&#11014;&#65039;&nbsp; Fill in the inputs above and click <strong>Run Sizing</strong>.</div>
+  </div>
+</div>
+
+<style>
+/* All sizes in px on purpose: the site theme sets a non-16px root font size,
+   so rem-based sizing shrinks. !important guards beat theme heading/link rules. */
+#usg-sizing-tool {
+  font-family: "Source Sans Pro", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: rgb(49, 51, 63);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 16px 64px;
+  font-size: 16px;
+  line-height: 1.6;
+  box-sizing: border-box;
+  position: relative;
+}
+#usg-sizing-tool *, #usg-sizing-tool *::before, #usg-sizing-tool *::after { box-sizing: border-box; }
+#usg-sizing-tool h1.usg-h1 {
+  font-size: 36px !important; font-weight: 700 !important; color: rgb(49, 51, 63) !important;
+  font-family: inherit !important; text-transform: none !important; letter-spacing: normal !important;
+  padding: 20px 0 16px !important; margin: 0 !important; line-height: 1.2 !important;
+}
+#usg-sizing-tool h2.usg-h2, #usg-sizing-tool h3.usg-h3 {
+  font-size: 28px !important; font-weight: 600 !important; color: rgb(49, 51, 63) !important;
+  font-family: inherit !important; text-transform: none !important; letter-spacing: normal !important;
+  padding: 16px 0 8px !important; margin: 0 !important; line-height: 1.25 !important;
+}
+#usg-sizing-tool .usg-sub { font-size: 16px !important; color: rgb(49, 51, 63) !important; margin: 0 0 16px !important; }
+/* ---- page copy carried over from the old text-only block ----
+   Selectors are scoped to #usg-sizing-tool rather than .hsg-root, so no extra
+   wrapper is needed and the block keeps its own width and padding. The
+   !important guards are what stop the Concrete theme restyling this copy. */
+#usg-sizing-tool {
+  --hsc-accent: #21417F;   /* Holland Supply brand blue */
+  --hsg-ink: #111827;
+  --hsg-muted: #6B7280;
+}
+#usg-sizing-tool .hsg-crumb {
+  font-size: 15px !important; color: var(--hsg-muted) !important; margin: 0 0 14px !important;
+}
+#usg-sizing-tool .hsg-crumb a { color: var(--hsc-accent) !important; text-decoration: none; }
+#usg-sizing-tool .hsg-crumb a:hover { text-decoration: underline; }
+#usg-sizing-tool .hsg-lede {
+  font-size: 16px !important; color: var(--hsg-muted) !important; margin: 0 0 20px !important;
+  line-height: 1.55;
+}
+#usg-sizing-tool .hsg-lede b { color: var(--hsg-ink) !important; }
+#usg-sizing-tool .hsg-lede a { color: var(--hsc-accent) !important; }
+#usg-sizing-tool .hsg-lede-last { margin-bottom: 26px !important; }
+#usg-sizing-tool .usg-group-label { font-size: 17px !important; color: rgb(49, 51, 63) !important; margin: 0 0 10px !important; }
+/* A second section heading within the same column. */
+#usg-sizing-tool .usg-group-label.usg-group-next { margin-top: 22px !important; }
+/* Advanced Settings: a native <details>, so it opens from the keyboard and to
+   screen readers with no script. The browser's own marker is replaced with a
+   chevron that turns when the section opens. */
+#usg-sizing-tool .usg-advanced > summary { list-style: none; cursor: pointer; user-select: none; }
+#usg-sizing-tool .usg-advanced > summary::-webkit-details-marker { display: none; }
+#usg-sizing-tool .usg-adv-chevron {
+  display: inline-block; width: 1em; margin-right: 4px; font-weight: 700;
+  transition: transform 0.15s ease;
+}
+#usg-sizing-tool .usg-advanced[open] .usg-adv-chevron { transform: rotate(90deg); }
+#usg-sizing-tool .usg-adv-body { padding-top: 6px; }
+#usg-sizing-tool .usg-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+#usg-sizing-tool .usg-cols-4 > .usg-widget { flex: 1 1 0; min-width: 190px; }
+/* Pressures & Flow: two sides, each a grid of label | value | units, so the
+   fields line up down each side. The sides sit in the same two columns as the
+   sections below, so the gas load lines up with Load Type at any width. The
+   label column takes the longest label, and wraps if the half is too narrow. */
+#usg-sizing-tool .usg-pf { margin-bottom: 20px; }
+#usg-sizing-tool .usg-pf-side {
+  display: grid; column-gap: 10px; row-gap: 12px; align-items: center; min-width: 0;
+  justify-content: start;  /* pack to the left: auto columns would otherwise stretch to fill the half */
+}
+#usg-sizing-tool .usg-pf-pressures { grid-template-columns: auto 120px 110px; }
+#usg-sizing-tool .usg-pf-load { grid-template-columns: auto 140px; }
+#usg-sizing-tool .usg-pf .usg-label { margin: 0 !important; min-height: 0; }
+#usg-sizing-tool .usg-pf .usg-numwrap { width: 100%; }
+#usg-sizing-tool .usg-pf-load select { width: 110px; }
+/* Narrower screens: each label moves above its value and units. Below about
+   1,060px the pressures half is too narrow for its longest label on one line
+   (about 470px with the fields), so this switches before labels start to wrap, with
+   some room spare for a wider site font. */
+@media (max-width: 1060px) {
+  #usg-sizing-tool .usg-pf-pressures { grid-template-columns: 120px 110px; row-gap: 6px; }
+  #usg-sizing-tool .usg-pf-load { grid-template-columns: 140px; row-gap: 6px; }
+  /* one line: above a 140px field the gas load labels are wider than their
+     column, and there is always room beside them in the half */
+  #usg-sizing-tool .usg-pf .usg-label { grid-column: 1 / -1; margin-top: 6px !important; white-space: nowrap; }
+}
+#usg-sizing-tool .usg-cols-2 > .usg-col { flex: 1 1 0; min-width: 320px; }
+#usg-sizing-tool .usg-top-gap { margin-top: 8px; }
+#usg-sizing-tool .usg-widget { margin-bottom: 16px; }
+#usg-sizing-tool .usg-halfwidth { max-width: 50%; min-width: 170px; }
+#usg-sizing-tool .usg-label {
+  display: block; font-size: 15px !important; font-weight: 400 !important;
+  color: rgb(49, 51, 63) !important; margin: 0 0 6px !important; min-height: 22px;
+}
+#usg-sizing-tool .usg-req { color: rgb(255, 43, 43) !important; }
+#usg-sizing-tool .usg-req::after { content: " \2757"; }
+#usg-sizing-tool .usg-help {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px; border-radius: 50%;
+  border: 1px solid rgba(49, 51, 63, 0.45); color: rgba(49, 51, 63, 0.65);
+  font-size: 11px !important; font-weight: 700; font-style: normal;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: pointer; vertical-align: middle; margin-left: 4px;
+  user-select: none; -webkit-tap-highlight-color: transparent;
+}
+#usg-sizing-tool .usg-help:hover,
+#usg-sizing-tool .usg-help:focus,
+#usg-sizing-tool .usg-help.usg-tip-on {
+  border-color: rgb(255, 75, 75); color: rgb(255, 75, 75);
+  outline: none;
+}
+#usg-sizing-tool .usg-tipbox {
+  display: none; position: absolute; z-index: 99999;
+  background: rgb(38, 39, 48); color: #fff !important;
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 14px !important; line-height: 1.5; font-weight: 400;
+  max-width: 320px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+#usg-sizing-tool .usg-tipbox.usg-show { display: block; }
+#usg-sizing-tool .usg-numwrap { display: flex; align-items: stretch; }
+#usg-sizing-tool input[type="number"] {
+  flex: 1 1 auto; width: 100%; height: 44px;
+  background: rgb(240, 242, 246); color: rgb(49, 51, 63);
+  border: 1px solid rgb(240, 242, 246); border-radius: 8px;
+  padding: 8px 12px; font-size: 16px !important; font-family: inherit;
+  min-width: 0; -moz-appearance: textfield; appearance: textfield;
+}
+#usg-sizing-tool input[type="number"]::-webkit-outer-spin-button,
+#usg-sizing-tool input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#usg-sizing-tool input[type="number"]:focus { outline: none; border-color: rgb(255, 75, 75); }
+#usg-sizing-tool select {
+  width: 100%; height: 44px; background: rgb(240, 242, 246); color: rgb(49, 51, 63);
+  border: 1px solid rgb(240, 242, 246); border-radius: 8px;
+  padding: 8px 12px; font-size: 16px !important; font-family: inherit; cursor: pointer;
+}
+#usg-sizing-tool select:focus { outline: none; border-color: rgb(255, 75, 75); }
+#usg-sizing-tool .usg-radio-group { display: flex; flex-direction: column; gap: 7px; }
+#usg-sizing-tool .usg-radio { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 16px !important; color: rgb(49, 51, 63) !important; font-weight: 400 !important; margin: 0 !important; }
+#usg-sizing-tool .usg-radio input { accent-color: rgb(255, 75, 75); width: 18px; height: 18px; margin: 0; cursor: pointer; flex: 0 0 auto; }
+#usg-sizing-tool .usg-sliderwrap { display: flex; align-items: center; gap: 12px; padding-top: 6px; }
+#usg-sizing-tool input[type="range"] { flex: 1 1 auto; accent-color: rgb(255, 75, 75); cursor: pointer; height: auto; }
+#usg-sizing-tool .usg-slider-val { color: rgb(255, 75, 75) !important; font-size: 15px !important; min-width: 34px; text-align: right; }
+#usg-sizing-tool .usg-btn {
+  font-family: inherit !important; font-size: 16px !important; font-weight: 400 !important;
+  padding: 8px 16px !important; border-radius: 8px !important; text-transform: none !important;
+  border: 1px solid rgba(49, 51, 63, 0.2); background: #fff; color: rgb(49, 51, 63) !important;
+  cursor: pointer; line-height: 1.6 !important; letter-spacing: normal !important;
+}
+#usg-sizing-tool .usg-btn:hover { border-color: rgb(255, 75, 75); color: rgb(255, 75, 75) !important; background: #fff; }
+#usg-sizing-tool .usg-btn-primary { background: rgb(255, 75, 75) !important; border-color: rgb(255, 75, 75) !important; color: #fff !important; }
+#usg-sizing-tool .usg-btn-primary:hover { background: rgb(255, 51, 51) !important; border-color: rgb(255, 51, 51) !important; color: #fff !important; }
+/* Items Needed. Each item is titled in the product-page blue - the colour
+   is sampled from a product page, so it matches by value rather than by
+   inheriting, since nothing in the theme exposes it as a variable - with its
+   part number underneath in regular weight, then its quantity where it has one. */
+#usg-sizing-tool .usg-item { margin: 0 0 18px; }
+#usg-sizing-tool .usg-item-title {
+  font-family: inherit !important;
+  font-size: 24px !important; font-weight: 400 !important;
+  color: rgb(49, 65, 122) !important;
+  margin: 0 0 2px !important; line-height: 1.3 !important;
+}
+#usg-sizing-tool .usg-item-pn { margin: 0 0 10px !important; overflow-wrap: break-word; }
+#usg-sizing-tool code.usg-pn {
+  font-family: inherit !important;
+  font-size: 16px !important; font-weight: 400 !important;
+  color: rgb(49, 51, 63) !important;
+  background: none !important; border: 0 !important;
+  padding: 0 !important; border-radius: 0;
+}
+/* The kit's part number sits a size below a regulator's. */
+#usg-sizing-tool .usg-kit-pn {
+  font-size: 14px !important; font-weight: 400 !important; color: rgb(49, 51, 63) !important;
+}
+/* ---- Buy Now ----
+   An orange link-button in the Holland Supply brand orange (#F79725), opening
+   the sizing tools page in a new tab. Dark text is used on purpose: white on
+   this orange is hard to read. Change the colours here if the host site's
+   orange button differs. */
+#usg-sizing-tool a.usg-btn-cart {
+  display: inline-block; cursor: pointer;
+  background: #F79725 !important; color: #3A2200 !important;
+  border: 1px solid #F79725 !important; border-radius: 4px;
+  padding: 12px 28px; font-size: 16px !important; font-weight: 600 !important;
+  line-height: 1.2; text-decoration: none !important; text-align: center;
+}
+#usg-sizing-tool a.usg-btn-cart:hover,
+#usg-sizing-tool a.usg-btn-cart:focus-visible {
+  background: #E5871A !important; border-color: #E5871A !important;
+  color: #3A2200 !important; text-decoration: none !important;
+}
+/* Total above the button, both left-aligned, the way the product pages read. */
+#usg-sizing-tool .usg-cart {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  margin: 14px 0 0 !important;
+  font-family: var(--bs-body-font-family, inherit);
+}
+#usg-sizing-tool .usg-buy-note { color: #55607a; font-size: 16px !important; line-height: 1.5; }
+#usg-sizing-tool [hidden] { display: none !important; }
+#usg-sizing-tool .usg-kit-qty { margin: 0 0 10px !important; font-size: 16px !important; color: rgb(49, 51, 63); }
+/* Divider: a single hairline. The host theme gives <hr> a height and a grey
+   background, which turns it into a bar, so those are reset explicitly. */
+#usg-sizing-tool hr.usg-hr {
+  display: block; width: 100%; height: 0 !important; min-height: 0 !important;
+  margin: 24px 0 !important; padding: 0 !important;
+  background: none !important; background-color: transparent !important;
+  border: 0 !important; border-top: 1px solid rgba(49, 51, 63, 0.2) !important;
+  box-shadow: none !important; opacity: 1 !important; overflow: visible;
+}
+#usg-sizing-tool hr.usg-hr::before,
+#usg-sizing-tool hr.usg-hr::after { content: none !important; display: none !important; }
+#usg-sizing-tool .usg-alert { border-radius: 8px; padding: 16px; margin: 8px 0 16px; font-size: 16px !important; line-height: 1.6; }
+#usg-sizing-tool .usg-error { background: rgba(255, 43, 43, 0.09); color: rgb(125, 53, 59) !important; }
+#usg-sizing-tool .usg-warning { background: rgba(255, 227, 18, 0.1); color: rgb(146, 108, 5) !important; }
+#usg-sizing-tool .usg-success { background: rgba(33, 195, 84, 0.1); color: rgb(23, 114, 51) !important; }
+#usg-sizing-tool .usg-info { background: rgba(28, 131, 225, 0.1); color: rgb(0, 66, 128) !important; }
+#usg-sizing-tool .usg-field { font-size: 16px !important; color: rgb(49, 51, 63) !important; margin: 0 0 12px !important; }
+#usg-sizing-tool .usg-field strong { color: rgb(49, 51, 63) !important; font-weight: 600; }
+#usg-sizing-tool .usg-code {
+  background: rgb(240, 242, 246); border-radius: 8px; padding: 12px 16px;
+  font-family: "Source Code Pro", Menlo, Consolas, monospace !important; font-size: 15px !important;
+  color: rgb(9, 171, 59) !important; overflow-x: auto; margin: 0 0 8px;
+}
+#usg-sizing-tool .usg-code code {
+  font-family: inherit !important; font-size: inherit !important;
+  color: inherit !important; background: none !important; padding: 0 !important; border: 0 !important;
+}
+#usg-sizing-tool .usg-table { border-collapse: collapse; margin: 8px 0 16px; min-width: 50%; font-size: 15px !important; }
+#usg-sizing-tool .usg-table th, #usg-sizing-tool .usg-table td {
+  border: 1px solid rgba(49, 51, 63, 0.1); padding: 8px 16px; text-align: left;
+  color: rgb(49, 51, 63) !important; font-size: 15px !important;
+}
+#usg-sizing-tool .usg-table th { background: rgb(240, 242, 246); font-weight: 600; }
+#usg-sizing-tool .usg-h3-orange { color: #CC5500 !important; }
+#usg-sizing-tool .usg-caption {
+  font-size: 14px !important; color: rgba(49, 51, 63, 0.6) !important; margin: 0 0 10px !important;
+}
+#usg-sizing-tool .usg-section-label {
+  font-size: 20px !important; font-weight: 400 !important; color: #00008B !important;
+  margin: 8px 0 4px !important;
+}
+#usg-sizing-tool .usg-dfwrap { overflow-x: auto; margin: 8px 0 20px; border: 1px solid rgba(49, 51, 63, 0.15); border-radius: 8px; }
+#usg-sizing-tool table.usg-df { border-collapse: collapse; width: 100%; font-size: 15px !important; margin: 0; background: #fff; }
+#usg-sizing-tool table.usg-df th {
+  background: rgb(240, 242, 246); color: rgba(49, 51, 63, 0.75) !important;
+  font-weight: 600; text-align: left; white-space: nowrap;
+  padding: 10px 14px; border-bottom: 1px solid rgba(49, 51, 63, 0.15);
+  font-size: 14px !important;
+}
+#usg-sizing-tool table.usg-df td {
+  padding: 9px 14px; color: rgb(49, 51, 63) !important;
+  border-bottom: 1px solid rgba(49, 51, 63, 0.08);
+  font-size: 15px !important; white-space: nowrap;
+}
+#usg-sizing-tool table.usg-df tbody tr:last-child td { border-bottom: none; }
+#usg-sizing-tool table.usg-df tbody tr:hover td { background: rgba(240, 242, 246, 0.55); }
+#usg-sizing-tool table.usg-df td.usg-yes { color: rgb(23, 114, 51) !important; font-weight: 600; }
+#usg-sizing-tool table.usg-df td.usg-no { color: rgb(125, 53, 59) !important; }
+#usg-sizing-tool .usg-df-title { font-size: 16px !important; font-weight: 600; color: rgb(49, 51, 63) !important; margin: 14px 0 6px; }
+#usg-sizing-tool .usg-spinner { display: flex; align-items: center; gap: 10px; padding: 16px 0; font-size: 16px; }
+#usg-sizing-tool .usg-spin {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid rgba(49, 51, 63, 0.2); border-top-color: rgb(255, 75, 75);
+  animation: usg-rotate 0.8s linear infinite;
+}
+@keyframes usg-rotate { to { transform: rotate(360deg); } }
+@media (max-width: 720px) {
+  #usg-sizing-tool .usg-cols-4 > .usg-widget { flex-basis: 46%; }
+  #usg-sizing-tool .usg-halfwidth { max-width: 100%; }
+  #usg-sizing-tool h1.usg-h1 { font-size: 30px !important; }
+  #usg-sizing-tool h2.usg-h2, #usg-sizing-tool h3.usg-h3 { font-size: 24px !important; }
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+"use strict";
+
+/* ==============================================================
+   UI LAYER — mirrors allmodels.py (the Streamlit app)
+   ============================================================== */
+// ---- UI layer: collects the form and calls the sizing algorithm ----
+// The algorithm itself is not in this file. It is loaded from GitHub via
+// jsDelivr (see the <script> tag above) and exposed as window.USGSizing.
+
+var $root = document.getElementById('usg-sizing-tool');
+function $(id) { return document.getElementById('usg-' + id); }
+
+
+// ---- widget state readers ----
+function numVal(id) {
+  var v = parseFloat($(id).value);
+  return isNaN(v) ? 0 : v;
+}
+function intVal(id) {
+  var v = parseInt($(id).value, 10);
+  return isNaN(v) ? 0 : v;
+}
+function radioVal(name) {
+  var els = $root.querySelectorAll('input[name="usg-' + name + '"]');
+  for (var i = 0; i < els.length; i++) if (els[i].checked) return els[i].value;
+  return null;
+}
+
+// ---- conditional visibility (mirrors the Streamlit widget tree) ----
+function refreshConditionals() {
+  $('pload-block').style.display = (radioVal('higheff') === "Yes") ? '' : 'none';
+  $('oversize-block').style.display = (radioVal('override') === "Yes") ? '' : 'none';
+  $('sg-block').style.display = ($('gastype').value === "Other") ? '' : 'none';
+  $('patm-block').style.display = (radioVal('elevation') === "Yes") ? '' : 'none';
+
+  $('pload-val').textContent = $('pload').value;
+  $('oversize-val').textContent = $('oversize').value;
+
+  reqLabel('inlet', numVal('inlet'));
+  reqLabel('outlet', numVal('outlet'));
+  reqLabel('flow', intVal('flow'));
+}
+function reqLabel(id, val) {
+  var el = $('label-' + id);
+  if (!val) el.classList.add('usg-req'); else el.classList.remove('usg-req');
+}
+function clampInput(el) {
+  if (el.value === '') return;
+  var v = parseFloat(el.value); if (isNaN(v)) return;
+  var min = el.hasAttribute('min') ? parseFloat(el.getAttribute('min')) : -Infinity;
+  var max = el.hasAttribute('max') ? parseFloat(el.getAttribute('max')) : Infinity;
+  if (v < min) el.value = String(min);
+  if (v > max) el.value = String(max);
+}
+
+// ---- rendering helpers ----
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function alertBox(kind, html) { return '<div class="usg-alert usg-' + kind + '">' + html + '</div>'; }
+
+// ---- collect the form ----
+function buildInput() {
+  return {
+    inlet: numVal('inlet'),
+    inlet_units: $('inlet-units').value,
+    outlet: numVal('outlet'),
+    outlet_units: $('outlet-units').value,
+    flow: intVal('flow'),
+    min_flow: intVal('minflow'),
+    flow_units: $('flow-units').value,
+    maop: numVal('maop'),
+    maop_units: $('maop-units').value,
+    // The 121/122 offers monitor protection only - a plain Yes/No.
+    opp_required: radioVal('opp') === "Yes",
+    // The algorithm expects "standard" or "vport", not the on-screen labels.
+    vp_preference: radioVal('vp') === "V-Port" ? "vport" : "standard",
+    high_efficiency: radioVal('higheff') === "Yes",
+    high_efficiency_pct: parseInt($('pload').value, 10),
+    override_oversize: radioVal('override') === "Yes",
+    oversize_pct: parseInt($('oversize').value, 10),
+    gas_type: $('gastype').value,
+    specific_gravity: numVal('sg'),
+    high_altitude: radioVal('elevation') === "Yes",
+    atmospheric_pressure: numVal('patm')
+  };
+}
+
+// ---- Buy Now ----
+// The Buy Now button opens the Holland Supply sizing tools page in a new tab. Nothing is added to a cart from here, and no price or lead time is
+// looked up.
+var BUY_URL = 'https://hollandsupplycompany.com/resources/regulator-sizing-tools';
+
+// Seat materials as customers know them. The algorithm and the part numbers
+// keep the short codes; only what is displayed changes. Used for the page and
+// both PDF routes, so they can never disagree. Not every tool emits every
+// one of these; the table is the same in every block.
+var SEAT_NAMES = { 'BUNA': 'Buna-N', 'Poly-Tan': 'Poly-U Tan', 'Poly-Red': 'Poly-U Red' };
+function displayValue(label, value) {
+  if (label === 'Seat' && Object.prototype.hasOwnProperty.call(SEAT_NAMES, value)) {
+    return SEAT_NAMES[value];
+  }
+  return value;
+}
+function displaySelection(fields) {
+  var out = [];
+  for (var i = 0; i < fields.length; i++) {
+    out.push({ label: fields[i].label, value: displayValue(fields[i].label, fields[i].value) });
+  }
+  return out;
+}
+
+var lastRun = null; // stored for the PDF download
+
+// ---- main run handler ----
+function runSizing() {
+  var out = $('output');
+
+  if (!window.USGSizing || typeof window.USGSizing.sizeModel461 !== 'function') {
+    out.innerHTML = alertBox('error',
+      'The sizing algorithm could not be loaded. Please refresh the page, and if the problem persists contact Holland Supply Company.');
+    return;
+  }
+
+  out.innerHTML = '<div class="usg-spinner"><span class="usg-spin"></span>Sizing regulator\u2026</div>';
+
+  // Yield once so the spinner paints before the calculation runs.
+  setTimeout(function () {
+    var result;
+    try {
+      result = window.USGSizing.sizeModel461(buildInput());
+    } catch (err) {
+      if (window.console && console.error) console.error('USG sizing failed', err);
+      out.innerHTML = alertBox('error', 'Something went wrong while sizing. Please try again.');
+      return;
+    }
+    render(result);
+  }, 30);
+}
+
+// ---- render the result ----
+function render(body) {
+  var out = $('output');
+  var html = '';
+  lastRun = null;
+
+  if (!body || body.ok !== true) {
+    var errs = (body && body.errors) ? body.errors : ["Unexpected result from the sizing algorithm."];
+    for (var e = 0; e < errs.length; e++) html += alertBox('error', esc(errs[e]));
+    out.innerHTML = html;
+    return;
+  }
+
+  var warnings = body.warnings || [];
+  for (var w = 0; w < warnings.length; w++) html += alertBox('warning', esc(warnings[w]));
+
+  if (body.selected) {
+    html += alertBox('success', '\u2705&nbsp; ' + esc(body.message || "Regulator selected!"));
+
+    html += '<h3 class="usg-h3">Regulator Selection</h3>';
+    var sel = body.selection || [];
+    for (var i = 0; i < sel.length; i++) {
+      html += '<p class="usg-field"><strong>' + esc(sel[i].label) + ':</strong> ' +
+      esc(displayValue(sel[i].label, sel[i].value)) + '</p>';
+    }
+    if (body.capacity) {
+      html += '<p class="usg-field"><strong>Calculated Capacity (CFH):</strong> ' + esc(body.capacity) + '</p>';
+    }
+
+    var pns = body.part_numbers || [];
+    if (pns.length) {
+      // Items Needed: one block per item - a blue title,
+      // the part number underneath in regular weight. The first regulator is the operating regulator, which is the only
+      // one when no monitor was sized; a second is the monitor. The PDF keeps
+      // its own separate "Part Number(s)" section.
+      html += '<h3 class="usg-h3">Items Needed</h3>';
+      for (var p = 0; p < pns.length; p++) {
+        var itemTitle = (p === 0) ? 'Operating Regulator'
+                      : (p === 1) ? 'Monitor Regulator'
+                      : 'Regulator ' + (p + 1);
+        html += '<div class="usg-item">';
+        html += '<p class="usg-item-title">' + itemTitle + '</p>';
+        html += '<p class="usg-item-pn"><code class="usg-pn">' + esc(pns[p]) + '</code></p>';
+        html += '</div>';
+      }
+
+      // Control line kit, after the regulators. It is a real SKU, so it goes
+      // in the cart with its own quantity, but it stays out of the PDF. Its
+      // part number is not in a code.usg-pn element on purpose: those are the
+      // regulator part numbers, and the browser test reads them as such.
+      if (body.control_line) {
+        html += '<div class="usg-item usg-kit">';
+        html += '<p class="usg-item-title">Control Line Kit</p>';
+        html += '<p class="usg-item-pn usg-kit-pn">' + esc(body.control_line) + '</p>';
+        html += '<p class="usg-kit-qty">Quantity: ' + esc(String(body.control_line_qty || 1)) + '</p>';
+        html += '</div>';
+      }
+      html += '<p class="usg-cart">' +
+        '<span class="usg-buy-note">These parts can be purchased through Holland Supply Company.</span>' +
+        '<a class="usg-btn-cart" href="' + esc(BUY_URL) + '" target="_blank" rel="noopener noreferrer">Buy Now</a></p>';
+
+      // The PDF summary sits with the part numbers: those are what a customer
+      // acts on. The capacity tables and adjustments below are reference
+      // material, so they follow it.
+      lastRun = {
+  summary: body.summary || [],
+  selection: body.selection || [],
+  capacity: body.capacity || '',
+  pns: body.part_numbers || [],
+  msgs: warnings,
+  adjustments: body.adjustments || []
+      };
+      html += '<hr class="usg-hr">';
+      html += '<h3 class="usg-h3">Download PDF Summary</h3>';
+      html += '<button type="button" class="usg-btn" id="usg-pdf-btn">\u2B07\uFE0F&nbsp; Download PDF Summary</button>';
+    }
+  } else {
+    html += alertBox('error', '\u274C&nbsp; ' + esc(body.message || "Model 121 will not work for this application."));
+    // The algorithm stopped before producing capacities, so there is nothing
+    // further to show.
+    if (body.stopped) {
+      out.innerHTML = html;
+      return;
+    }
+  }
+
+  // ---- capacity tables, in labelled sections ----
+  // IRV sizing produces two sections ("With IRV" and "With Monitor"); the
+  // other protection modes produce one.
+  var sections = body.sections || [];
+  if (sections.length) {
+    html += '<hr class="usg-hr">';
+    html += '<h3 class="usg-h3 usg-h3-orange">Regulator Sizing Tables</h3>';
+    if (body.tables_caption) {
+      html += '<p class="usg-caption">' + esc(body.tables_caption) + '</p>';
+    }
+    for (var g = 0; g < sections.length; g++) {
+      if (sections[g].label) {
+        html += '<p class="usg-section-label">' + esc(sections[g].label) + '</p>';
+      }
+      var tables = sections[g].tables || [];
+      for (var t = 0; t < tables.length; t++) html += renderTable(tables[t]);
+    }
+  }
+
+  // ---- sizing adjustments ----
+  var adj = body.adjustments || [];
+  if (adj.length) {
+    html += '<hr class="usg-hr">';
+    html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
+    html += '<div class="usg-dfwrap"><table class="usg-df"><thead><tr><th>Adjustment</th><th>Value</th></tr></thead><tbody>';
+    for (var a = 0; a < adj.length; a++) {
+      html += '<tr><td>' + esc(adj[a].label) + '</td><td>' + esc(adj[a].value) + '</td></tr>';
+    }
+    html += '</tbody></table></div>';
+  }
+
+
+  out.innerHTML = html;
+  var pdfBtn = $('pdf-btn');
+  if (pdfBtn) pdfBtn.addEventListener('click', downloadPdf);
+}
+
+// One capacity table. The Yes/No columns are colour-coded so a column can be
+// scanned at a glance, and the wrapper scrolls sideways on a narrow phone
+// rather than squashing the columns.
+function renderTable(table) {
+  var h = '<p class="usg-df-title">' + esc(table.title) + '</p>';
+  h += '<div class="usg-dfwrap"><table class="usg-df"><thead><tr>';
+  for (var c = 0; c < table.headers.length; c++) h += '<th>' + esc(table.headers[c]) + '</th>';
+  h += '</tr></thead><tbody>';
+  for (var r = 0; r < table.rows.length; r++) {
+    h += '<tr>';
+    for (var k = 0; k < table.rows[r].length; k++) {
+      var cell = table.rows[r][k];
+      var cls = '';
+      if (k >= 2) {
+        if (cell === 'Yes') cls = ' class="usg-yes"';
+        else if (cell === 'No') cls = ' class="usg-no"';
+      }
+      h += '<td' + cls + '>' + esc(cell) + '</td>';
+    }
+    h += '</tr>';
+  }
+  return h + '</tbody></table></div>';
+}
+
+// ---- PDF summary (same layout as the Streamlit build_summary_pdf) ----
+function downloadPdf() {
+  if (!lastRun) return;
+  try {
+    var JsPDF = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : null;
+    if (!JsPDF) { printFallback(); return; }
+    var ORANGE = [232, 93, 38], DARK = [17, 24, 39], DARK_BLUE = [31, 56, 100], GREY = [107, 114, 128], LINE = [229, 231, 235];
+    var doc = new JsPDF({ unit: 'pt', format: 'letter' });
+    var pageW = doc.internal.pageSize.getWidth();
+    var marginX = 0.7 * 72, y = 0.5 * 72 + 14;
+    var availW = pageW - 2 * marginX;
+
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(20);
+    doc.setTextColor(DARK_BLUE[0], DARK_BLUE[1], DARK_BLUE[2]);
+    doc.text('USG Sizing Tool', marginX, y); y += 16;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(11);
+    doc.setTextColor(DARK[0], DARK[1], DARK[2]);
+    doc.text('Model 441/461 Sizing Tool', marginX, y); y += 12;
+    doc.setFontSize(7.5); doc.setTextColor(GREY[0], GREY[1], GREY[2]);
+    var now = new Date();
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var hh = now.getHours(); var ampm = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12; if (hh === 0) hh = 12;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    doc.text('Generated ' + months[now.getMonth()] + ' ' + pad(now.getDate()) + ', ' + now.getFullYear() + '  ' + pad(hh) + ':' + pad(now.getMinutes()) + ' ' + ampm, marginX, y);
+    y += 14;
+
+    function checkPage(rh) {
+      if (y + rh > doc.internal.pageSize.getHeight() - 0.5 * 72) { doc.addPage(); y = 0.5 * 72 + 6; }
+    }
+    function section(title) {
+      // Generous gap above each heading and a little breathing room below, so
+      // the sections read as separate blocks rather than one continuous table.
+      y += 20;
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5);
+      doc.setTextColor(ORANGE[0], ORANGE[1], ORANGE[2]);
+      // Reserve the heading plus its first row, so a heading never strands at
+      // the bottom of a page with its content overleaf.
+      checkPage(32);
+      doc.text(title, marginX, y);
+      y += 9;
+    }
+    function kvRows(pairs) {
+      doc.setFontSize(8);
+      var labelW = availW * 0.4, valW = availW * 0.6;
+      for (var i = 0; i < pairs.length; i++) {
+        var lLines = doc.splitTextToSize(String(pairs[i].label), labelW - 6);
+        var vLines = doc.splitTextToSize(String(pairs[i].value), valW - 6);
+        var rh = Math.max(lLines.length, vLines.length) * 9.5 + 4.4;
+        checkPage(rh);
+        doc.setFont('helvetica', 'bold'); doc.setTextColor(DARK[0], DARK[1], DARK[2]);
+        doc.text(lLines, marginX, y + 8);
+        doc.setFont('helvetica', 'normal');
+        doc.text(vLines, marginX + labelW, y + 8);
+        y += rh;
+        doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.4);
+        doc.line(marginX, y, marginX + availW, y);
+      }
+    }
+    function listRows(items) {
+      doc.setFontSize(8); doc.setFont('helvetica', 'normal');
+      doc.setTextColor(DARK[0], DARK[1], DARK[2]);
+      for (var i = 0; i < items.length; i++) {
+        var lines = doc.splitTextToSize(String(items[i]), availW - 6);
+        var rh = lines.length * 9.5 + 4.4;
+        checkPage(rh);
+        doc.text(lines, marginX, y + 8);
+        y += rh;
+        doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.4);
+        doc.line(marginX, y, marginX + availW, y);
+      }
+    }
+    function noneText(t) {
+      doc.setFontSize(8); doc.setFont('helvetica', 'normal');
+      doc.setTextColor(DARK[0], DARK[1], DARK[2]);
+      checkPage(12); doc.text(t, marginX, y + 8); y += 12;
+    }
+
+    section('Inputs');
+    kvRows(lastRun.summary);
+
+    section('Regulator Selection');
+    var sel = displaySelection(lastRun.selection);
+    if (lastRun.capacity) sel.push({ label: "Calculated Capacity (CFH)", value: lastRun.capacity });
+    if (sel.length) kvRows(sel); else noneText('No regulator selected.');
+
+    section('Part Number(s)');
+    if (lastRun.pns.length) listRows(lastRun.pns); else noneText('None');
+
+    section('Warnings');
+    if (lastRun.msgs.length) listRows(lastRun.msgs); else noneText('None');
+
+    section('Sizing Adjustments');
+    if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
+
+    doc.save('USG_Sizing_Tool_Output.pdf');
+  } catch (e) {
+    printFallback();
+  }
+}
+
+function printFallback() {
+  if (!lastRun) return;
+  var w = window.open('', '_blank');
+  if (!w) { window.alert('Could not generate PDF: please allow pop-ups or check that the PDF library can load.'); return; }
+  var h = '<html><head><title>USG Sizing Tool</title><style>body{font-family:Helvetica,Arial,sans-serif;margin:40px;color:#111827}h1{color:#1F3864;font-size:20px;margin:0}h2{color:#e85d26;font-size:12px;margin:26px 0 6px}table{width:100%;border-collapse:collapse;font-size:9px}td{border-bottom:0.5px solid #e5e7eb;padding:3px 0;vertical-align:top}td:first-child{font-weight:bold;width:40%}.gen{color:#6b7280;font-size:8px}</style></head><body>';
+  h += '<h1>USG Sizing Tool</h1><div>Model 441/461 Sizing Tool</div><div class="gen">Generated ' + new Date().toLocaleString() + '</div>';
+  var kv = function (pairs) { var t = '<table>'; for (var i = 0; i < pairs.length; i++) t += '<tr><td>' + esc(pairs[i].label) + '</td><td>' + esc(pairs[i].value) + '</td></tr>'; return t + '</table>'; };
+  var li = function (items) { var t = '<table>'; for (var i = 0; i < items.length; i++) t += '<tr><td style="font-weight:normal;width:auto">' + esc(items[i]) + '</td></tr>'; return t + '</table>'; };
+  var sel = displaySelection(lastRun.selection);
+  if (lastRun.capacity) sel.push({ label: "Calculated Capacity (CFH)", value: lastRun.capacity });
+  h += '<h2>Inputs</h2>' + kv(lastRun.summary);
+  h += '<h2>Regulator Selection</h2>' + (sel.length ? kv(sel) : 'No regulator selected.');
+  h += '<h2>Part Number(s)</h2>' + (lastRun.pns.length ? li(lastRun.pns) : 'None');
+  h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
+  h += '<h2>Sizing Adjustments</h2>' + kv(lastRun.adjustments);
+  h += '</body></html>';
+  w.document.write(h);
+  w.document.close();
+  w.focus();
+  w.print();
+}
+
+// ---- info tooltips (hover on desktop, tap on mobile, keyboard accessible) ----
+var tipBox = document.createElement('div');
+tipBox.className = 'usg-tipbox';
+tipBox.setAttribute('role', 'tooltip');
+$root.appendChild(tipBox);
+var tipPinnedTo = null;
+var tipShownFor = null;
+
+function showTip(icon) {
+  tipBox.textContent = icon.getAttribute('data-tip') || '';
+  tipBox.classList.add('usg-show');
+  tipShownFor = icon;
+  var rootRect = $root.getBoundingClientRect();
+  var iconRect = icon.getBoundingClientRect();
+  var left = iconRect.left - rootRect.left + iconRect.width / 2 - tipBox.offsetWidth / 2;
+  left = Math.max(8, Math.min(left, $root.clientWidth - tipBox.offsetWidth - 8));
+  tipBox.style.left = left + 'px';
+  tipBox.style.top = (iconRect.bottom - rootRect.top + 8) + 'px';
+  icon.classList.add('usg-tip-on');
+}
+function hideTip() {
+  tipBox.classList.remove('usg-show');
+  if (tipShownFor) tipShownFor.classList.remove('usg-tip-on');
+  tipShownFor = null;
+  tipPinnedTo = null;
+}
+
+// ---- wire up events ----
+(function init() {
+  var inputs = $root.querySelectorAll('input, select');
+  for (var i = 0; i < inputs.length; i++) {
+    inputs[i].addEventListener('change', function () { clampInput(this); refreshConditionals(); });
+    inputs[i].addEventListener('input', function () { refreshConditionals(); });
+  }
+  var helps = $root.querySelectorAll('.usg-help');
+  for (var h = 0; h < helps.length; h++) {
+    (function (icon) {
+      icon.addEventListener('mouseenter', function () { if (!tipPinnedTo) showTip(icon); });
+      icon.addEventListener('mouseleave', function () { if (!tipPinnedTo) hideTip(); });
+      icon.addEventListener('focus', function () { if (!tipPinnedTo) showTip(icon); });
+      icon.addEventListener('blur', function () { if (!tipPinnedTo) hideTip(); });
+      icon.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (tipPinnedTo === icon) { hideTip(); return; }
+        hideTip(); tipPinnedTo = icon; showTip(icon);
+      });
+      icon.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); icon.click(); }
+        else if (ev.key === 'Escape') { hideTip(); }
+      });
+    })(helps[h]);
+  }
+  document.addEventListener('click', function () { if (tipPinnedTo) hideTip(); });
+  window.addEventListener('scroll', function () { if (tipShownFor && !tipPinnedTo) hideTip(); }, true);
+  window.addEventListener('resize', function () { hideTip(); });
+  $('run-btn').addEventListener('click', runSizing);
+  refreshConditionals();
+})();
+
+})();
+</script>

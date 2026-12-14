@@ -52,7 +52,7 @@ dist/usg-all-models.js             generated - never edit by hand
         │
         │  build/difftest.py              prove it matches the Python
         ▼
-   published via jsDelivr  ──────►  blocks/block_all-models.html
+   published via jsDelivr  ──────►  blocks/hsc/block_all-models.html
                                     (pasted into the Concrete CMS page)
 ```
 
@@ -75,15 +75,16 @@ tools/<tool>/                     one folder per sizing tool, 7 files each,
 ├─ fixtures_<model>.json          expected output - generated, but committed
 └─ form-map_<model>.js            how the browser test drives that form
 
-blocks/
-└─ block_<model>.html             the Concrete CMS block for each page
+blocks/                           one block per tool per website
+├─ hsc/block_<model>.html         hollandsupplycompany.com
+└─ usg/block_<model>_usg.html     the USG site - slightly different markup
 
 ```
 
 `<model>` is the folder name without "model-": tools/model-143/ holds
 algorithm_143.py, tools/model-rpc/ holds algorithm_rpc.py, and
-tools/all-models/ holds algorithm_all-models.py; the 143's block is
-blocks/block_143.html. The build scripts find files by this rule, so a file
+tools/all-models/ holds algorithm_all-models.py; the 143's blocks are
+blocks/hsc/block_143.html and blocks/usg/block_143_usg.html. The build scripts find files by this rule, so a file
 named any other way is invisible to them.
 
 ```
@@ -122,7 +123,7 @@ node build/browser_test.js                      # test the blocks
 
 Each command takes an optional tool slug to work on just that tool.
 
-To try a block in a browser, open `blocks/block_<model>.html` and point the
+To try a block in a browser, open `blocks/hsc/block_<model>.html` and point the
 `<script src>` near the top at the local `dist/` file.
 
 ## Publishing
