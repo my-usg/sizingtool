@@ -847,8 +847,13 @@ All eight blocks follow the same shape, and the browser test pins the order:
    size; until 22 December 2026 "Operating Regulator" in 24 px product-page
    blue) with its part number
    underneath and its price and lead time below that — then the total, the
-   account note and Add to Cart, then Download PDF Summary, capacity tables and
+   account note and Add to Cart, then the PDF button, capacity tables and
    Sizing Adjustments
+
+The PDF button sits in its own section (rules above and below) with no
+heading, styled as in the relief valve sizing tool: a plain white button,
+"📄 Download PDF summary" (`#usg-pdf-btn`, 22 December 2026; it used to have a
+"Download PDF Summary" heading and a ⬇️ icon).
 
 ### Inputs
 

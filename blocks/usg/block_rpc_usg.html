@@ -335,6 +335,7 @@
   cursor: pointer; line-height: 1.6 !important; letter-spacing: normal !important;
 }
 #usg-sizing-tool .usg-btn:hover { border-color: rgb(255, 75, 75); color: rgb(255, 75, 75) !important; background: #fff; }
+#usg-sizing-tool #usg-pdf-btn { margin-top: 4px; }
 #usg-sizing-tool .usg-btn-primary { background: rgb(255, 75, 75) !important; border-color: rgb(255, 75, 75) !important; color: #fff !important; }
 #usg-sizing-tool .usg-btn-primary:hover { background: rgb(255, 51, 51) !important; border-color: rgb(255, 51, 51) !important; color: #fff !important; }
 /* Items Needed. Each item is titled in bold black at the Regulator Selection
@@ -805,8 +806,9 @@ function render(body) {
   caption: body.tables_caption || ''
       };
       html += '<hr class="usg-hr">';
-      html += '<h3 class="usg-h3">Download PDF Summary</h3>';
-      html += '<button type="button" class="usg-btn" id="usg-pdf-btn">\u2B07\uFE0F&nbsp; Download PDF Summary</button>';
+      // The PDF button sits in its own section with no heading, styled as in
+      // the relief valve sizing tool.
+      html += '<button type="button" class="usg-btn" id="usg-pdf-btn">&#128196;&nbsp; Download PDF summary</button>';
     }
   } else {
     html += alertBox('error', '\u274C&nbsp; ' + esc(body.message || "Model 121 will not work for this application."));
