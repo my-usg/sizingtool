@@ -8,8 +8,8 @@
  *
  * tool:      model-496
  * version:   1.1.0
- * algorithm: sha256:860b588597c6
- * sources:   sha256:cf51bf643122
+ * algorithm: sha256:7c928a71915e
+ * sources:   sha256:abd1a85a8ad6
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel496(input)  -> result object
@@ -419,6 +419,47 @@ function will_irv_work496(reg, opp) {
     }
   }
 }
+function failopen_496(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, orif, q, ratio;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  orif = orifice_type496(reg);
+  if ($truthy(($eq(orif, "1/8\"")))) {
+    K = 33;
+  } else {
+    if ($truthy(($eq(orif, "3/16\"")))) {
+      K = 74;
+    } else {
+      if ($truthy(($eq(orif, "1/4\"")))) {
+        K = 132;
+      } else {
+        if ($truthy(($eq(orif, "5/16\"")))) {
+          K = 206;
+        } else {
+          if ($truthy(($eq(orif, "3/8\"")))) {
+            K = 292;
+          } else {
+            if ($truthy(($eq(orif, "1/2\"")))) {
+              K = 520;
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
+}
 function gen_match496(result, model, opp) {
   let all_prefixes, body_labels496, cap, match, ordered_prefixes, orifice, orifice_order496, pipe_priority, prefix, prioritized, reg, $t11, $t12;
   match = null;
@@ -439,7 +480,7 @@ function gen_match496(result, model, opp) {
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
           if ($truthy((($truthy(($t12 = ($eq(will_work(cap, reg, orifice_max496(reg)), "Yes"))))) ? (((!$eq(will_irv_work496(reg, opp), "No")))) : $t12))) {
-            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels496, prefix)], ["orifice", orifice_type496(reg)], ["seat", null], ["color", $get(spring_496(outlet_input), "color")], ["range", $get(spring_496(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null]]);
+            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels496, prefix)], ["orifice", orifice_type496(reg)], ["seat", null], ["color", $get(spring_496(outlet_input), "color")], ["range", $get(spring_496(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null], ["failopen", failopen_496(reg, inlet_input, outlet_input, "IRV")]]);
             return match;
           }
         }
@@ -452,7 +493,7 @@ function gen_match496(result, model, opp) {
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
           if ($truthy(($eq(will_work(cap, reg, orifice_max496(reg)), "Yes")))) {
-            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels496, prefix)], ["orifice", orifice_type496(reg)], ["seat", null], ["color", $get(spring_496(outlet_input), "color")], ["range", $get(spring_496(outlet_input), "range")], ["capacity", cap], ["opp", "None"], ["mon_color", null], ["mon_range", null]]);
+            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels496, prefix)], ["orifice", orifice_type496(reg)], ["seat", null], ["color", $get(spring_496(outlet_input), "color")], ["range", $get(spring_496(outlet_input), "range")], ["capacity", cap], ["opp", "None"], ["mon_color", null], ["mon_range", null], ["failopen", failopen_496(reg, inlet_input, outlet_input, "None")]]);
             return match;
           }
         }
@@ -949,7 +990,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-496'] = {
     version: '1.1.0',
-    algorithm: 'sha256:860b588597c6',
-    sources: 'sha256:cf51bf643122'
+    algorithm: 'sha256:7c928a71915e',
+    sources: 'sha256:abd1a85a8ad6'
   };
 })(typeof window !== 'undefined' ? window : this);

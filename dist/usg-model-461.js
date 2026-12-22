@@ -8,8 +8,8 @@
  *
  * tool:      model-461
  * version:   1.1.0
- * algorithm: sha256:88ff4f73f9ed
- * sources:   sha256:0666de818623
+ * algorithm: sha256:78eeeb70d5b9
+ * sources:   sha256:19631d063f70
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel461(input)  -> result object
@@ -775,7 +775,7 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
     is_vport = ((std_match === null));
   }
   if ($truthy(((primary === null)))) {
-    match = new Map([["model", "N/A"], ["diap", "N/A"], ["body", "N/A"], ["orifice", "N/A"], ["seat", "N/A"], ["color", "N/A"], ["range", "N/A"], ["capacity", "N/A"], ["opp", "N/A"], ["mon_color", "N/A"], ["mon_range", "N/A"]]);
+    match = new Map([["model", "N/A"], ["diap", "N/A"], ["body", "N/A"], ["orifice", "N/A"], ["seat", "N/A"], ["color", "N/A"], ["range", "N/A"], ["capacity", "N/A"], ["opp", "N/A"], ["mon_color", "N/A"], ["mon_range", "N/A"], ["failopen", "N/A"]]);
     apply = false;
     warning = null;
     return [match, apply, warning];
@@ -963,7 +963,7 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
       }
     }
   }
-  match = new Map([["model", model], ["diap", diap], ["body", body], ["orifice", orifice], ["seat", seat], ["color", color], ["range", range], ["capacity", max_capacity], ["opp", opp], ["mon_color", mon_color], ["mon_range", mon_range]]);
+  match = new Map([["model", model], ["diap", diap], ["body", body], ["orifice", orifice], ["seat", seat], ["color", color], ["range", range], ["capacity", max_capacity], ["opp", opp], ["mon_color", mon_color], ["mon_range", mon_range], ["failopen", max_capacity]]);
   if ($truthy(((!$eq($get(match, "model"), "N/A"))))) {
     apply = true;
   } else {
@@ -1494,7 +1494,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-461'] = {
     version: '1.1.0',
-    algorithm: 'sha256:88ff4f73f9ed',
-    sources: 'sha256:0666de818623'
+    algorithm: 'sha256:78eeeb70d5b9',
+    sources: 'sha256:19631d063f70'
   };
 })(typeof window !== 'undefined' ? window : this);

@@ -8,8 +8,8 @@
  *
  * tool:      model-rpc
  * version:   1.1.0
- * algorithm: sha256:8bf4279e24d0
- * sources:   sha256:bc6888fe47aa
+ * algorithm: sha256:edaac10a4d66
+ * sources:   sha256:0198e58e9416
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModelRPC(input)  -> result object
@@ -417,6 +417,47 @@ function body_size_minRPC(body) {
   }
   return "3\"";
 }
+function failopen_rpc(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, orif, q, ratio;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  orif = orifice_typeRPC(reg);
+  if ($truthy(($eq(orif, "1/4\"")))) {
+    K = 132;
+  } else {
+    if ($truthy(($eq(orif, "3/8\"")))) {
+      K = 292;
+    } else {
+      if ($truthy(($eq(orif, "1/2\"")))) {
+        K = 520;
+      } else {
+        if ($truthy(($eq(orif, "3/4\"")))) {
+          K = 1100;
+        } else {
+          if ($truthy(($eq(orif, "1\"")))) {
+            K = 1800;
+          } else {
+            if ($truthy(($eq(orif, "1-1/4\"")))) {
+              K = 2480;
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
+}
 function gen_matchRPC(result, opp) {
   let body, cap, match, model, model_labelsRPC, monset, ordered_prefixes, orifice, orifice_orderRPC, prefix, reg, $t11, $t12;
   match = null;
@@ -472,7 +513,7 @@ function gen_matchRPC(result, opp) {
           } else {
             body = pipesize_input;
           }
-          match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", body], ["orifice", orifice_typeRPC(reg)], ["seat", null], ["color", $get(spring_RPC(outlet_input), "color")], ["range", $get(spring_RPC(outlet_input), "range")], ["capacity", cap], ["opp", opp], ["mon_color", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "color")) : (null))], ["mon_range", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "range")) : (null))]]);
+          match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", body], ["orifice", orifice_typeRPC(reg)], ["seat", null], ["color", $get(spring_RPC(outlet_input), "color")], ["range", $get(spring_RPC(outlet_input), "range")], ["capacity", cap], ["opp", opp], ["mon_color", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "color")) : (null))], ["mon_range", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "range")) : (null))], ["failopen", failopen_143(reg, inlet_input, outlet_input, opp)]]);
           return match;
         }
       }
@@ -986,7 +1027,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-rpc'] = {
     version: '1.1.0',
-    algorithm: 'sha256:8bf4279e24d0',
-    sources: 'sha256:bc6888fe47aa'
+    algorithm: 'sha256:edaac10a4d66',
+    sources: 'sha256:0198e58e9416'
   };
 })(typeof window !== 'undefined' ? window : this);
