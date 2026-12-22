@@ -293,6 +293,17 @@ def run(payload) -> Dict[str, Any]:
                 capacity = str(cap)
         out["capacity"] = capacity
 
+        # Fail-open capacity, for sizing a relief valve. Set on every selection;
+        # 0, and so None here, for a body size with no coefficient.
+        fo = match121.get("failopen")
+        failopen = None
+        if fo:
+            try:
+                failopen = f"{int(round(float(fo))):,}"
+            except (TypeError, ValueError):
+                failopen = str(fo)
+        out["failopen"] = failopen
+
         # ---- outlet pipe sizing note ----
         out["pipe_note"] = None
         model_name = str(match121.get("model") or "")

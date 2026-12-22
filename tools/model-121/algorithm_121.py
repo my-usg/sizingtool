@@ -720,6 +720,8 @@ def failopen_121(reg, inlet_p, outlet_p, opp):
     body = body_type121(reg)
     if body == '3/4" or 1"':
         K = 1400
+    elif body == '1"':
+        K = 1400
     elif body == '1-1/4"':
         K = 1750
     elif body == '1-1/2"':

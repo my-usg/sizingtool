@@ -321,6 +321,16 @@ function sizeTool(rawInput) {
       out.capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
     }
 
+    // Fail-open capacity, for sizing a relief valve: what the regulator passes
+    // if it fails wide open. failopen_121() sets it on every selection; it
+    // would be 0 - and so null here - only for a body size with no coefficient.
+    var fo = mget('failopen');
+    out.failopen = null;
+    if ($truthy(fo)) {
+      var foNum = parseFloat(fo);
+      out.failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+    }
+
     // ---- outlet pipe sizing note ----
     out.pipe_note = null;
     var modelName = String(mget('model') === null || mget('model') === undefined ? '' : mget('model'));

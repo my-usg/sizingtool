@@ -27,6 +27,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -308,6 +309,7 @@
     }
    ],
    "capacity": "11,850",
+   "failopen": "15,762",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 1\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.14.ALU"
@@ -544,6 +546,7 @@
     }
    ],
    "capacity": "28,750",
+   "failopen": "46,911",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 1.5\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8-HP.STD.11/2SCD.8HP.EXTCON.STD.STD.STD.15.ALU"
@@ -717,6 +720,7 @@
     }
    ],
    "capacity": "9,374",
+   "failopen": "11,660",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU",
@@ -1010,6 +1014,7 @@
     }
    ],
    "capacity": "8,995",
+   "failopen": "11,393",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 1\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.13.ALU",
@@ -1252,6 +1257,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -1534,6 +1540,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -1817,6 +1824,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -2100,6 +2108,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -2382,6 +2391,7 @@
     }
    ],
    "capacity": "8,437",
+   "failopen": "10,494",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -2669,6 +2679,7 @@
     }
    ],
    "capacity": "9,470",
+   "failopen": "11,778",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -2960,6 +2971,7 @@
     }
    ],
    "capacity": "11,668",
+   "failopen": "14,633",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -3251,6 +3263,7 @@
     }
    ],
    "capacity": "13,658",
+   "failopen": "16,807",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.3.ALU"
@@ -3533,6 +3546,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -3815,6 +3829,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -4098,6 +4113,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -4729,6 +4745,7 @@
     }
    ],
    "capacity": "13,392",
+   "failopen": "16,656",
    "pipe_note": "Model 121 regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
    "part_numbers": [
     "R.121-8.STD.1SCD.8.EXTCON.STD.STD.STD.12.ALU"
@@ -4949,6 +4966,572 @@
     {
      "label": "Max Allowable Inlet Pressure (bar)",
      "value": "0.83"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
+   ],
+   "can_download": true
+  }
+ },
+ {
+  "name": "122-12 1-1/2\" selection shows its fail-open capacity",
+  "input": {
+   "inlet": 1,
+   "outlet": 0.5,
+   "flow": 4000,
+   "min_flow": 300
+  },
+  "expected": {
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "122-12"
+    },
+    {
+     "label": "Body Size",
+     "value": "1-1/2\""
+    },
+    {
+     "label": "Spring",
+     "value": "Orange (12\" - 28\" wc)"
+    }
+   ],
+   "capacity": "5,890",
+   "failopen": "7,506",
+   "pipe_note": null,
+   "part_numbers": [
+    "R.122-12.STD.1-1/2SCD.12.INTCON.STD.STD.13.ALU"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "sections": [
+    {
+     "label": "Standard Valves",
+     "tables": [
+      {
+       "title": "Model 121-8",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "3/4\" or 1\"",
+         "3,116",
+         "No"
+        ],
+        [
+         "1-1/4\"",
+         "4,280",
+         "No"
+        ],
+        [
+         "1-1/2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "N/A",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 121-12",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "6,280",
+         "No"
+        ],
+        [
+         "2\"",
+         "11,560",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "12,560",
+         "No"
+        ],
+        [
+         "3\"",
+         "N/A",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 121-16",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "3\"",
+         "28,120",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 122-8",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1\"",
+         "3,116",
+         "No"
+        ],
+        [
+         "1-1/4\"",
+         "3,824",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 122-12",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "5,890",
+         "Yes"
+        ],
+        [
+         "2\"",
+         "11,148",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "11,748",
+         "No"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "V-Port Valves",
+     "tables": [
+      {
+       "title": "Model 121-8",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "N/A",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 121-12",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "5,024",
+         "Yes"
+        ],
+        [
+         "2\"",
+         "9,248",
+         "Yes"
+        ],
+        [
+         "2-1/2\"",
+         "10,048",
+         "Yes"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "0.5"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "4,000"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "300"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
+   ],
+   "can_download": true
+  }
+ },
+ {
+  "name": "122-8 1\" selection shows its fail-open capacity (K 1400)",
+  "input": {
+   "inlet": 3,
+   "outlet": 0.5,
+   "flow": 800,
+   "min_flow": 300
+  },
+  "expected": {
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "122-8"
+    },
+    {
+     "label": "Body Size",
+     "value": "1\""
+    },
+    {
+     "label": "Spring",
+     "value": "Green (12\" - 28\" wc)"
+    }
+   ],
+   "capacity": "5,516",
+   "failopen": "8,545",
+   "pipe_note": null,
+   "part_numbers": [
+    "R.122-8.STD.1SCD.8.INTCON.STD.STD.12.ALU"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "sections": [
+    {
+     "label": "Standard Valves",
+     "tables": [
+      {
+       "title": "Model 121-8",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "3/4\" or 1\"",
+         "7,312",
+         "No"
+        ],
+        [
+         "1-1/4\"",
+         "8,560",
+         "No"
+        ],
+        [
+         "1-1/2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "N/A",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 121-12",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "13,200",
+         "No"
+        ],
+        [
+         "2\"",
+         "24,296",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "27,064",
+         "No"
+        ],
+        [
+         "3\"",
+         "N/A",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 121-16",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "3\"",
+         "55,800",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 122-8",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1\"",
+         "5,516",
+         "Yes"
+        ],
+        [
+         "1-1/4\"",
+         "7,516",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 122-12",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "10,616",
+         "No"
+        ],
+        [
+         "2\"",
+         "23,252",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "25,796",
+         "No"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "label": "V-Port Valves",
+     "tables": [
+      {
+       "title": "Model 121-8",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2\"",
+         "N/A",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "N/A",
+         "No"
+        ]
+       ]
+      },
+      {
+       "title": "Model 121-12",
+       "headers": [
+        "Body Size",
+        "Calculated Capacity (CFH)",
+        "Will Reg Work"
+       ],
+       "rows": [
+        [
+         "1-1/2\"",
+         "10,560",
+         "Yes"
+        ],
+        [
+         "2\"",
+         "19,437",
+         "No"
+        ],
+        [
+         "2-1/2\"",
+         "21,651",
+         "No"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "3.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "0.5"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "800"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "300"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
     },
     {
      "label": "Requested Pipe Size",

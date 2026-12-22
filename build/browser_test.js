@@ -319,7 +319,7 @@ async function testTool(slug) {
     if (want.capacity && got.text.indexOf('Calculated Capacity (CFH): ' + want.capacity) === -1) {
       problems.push('capacity ' + want.capacity);
     }
-    // Fail-open capacity (046 only): shown under the capacity when the
+    // Fail-open capacity (046 and 121): shown under the capacity when the
     // algorithm gives one, and absent when it does not, e.g. on other tools.
     const FAILOPEN = 'Fail-Open Capacity (CFH, for sizing relief valves): ';
     if (want.failopen) {

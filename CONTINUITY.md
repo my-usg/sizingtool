@@ -200,7 +200,7 @@ README.md, DEPLOYING.md, VERSION
 | --- | --- | --- | --- | --- |
 | all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `08f7d4498b48` | `5e50fa6df261` |
 | model-046 | `…/model-046` | `usg-model-046.js` | `f6895537b494` | `50b756c1ec53` |
-| model-121 | `…/model-121-122` | `usg-model-121.js` | `5dcb0364c49d` | `fcd0af94eaca` |
+| model-121 | `…/model-121-122` | `usg-model-121.js` | `7d2f5095fb5d` | `a107ae205bb2` |
 | model-143 | `…/model-143` | `usg-model-143.js` | `44b42e7b8685` | `ddccc66697e5` |
 | model-243 | `…/model-243` | `usg-model-243.js` | `f82dfa029475` | `e9eafe6b88f6` |
 | model-461 | `…/model-441-461` | `usg-model-461.js` | `88ff4f73f9ed` | `0666de818623` |
@@ -209,8 +209,9 @@ README.md, DEPLOYING.md, VERSION
 
 All sixteen blocks, on both sites, load `@main`. These are the hashes after the 2 December 2026
 release (new `data046` in both the 046 and all-models copies), except the 046
-row, which is from 22 December 2026 (fail-open capacity, section 6); before
-that it read `cb860a1ca1ef` / `9a008b9c2b9a`. Update the table
+and 121 rows, which are from 22 December 2026 (fail-open capacity, section 6);
+before that they read `cb860a1ca1ef` / `9a008b9c2b9a` and `5dcb0364c49d` /
+`fcd0af94eaca`. Update the table
 whenever a push changes a bundle — CI's rebuild commit lists the files that
 moved, and each one's hashes are near the end of it (search for `sources:`).
 Before that release the 046 and all-models rows read `d929fe2c5c0c` /
@@ -399,7 +400,7 @@ in **two copies** — `tools/model-121/` and the 121 section of
   commented out in both copies — and the 243 keeps its own early "No" for IRV
   at 2 psi and up, so its 5 psi default branch is never reached.
 
-### Fail-open capacity (046 only)
+### Fail-open capacity (046 and 121)
 
 `failopen_046(reg, inlet_p, outlet_p, opp)` in `algorithm_046.py` gives the
 flow through the selected regulator if it fails wide open, for sizing a relief
@@ -419,6 +420,21 @@ monitor, and × the gas-type multiplier.
 * It passes through `wrapper_046.js` and `reference_046.py` as `failopen`,
   formatted like the capacity. The browser test checks it is shown when the
   algorithm gives one and absent when it does not.
+
+The **121/122** has the same feature, added 22 December 2026:
+`failopen_121(reg, inlet_p, outlet_p, opp)` in `algorithm_121.py`, the same
+formula with K by **body size** from `body_type121()`: 3/4" or 1" 1400,
+1" 1400 (the 122-8 1" body, `R1220810`, which `body_type121()` labels
+separately), 1-1/4" 1750, 1-1/2" 2750, 2" 4750, 2-1/2" 5250, 3" 11000. Every selection
+branch in `gen_match121()` sets it (121, 121-8-HP, 122, standard and V-Port),
+and the 122 bodies use the same K as the 121 body of the same size. It shows
+under Calculated Capacity on both sites' 121 blocks, through
+`wrapper_121.js` / `reference_121.py`, and not in the PDF or the general tool.
+
+Every body size has a K, so every 121/122 selection shows a value. A body
+label missing from `failopen_121()` would give K = 0 and the page would quietly
+show no fail-open line, which is how the 122-8 1" was caught: if a body size is
+added to `body_type121()`, add its K too.
 
 ### Data tables worth knowing
 
@@ -451,11 +467,11 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 438 checks
+  checks the rendered page against `fixtures_<model>.json`. 440 checks
   currently: eight are the USG blocks' bundle addresses (section 6), and the
   count moves with how many blocks have pricing on (`PRICING_ON`, section 10).
   Each one adds seven logged-in and anonymous price display checks
-  (section 12): 438 with none on, 486 with all eight. In CI
+  (section 12): 440 with none on, 488 with all eight. In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,

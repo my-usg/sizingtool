@@ -559,6 +559,24 @@
         "maop": 0.83,
         "maop_units": "bar"
       }
+    },
+    {
+      "name": "122-12 1-1/2\" selection shows its fail-open capacity",
+      "input": {
+        "inlet": 1,
+        "outlet": 0.5,
+        "flow": 4000,
+        "min_flow": 300
+      }
+    },
+    {
+      "name": "122-8 1\" selection shows its fail-open capacity (K 1400)",
+      "input": {
+        "inlet": 3,
+        "outlet": 0.5,
+        "flow": 800,
+        "min_flow": 300
+      }
     }
   ],
   "random": {
