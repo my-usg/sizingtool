@@ -8,8 +8,8 @@
  *
  * tool:      all-models
  * version:   1.1.0
- * algorithm: sha256:08f7d4498b48
- * sources:   sha256:5e50fa6df261
+ * algorithm: sha256:538e3930da2e
+ * sources:   sha256:f7472bf63a7e
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeAllModels(input)  -> result object
@@ -426,40 +426,128 @@ function will_irv_work496(reg, opp) {
     }
   }
 }
-function gen_match496(result, model, opp) {
-  let all_prefixes, body_labels496, cap, match, ordered_prefixes, orifice, orifice_order496, pipe_priority, prefix, prioritized, reg, $t11, $t12;
-  match = null;
-  body_labels496 = new Map([["R49638", "3/8\""], ["R49612", "1/2\""], ["R49634", "3/4\""], ["R49610", "1\""]]);
-  pipe_priority = new Map([["3/8\"", "R49638"], ["1/2\"", "R49612"], ["3/4\"", "R49634"], ["1\"", "R49610"]]);
-  all_prefixes = $list($keys(body_labels496));
-  prioritized = $dget(pipe_priority, pipesize_input, null);
-  if ($truthy(prioritized)) {
-    ordered_prefixes = $add([prioritized], (() => { const $r = []; for (const p of $iter(all_prefixes)) { if ($truthy(((!$eq(p, prioritized))))) $r.push(p); } return $r; })());
+function failopen_046(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, orif, q, ratio;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  orif = orifice_type046(reg);
+  if ($truthy(($eq(orif, "1/8\"")))) {
+    K = 33;
   } else {
-    ordered_prefixes = all_prefixes;
+    if ($truthy(($eq(orif, "3/16\"")))) {
+      K = 74;
+    } else {
+      if ($truthy(($eq(orif, "1/4\"")))) {
+        K = 132;
+      } else {
+        if ($truthy(($eq(orif, "5/16\"")))) {
+          K = 206;
+        } else {
+          if ($truthy(($eq(orif, "3/8\"")))) {
+            K = 292;
+          } else {
+            if ($truthy(($eq(orif, "1/2\"")))) {
+              K = 520;
+            }
+          }
+        }
+      }
+    }
   }
-  orifice_order496 = ["12", "38", "56", "14", "36", "18"];
-  if ($truthy((($truthy(($t11 = ($eq(opp, "IRV"))))) ? $t11 : (($eq(opp, "Partial")))))) {
-    for (const prefix of $iter(ordered_prefixes)) {
-      for (const orifice of $iter(orifice_order496)) {
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
+}
+function gen_match046(result, opp) {
+  let all_irv_prefixes, all_std_prefixes, cap, diff, irv_body_labels046, irv_pipe_priority, match, monset, ordered_irv_prefixes, ordered_std_prefixes, orifice, orifice_order, prefix, prioritized_irv, prioritized_std, reg, seat, std_body_labels046, std_pipe_priority, $t11, $t12, $t13, $t14;
+  match = null;
+  std_body_labels046 = new Map([["R046134", "3/4\""], ["R046110", "1\""], ["R04611Q", "1-1/4\""]]);
+  irv_body_labels046 = new Map([["R046234", "3/4\""], ["R046210", "1\""], ["R04621Q", "1-1/4\""]]);
+  std_pipe_priority = new Map([["3/4\"", "R046134"], ["1\"", "R046110"], ["1-1/4\"", "R04611Q"]]);
+  irv_pipe_priority = new Map([["3/4\"", "R046234"], ["1\"", "R046210"], ["1-1/4\"", "R04621Q"]]);
+  all_std_prefixes = $list($keys(std_body_labels046));
+  prioritized_std = $dget(std_pipe_priority, pipesize_input, null);
+  if ($truthy(prioritized_std)) {
+    ordered_std_prefixes = $add([prioritized_std], (() => { const $r = []; for (const p of $iter(all_std_prefixes)) { if ($truthy(((!$eq(p, prioritized_std))))) $r.push(p); } return $r; })());
+  } else {
+    ordered_std_prefixes = all_std_prefixes;
+  }
+  all_irv_prefixes = $list($keys(irv_body_labels046));
+  prioritized_irv = $dget(irv_pipe_priority, pipesize_input, null);
+  if ($truthy(prioritized_irv)) {
+    ordered_irv_prefixes = $add([prioritized_irv], (() => { const $r = []; for (const p of $iter(all_irv_prefixes)) { if ($truthy(((!$eq(p, prioritized_irv))))) $r.push(p); } return $r; })());
+  } else {
+    ordered_irv_prefixes = all_irv_prefixes;
+  }
+  orifice_order = ["12", "38", "56", "14", "36", "18"];
+  diff = (inlet_input - outlet_input);
+  seat = "Poly-Tan";
+  if ($truthy((($truthy(($t11 = ((maop < 600))))) ? (((diff < 400))) : $t11))) {
+    seat = "Poly-Tan";
+  }
+  monset = 0;
+  if ($truthy(($eq(opp, "Monitor")))) {
+    if ($truthy(((outlet_input <= 5)))) {
+      monset = $add(outlet_input, 2);
+    } else {
+      if ($truthy(((outlet_input <= 10)))) {
+        monset = $add(outlet_input, 3);
+      } else {
+        if ($truthy(((outlet_input <= 20)))) {
+          monset = $add(outlet_input, 4);
+        } else {
+          if ($truthy(((outlet_input <= 50)))) {
+            monset = $add(outlet_input, 5);
+          } else {
+            if ($truthy(((outlet_input <= 100)))) {
+              monset = $add(outlet_input, 7);
+            } else {
+              if ($truthy(((outlet_input <= 190)))) {
+                monset = $add(outlet_input, 10);
+              } else {
+                monset = 200;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(($in("irv_input", $GLOBALS)))) {
+    if ($truthy((($truthy(($t12 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t12))) {
+      monset = irv_input;
+    }
+  }
+  if ($truthy((($truthy(($t13 = ($eq(opp, "IRV"))))) ? $t13 : (($eq(opp, "Partial")))))) {
+    for (const prefix of $iter(ordered_irv_prefixes)) {
+      for (const orifice of $iter(orifice_order)) {
         reg = `${$str(prefix)}_${$str(orifice)}`;
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
-          if ($truthy((($truthy(($t12 = ($eq(will_work(cap, reg, orifice_max496(reg)), "Yes"))))) ? (((!$eq(will_irv_work496(reg, opp), "No")))) : $t12))) {
-            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels496, prefix)], ["orifice", orifice_type496(reg)], ["seat", null], ["color", $get(spring_496(outlet_input), "color")], ["range", $get(spring_496(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null]]);
+          if ($truthy((($truthy(($t14 = ($eq(will_work(cap, reg, orifice_max046(reg)), "Yes"))))) ? (((!$eq(will_irv_work046(reg, opp), "No")))) : $t14))) {
+            match = new Map([["reg", reg], ["model", "046-2"], ["diap", null], ["body", $get(irv_body_labels046, prefix)], ["orifice", orifice_type046(reg)], ["seat", seat], ["color", $get(spring_046(outlet_input), "color")], ["range", $get(spring_046(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null], ["failopen", failopen_046(reg, inlet_input, outlet_input, "IRV")]]);
             return match;
           }
         }
       }
     }
   } else {
-    for (const prefix of $iter(ordered_prefixes)) {
-      for (const orifice of $iter(orifice_order496)) {
+    for (const prefix of $iter(ordered_std_prefixes)) {
+      for (const orifice of $iter(orifice_order)) {
         reg = `${$str(prefix)}_${$str(orifice)}`;
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
-          if ($truthy(($eq(will_work(cap, reg, orifice_max496(reg)), "Yes")))) {
-            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels496, prefix)], ["orifice", orifice_type496(reg)], ["seat", null], ["color", $get(spring_496(outlet_input), "color")], ["range", $get(spring_496(outlet_input), "range")], ["capacity", cap], ["opp", "None"], ["mon_color", null], ["mon_range", null]]);
+          if ($truthy(($eq(will_work(cap, reg, orifice_max046(reg)), "Yes")))) {
+            match = new Map([["reg", reg], ["model", "046"], ["diap", null], ["body", $get(std_body_labels046, prefix)], ["orifice", orifice_type046(reg)], ["seat", seat], ["color", $get(spring_046(outlet_input), "color")], ["range", $get(spring_046(outlet_input), "range")], ["capacity", cap], ["opp", opp], ["mon_color", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_046(monset), "color")) : (null))], ["mon_range", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_046(monset), "range")) : (null))], ["failopen", failopen_046(reg, inlet_input, outlet_input, opp)]]);
             return match;
           }
         }
@@ -468,11 +556,11 @@ function gen_match496(result, model, opp) {
   }
 }
 function run_regulator_selection496(inlet, outlet, opp) {
-  let apply, match, result, warning, $t13;
+  let apply, match, result, warning, $t15;
   result = interpolate_capacity(data496, inlet, outlet, false, false);
   warning = null;
   opp = ($truthy(($eq(opp, "Monitor"))) ? ("IRV") : (opp));
-  if ($truthy((($truthy(($t13 = ($eq(opp, "IRV"))))) ? (($eq(outlet_input, 2))) : $t13))) {
+  if ($truthy((($truthy(($t15 = ($eq(opp, "IRV"))))) ? (($eq(outlet_input, 2))) : $t15))) {
     warning = "IRV could not be sized";
     result = null;
     match = null;
@@ -587,8 +675,8 @@ function orifice_max143(reg) {
   }
 }
 function spring_143(op) {
-  let $t14;
-  if ($truthy((($truthy(($t14 = ((op < (6.5 / 28)))))) ? (((op >= (3.5 / 28)))) : $t14))) {
+  let $t16;
+  if ($truthy((($truthy(($t16 = ((op < (6.5 / 28)))))) ? (((op >= (3.5 / 28)))) : $t16))) {
     return new Map([["color", "Red"], ["range", "(3.5\" - 6.5\" wc)"]]);
   } else {
     if ($truthy(((op < (8.5 / 28))))) {
@@ -617,7 +705,7 @@ function spring_143(op) {
   }
 }
 function will_irv_work143(reg, opp) {
-  let inlet_keys, irv_adjusted, irv_table, irvhpdata143, irvstddata143, orifice_key, out_pressure_build, p_high, p_low, t, v_high, v_low, $t15, $t16;
+  let inlet_keys, irv_adjusted, irv_table, irvhpdata143, irvstddata143, orifice_key, out_pressure_build, p_high, p_low, t, v_high, v_low, $t17, $t18;
   if ($truthy(($eq(opp, "Partial")))) {
     return "Partial";
   }
@@ -648,7 +736,7 @@ function will_irv_work143(reg, opp) {
       } else {
         v_low = $get($get(irv_table, p_low), orifice_key);
         v_high = $get($get(irv_table, p_high), orifice_key);
-        if ($truthy((($truthy(($t15 = ((v_low === null))))) ? $t15 : (((v_high === null)))))) {
+        if ($truthy((($truthy(($t17 = ((v_low === null))))) ? $t17 : (((v_high === null)))))) {
           out_pressure_build = null;
         } else {
           t = ((inlet_input - p_low) / (p_high - p_low));
@@ -657,7 +745,7 @@ function will_irv_work143(reg, opp) {
       }
     }
   }
-  if ($truthy((($truthy(($t16 = ($eq(out_pressure_build, null))))) ? $t16 : (($eq(irv_adjusted, null)))))) {
+  if ($truthy((($truthy(($t18 = ($eq(out_pressure_build, null))))) ? $t18 : (($eq(irv_adjusted, null)))))) {
     return "No";
   } else {
     if ($truthy((($add(out_pressure_build, outlet_input) <= irv_adjusted)))) {
@@ -667,8 +755,61 @@ function will_irv_work143(reg, opp) {
     }
   }
 }
+function failopen_143(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, orif, q, ratio;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  orif = orifice_type143(reg);
+  if ($truthy(($eq(orif, "1/8\"")))) {
+    K = 33;
+  } else {
+    if ($truthy(($eq(orif, "9/64\"")))) {
+      K = 42;
+    } else {
+      if ($truthy(($eq(orif, "5/32\"")))) {
+        K = 52;
+      } else {
+        if ($truthy(($eq(orif, "3/16\"")))) {
+          K = 74;
+        } else {
+          if ($truthy(($eq(orif, "1/4\"")))) {
+            K = 132;
+          } else {
+            if ($truthy(($eq(orif, "5/16\"")))) {
+              K = 206;
+            } else {
+              if ($truthy(($eq(orif, "3/8\"")))) {
+                K = 292;
+              } else {
+                if ($truthy(($eq(orif, "1/2\"")))) {
+                  K = 520;
+                } else {
+                  if ($truthy(($eq(orif, "5/8\"")))) {
+                    K = 820;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
+}
 function gen_match143(result, opp) {
-  let all_prefixes, body_labels143, cap, match, model, ordered_prefixes, orifice, orifice_order143, pipe_priority, prefix, prioritized, reg, $t17, $t18;
+  let all_prefixes, body_labels143, cap, match, model, ordered_prefixes, orifice, orifice_order143, pipe_priority, prefix, prioritized, reg, $t19, $t20;
   match = null;
   if ($truthy(((outlet_input > 2)))) {
     model = "143-2HP";
@@ -689,14 +830,14 @@ function gen_match143(result, opp) {
     ordered_prefixes = all_prefixes;
   }
   orifice_order143 = ["58", "12", "38", "56", "14", "36", "53", "96", "18"];
-  if ($truthy((($truthy(($t17 = ($eq(opp, "IRV"))))) ? $t17 : (($eq(opp, "Partial")))))) {
+  if ($truthy((($truthy(($t19 = ($eq(opp, "IRV"))))) ? $t19 : (($eq(opp, "Partial")))))) {
     for (const prefix of $iter(ordered_prefixes)) {
       for (const orifice of $iter(orifice_order143)) {
         reg = `${$str(prefix)}_${$str(orifice)}`;
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
-          if ($truthy((($truthy(($t18 = ($eq(will_work(cap, reg, orifice_max143(reg)), "Yes"))))) ? (((!$eq(will_irv_work143(reg, opp), "No")))) : $t18))) {
-            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels143, prefix)], ["orifice", orifice_type143(reg)], ["seat", null], ["color", $get(spring_143(outlet_input), "color")], ["range", $get(spring_143(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null]]);
+          if ($truthy((($truthy(($t20 = ($eq(will_work(cap, reg, orifice_max143(reg)), "Yes"))))) ? (((!$eq(will_irv_work143(reg, opp), "No")))) : $t20))) {
+            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels143, prefix)], ["orifice", orifice_type143(reg)], ["seat", null], ["color", $get(spring_143(outlet_input), "color")], ["range", $get(spring_143(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null], ["failopen", failopen_143(reg, inlet_input, outlet_input, "IRV")]]);
             return match;
           }
         }
@@ -709,7 +850,7 @@ function gen_match143(result, opp) {
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
           if ($truthy(($eq(will_work(cap, reg, orifice_max143(reg)), "Yes")))) {
-            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels143, prefix)], ["orifice", orifice_type143(reg)], ["seat", null], ["color", $get(spring_143(outlet_input), "color")], ["range", $get(spring_143(outlet_input), "range")], ["capacity", cap], ["opp", ($truthy(($eq(model, "143-1"))) ? ("None") : ("IRV"))], ["mon_color", null], ["mon_range", null]]);
+            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels143, prefix)], ["orifice", orifice_type143(reg)], ["seat", null], ["color", $get(spring_143(outlet_input), "color")], ["range", $get(spring_143(outlet_input), "range")], ["capacity", cap], ["opp", ($truthy(($eq(model, "143-1"))) ? ("None") : ("IRV"))], ["mon_color", null], ["mon_range", null], ["failopen", failopen_143(reg, inlet_input, outlet_input, "None")]]);
             return match;
           }
         }
@@ -852,8 +993,8 @@ function orifice_max243(reg) {
   }
 }
 function spring_243_12(op) {
-  let $t19;
-  if ($truthy((($truthy(($t19 = ((op < (6.5 / 28)))))) ? (((op >= (3.5 / 28)))) : $t19))) {
+  let $t21;
+  if ($truthy((($truthy(($t21 = ((op < (6.5 / 28)))))) ? (((op >= (3.5 / 28)))) : $t21))) {
     return new Map([["color", "Red"], ["range", "(3.5 - 6.5\" wc)"]]);
   } else {
     if ($truthy(((op < (8.5 / 28))))) {
@@ -884,8 +1025,8 @@ function spring_243_12(op) {
   }
 }
 function spring_243_8(op) {
-  let $t20;
-  if ($truthy((($truthy(($t20 = ((op < (6.5 / 28)))))) ? (((op >= (3.5 / 28)))) : $t20))) {
+  let $t22;
+  if ($truthy((($truthy(($t22 = ((op < (6.5 / 28)))))) ? (((op >= (3.5 / 28)))) : $t22))) {
     return new Map([["color", "Red-Black"], ["range", "(3.5\" – 6.5\" wc)"]]);
   } else {
     if ($truthy(((op < (8.5 / 28))))) {
@@ -916,8 +1057,8 @@ function spring_243_8(op) {
   }
 }
 function spring_243hp(op) {
-  let $t21;
-  if ($truthy((($truthy(($t21 = ((op < 6.5))))) ? (((op >= 3))) : $t21))) {
+  let $t23;
+  if ($truthy((($truthy(($t23 = ((op < 6.5))))) ? (((op >= 3))) : $t23))) {
     return new Map([["color", "Cadmium"], ["range", "(3 – 6.5 psi)"]]);
   } else {
     if ($truthy(((op <= 10)))) {
@@ -927,7 +1068,7 @@ function spring_243hp(op) {
   return new Map([["color", null], ["range", null]]);
 }
 function will_irv_work243(reg, opp) {
-  let inlet_keys, irv12data243, irv8data243, irv_adjusted, irv_table, orif, orifice_key, out_pressure_build, p_high, p_low, pre, suf, t, v_high, v_low, $t22, $t23, $t24, $t25, $t26;
+  let inlet_keys, irv12data243, irv8data243, irv_adjusted, irv_table, orif, orifice_key, out_pressure_build, p_high, p_low, pre, suf, t, v_high, v_low, $t24, $t25, $t26, $t27, $t28;
   if ($truthy(($eq(opp, "Partial")))) {
     return "Partial";
   }
@@ -941,13 +1082,13 @@ function will_irv_work243(reg, opp) {
     irv_adjusted = irv_input;
   }
   suf = $slice(reg, (-4), null);
-  if ($truthy((($truthy(($t22 = ($eq(suf, "1Q30"))))) ? $t22 : (($eq(suf, "1Q10")))))) {
+  if ($truthy((($truthy(($t24 = ($eq(suf, "1Q30"))))) ? $t24 : (($eq(suf, "1Q10")))))) {
     orif = "1-1/4\"";
   } else {
-    if ($truthy((($truthy(($t23 = ($eq(suf, "1030"))))) ? $t23 : (($eq(suf, "1010")))))) {
+    if ($truthy((($truthy(($t25 = ($eq(suf, "1030"))))) ? $t25 : (($eq(suf, "1010")))))) {
       orif = "1\"";
     } else {
-      if ($truthy((($truthy(($t24 = ($eq(suf, "3430"))))) ? $t24 : (($eq(suf, "3410")))))) {
+      if ($truthy((($truthy(($t26 = ($eq(suf, "3430"))))) ? $t26 : (($eq(suf, "3410")))))) {
         orif = "3/4\"";
       } else {
         if ($truthy(($eq(suf, "1210")))) {
@@ -989,7 +1130,7 @@ function will_irv_work243(reg, opp) {
       } else {
         v_low = $get($get(irv_table, p_low), orifice_key);
         v_high = $get($get(irv_table, p_high), orifice_key);
-        if ($truthy((($truthy(($t25 = ((v_low === null))))) ? $t25 : (((v_high === null)))))) {
+        if ($truthy((($truthy(($t27 = ((v_low === null))))) ? $t27 : (((v_high === null)))))) {
           out_pressure_build = null;
         } else {
           t = ((inlet_input - p_low) / (p_high - p_low));
@@ -998,7 +1139,7 @@ function will_irv_work243(reg, opp) {
       }
     }
   }
-  if ($truthy((($truthy(($t26 = ($eq(out_pressure_build, null))))) ? $t26 : (($eq(irv_adjusted, null)))))) {
+  if ($truthy((($truthy(($t28 = ($eq(out_pressure_build, null))))) ? $t28 : (($eq(irv_adjusted, null)))))) {
     return "No";
   } else {
     if ($truthy((($add(out_pressure_build, outlet_input) <= irv_adjusted)))) {
@@ -1008,8 +1149,53 @@ function will_irv_work243(reg, opp) {
     }
   }
 }
+function failopen_243(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, orif, q, ratio, $t29, $t30, $t31;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  orif = orifice_type243(reg);
+  if ($truthy(($eq(orif, "0.207\"")))) {
+    K = 90;
+  } else {
+    if ($truthy(($eq(orif, "1/4\"")))) {
+      K = 132;
+    } else {
+      if ($truthy(($eq(orif, "3/8\"")))) {
+        K = 292;
+      } else {
+        if ($truthy(($eq(orif, "1/2\"")))) {
+          K = 520;
+        } else {
+          if ($truthy((($truthy(($t29 = ($eq(orif, "3/4\", 10°"))))) ? $t29 : (($eq(orif, "3/4\", 30°")))))) {
+            K = 1100;
+          } else {
+            if ($truthy((($truthy(($t30 = ($eq(orif, "1\", 10°"))))) ? $t30 : (($eq(orif, "1\", 30°")))))) {
+              K = 1800;
+            } else {
+              if ($truthy((($truthy(($t31 = ($eq(orif, "1-1/4\", 30°"))))) ? $t31 : (($eq(orif, "1-1/4\", 10°")))))) {
+                K = 2480;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
+}
 function gen_match243(result, opp) {
-  let all_prefixes, body_labels243, cap, color, hp_pipe_priority, is_hp_data, match, model, model_labels243, mon_color, mon_range, monset, ordered_prefixes, orifice, orifice_order, prefix, prioritized, priority_list, range, reg, std_pipe_priority, $t27, $t28, $t29, $t30, $t31, $t32;
+  let all_prefixes, body_labels243, cap, color, hp_pipe_priority, is_hp_data, match, model, model_labels243, mon_color, mon_range, monset, ordered_prefixes, orifice, orifice_order, prefix, prioritized, priority_list, range, reg, std_pipe_priority, $t32, $t33, $t34, $t35, $t36, $t37;
   match = null;
   is_hp_data = $any((() => { const $r = []; for (const k of $iter(result)) { if (true) $r.push((k).startsWith("R243HP")); } return $r; })());
   if ($truthy(is_hp_data)) {
@@ -1054,17 +1240,17 @@ function gen_match243(result, opp) {
     }
   }
   if ($truthy(($in("irv_input", $GLOBALS)))) {
-    if ($truthy((($truthy(($t27 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t27))) {
+    if ($truthy((($truthy(($t32 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t32))) {
       monset = irv_input;
     }
   }
-  if ($truthy((($truthy(($t28 = ($eq(opp, "IRV"))))) ? $t28 : (($eq(opp, "Partial")))))) {
+  if ($truthy((($truthy(($t33 = ($eq(opp, "IRV"))))) ? $t33 : (($eq(opp, "Partial")))))) {
     for (const prefix of $iter((() => { const $r = []; for (const p of $iter(ordered_prefixes)) { if ($truthy(((!$eq(p, "R24312EX"))))) $r.push(p); } return $r; })())) {
       for (const orifice of $iter(orifice_order)) {
         reg = `${$str(prefix)}_${$str(orifice)}`;
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
-          if ($truthy((($truthy(($t29 = ($eq(will_work(cap, reg, orifice_max243(reg)), "Yes"))))) ? (((!$eq(will_irv_work243(reg, opp), "No")))) : $t29))) {
+          if ($truthy((($truthy(($t34 = ($eq(will_work(cap, reg, orifice_max243(reg)), "Yes"))))) ? (((!$eq(will_irv_work243(reg, opp), "No")))) : $t34))) {
             if ($truthy((prefix).startsWith("R24308"))) {
               color = $get(spring_243_8(outlet_input), "color");
               range = $get(spring_243_8(outlet_input), "range");
@@ -1080,7 +1266,7 @@ function gen_match243(result, opp) {
                 model = "243-8HP";
               }
             }
-            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels243, prefix)], ["orifice", orifice_type243(reg)], ["seat", null], ["color", color], ["range", range], ["capacity", cap], ["opp", ($truthy(($eq(opp, "IRV"))) ? ("IRV") : ("None"))], ["mon_color", null], ["mon_range", null]]);
+            match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels243, prefix)], ["orifice", orifice_type243(reg)], ["seat", null], ["color", color], ["range", range], ["capacity", cap], ["opp", ($truthy(($eq(opp, "IRV"))) ? ("IRV") : ("None"))], ["mon_color", null], ["mon_range", null], ["failopen", failopen_243(reg, inlet_input, outlet_input, "IRV")]]);
             return match;
           }
         }
@@ -1100,7 +1286,7 @@ function gen_match243(result, opp) {
               mon_color = ($truthy(((!$eq(monset, 0)))) ? ($get(spring_243_8(monset), "color")) : (null));
               mon_range = ($truthy(((!$eq(monset, 0)))) ? ($get(spring_243_8(monset), "range")) : (null));
             } else {
-              if ($truthy((($truthy(($t30 = (prefix).startsWith("R24312")))) ? ((!$truthy((prefix).startsWith("R24312EX")))) : $t30))) {
+              if ($truthy((($truthy(($t35 = (prefix).startsWith("R24312")))) ? ((!$truthy((prefix).startsWith("R24312EX")))) : $t35))) {
                 color = $get(spring_243_12(outlet_input), "color");
                 range = $get(spring_243_12(outlet_input), "range");
                 model = "243-12-1";
@@ -1122,8 +1308,8 @@ function gen_match243(result, opp) {
                 }
               }
             }
-            if ($truthy((($truthy(($t32 = ((!$eq(opp, "Monitor")))))) ? $t32 : ((($truthy(($t31 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t31))))) {
-              match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels243, prefix)], ["orifice", orifice_type243(reg)], ["seat", null], ["color", color], ["range", range], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", mon_range]]);
+            if ($truthy((($truthy(($t37 = ((!$eq(opp, "Monitor")))))) ? $t37 : ((($truthy(($t36 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t36))))) {
+              match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", $get(body_labels243, prefix)], ["orifice", orifice_type243(reg)], ["seat", null], ["color", color], ["range", range], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", mon_range], ["failopen", failopen_243(reg, inlet_input, outlet_input, opp)]]);
               return match;
             }
           }
@@ -1133,10 +1319,10 @@ function gen_match243(result, opp) {
   }
 }
 function run_regulator_selection243(inlet, outlet, opp) {
-  let apply, data_used243, hp_warning, match, result, warning, $t33;
+  let apply, data_used243, hp_warning, match, result, warning, $t38;
   warning = null;
   hp_warning = null;
-  if ($truthy((($truthy(($t33 = ((outlet_input >= 2))))) ? (($eq(opp, "IRV"))) : $t33))) {
+  if ($truthy((($truthy(($t38 = ((outlet_input >= 2))))) ? (($eq(opp, "IRV"))) : $t38))) {
     hp_warning = "IRV could not be sized, sized for worker/monitor setup";
     opp = "Monitor";
   }
@@ -1226,7 +1412,7 @@ function run_regulator_selection243(inlet, outlet, opp) {
   return [result, match, apply, warning];
 }
 function hsc_pnc243(match) {
-  let body, body_map, model, monitor_spring, opp, orifice, orifice_map, output, spring, spring_map, $t34, $t35, $t36, $t37;
+  let body, body_map, model, monitor_spring, opp, orifice, orifice_map, output, spring, spring_map, $t39, $t40, $t41, $t42;
   body_map = new Map([["1-1/4\"", "1-1/4SCD"], ["1-1/2\"", "1-1/2SCD"], ["2\"", "2SCD"]]);
   orifice_map = new Map([["0.207\"", "207"], ["1/4\"", "12"], ["3/8\"", "14"], ["1/2\"", "15"], ["3/4\", 10°", "18"], ["3/4\", 30°", "19"], ["1\", 10°", "20"], ["1\", 30°", "20"], ["1-1/4\", 10°", "21"], ["1-1/4\", 30°", "21"]]);
   spring_map = new Map([["Red-Black", "01"], ["Blue-Black", "02"], ["Green-Black", "03"], ["Red", "10"], ["Blue", "11"], ["Green", "12"], ["Orange-Black", "13A"], ["Orange", "13"], ["Black", "14"], ["Cadmium", "15"], ["Cadmium + White", "21"]]);
@@ -1239,13 +1425,13 @@ function hsc_pnc243(match) {
   if ($truthy(($eq(model, "243-12-2")))) {
     output = new Map([["worker", `R.243-12-2.IRV.${$str(body)}.12-2.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`]]);
   } else {
-    if ($truthy((($truthy(($t34 = ($eq(model, "243-12-1"))))) ? (($eq(opp, "Monitor"))) : $t34))) {
+    if ($truthy((($truthy(($t39 = ($eq(model, "243-12-1"))))) ? (($eq(opp, "Monitor"))) : $t39))) {
       output = new Map([["worker", `R.243-12-1.STD.${$str(body)}.12-1.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`], ["monitor", `R.243-12-1M.STD.${$str(body)}.12-1.EXT.${$str(orifice)}.STD.${$str(monitor_spring)}.ALU`], ["controlline", "CONTROL LINE KIT - 243-3/8"], ["controllineqty", 1]]);
     } else {
       if ($truthy(($eq(model, "243-12-1")))) {
         output = new Map([["worker", `R.243-12-1.STD.${$str(body)}.12-1.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`]]);
       } else {
-        if ($truthy((($truthy(($t35 = ($eq(model, "243-12-1 with External Control Line"))))) ? (($eq(opp, "Monitor"))) : $t35))) {
+        if ($truthy((($truthy(($t40 = ($eq(model, "243-12-1 with External Control Line"))))) ? (($eq(opp, "Monitor"))) : $t40))) {
           output = new Map([["worker", `R.243-12-1M.STD.${$str(body)}.12-1.EXT.${$str(orifice)}.STD.${$str(spring)}.ALU`], ["monitor", `R.243-12-1M.STD.${$str(body)}.12-1.EXT.${$str(orifice)}.STD.${$str(monitor_spring)}.ALU`], ["controlline", "CONTROL LINE KIT - 243-3/8"], ["controllineqty", 2]]);
         } else {
           if ($truthy(($eq(model, "243-12-1 with External Control Line")))) {
@@ -1254,13 +1440,13 @@ function hsc_pnc243(match) {
             if ($truthy(($eq(model, "243-8-2")))) {
               output = new Map([["worker", `R.243-8-2.${$str(body)}.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`]]);
             } else {
-              if ($truthy((($truthy(($t36 = ($eq(model, "243-8-1"))))) ? (($eq(opp, "Monitor"))) : $t36))) {
+              if ($truthy((($truthy(($t41 = ($eq(model, "243-8-1"))))) ? (($eq(opp, "Monitor"))) : $t41))) {
                 output = new Map([["worker", `R.243-8-1.${$str(body)}.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`], ["monitor", `R.243-8-1M.${$str(body)}.EXT.${$str(orifice)}.STD.${$str(monitor_spring)}.ALU`], ["controlline", "CONTROL LINE KIT - 243-3/8"], ["controllineqty", 1]]);
               } else {
                 if ($truthy(($eq(model, "243-8-1")))) {
                   output = new Map([["worker", `R.243-8-1.${$str(body)}.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`]]);
                 } else {
-                  if ($truthy((($truthy(($t37 = ($eq(model, "243-8HP"))))) ? (($eq(opp, "Monitor"))) : $t37))) {
+                  if ($truthy((($truthy(($t42 = ($eq(model, "243-8HP"))))) ? (($eq(opp, "Monitor"))) : $t42))) {
                     output = new Map([["worker", `R.243.HP.${$str(body)}.8-HP.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`], ["monitor", `R.243.HP-M.${$str(body)}.8-HP.EXT.${$str(orifice)}.STD.${$str(monitor_spring)}.ALU`], ["controlline", "CONTROL LINE KIT - 243-3/8"], ["controllineqty", 1]]);
                   } else {
                     output = new Map([["worker", `R.243.HP.${$str(body)}.8-HP.INT.${$str(orifice)}.STD.${$str(spring)}.ALU`]]);
@@ -1383,8 +1569,8 @@ function orifice_max046(reg) {
   }
 }
 function spring_046(op) {
-  let $t38;
-  if ($truthy((($truthy(($t38 = ((op < 10))))) ? (((op >= 3))) : $t38))) {
+  let $t43;
+  if ($truthy((($truthy(($t43 = ((op < 10))))) ? (((op >= 3))) : $t43))) {
     return new Map([["color", "Yellow"], ["range", "(3 – 10 psi)"]]);
   } else {
     if ($truthy(((op < 20)))) {
@@ -1411,7 +1597,7 @@ function spring_046(op) {
   }
 }
 function will_irv_work046(reg, opp) {
-  let aluminum_curves, green_curves, inlet_keys, irv_adjusted, irv_table, orif, orifice_key, out_pressure_build, p_high, p_low, spring, spring_map, t, tan_curves, v_high, v_low, white_curves, yellow_curves, $t39, $t40;
+  let aluminum_curves, green_curves, inlet_keys, irv_adjusted, irv_table, orif, orifice_key, out_pressure_build, p_high, p_low, spring, spring_map, t, tan_curves, v_high, v_low, white_curves, yellow_curves, $t44, $t45;
   orif = orifice_type046(reg);
   spring = $get(spring_046(outlet_input), "color");
   if ($truthy(($eq(opp, "Partial")))) {
@@ -1444,7 +1630,7 @@ function will_irv_work046(reg, opp) {
       } else {
         v_low = $get($get(irv_table, p_low), orifice_key);
         v_high = $get($get(irv_table, p_high), orifice_key);
-        if ($truthy((($truthy(($t39 = ((v_low === null))))) ? $t39 : (((v_high === null)))))) {
+        if ($truthy((($truthy(($t44 = ((v_low === null))))) ? $t44 : (((v_high === null)))))) {
           out_pressure_build = null;
         } else {
           t = ((inlet_input - p_low) / (p_high - p_low));
@@ -1453,7 +1639,7 @@ function will_irv_work046(reg, opp) {
       }
     }
   }
-  if ($truthy((($truthy(($t40 = ($eq(out_pressure_build, null))))) ? $t40 : (($eq(irv_adjusted, null)))))) {
+  if ($truthy((($truthy(($t45 = ($eq(out_pressure_build, null))))) ? $t45 : (($eq(irv_adjusted, null)))))) {
     return "No";
   } else {
     if ($truthy((($add(out_pressure_build, outlet_input) <= irv_adjusted)))) {
@@ -1464,7 +1650,7 @@ function will_irv_work046(reg, opp) {
   }
 }
 function gen_match046(result, opp) {
-  let all_irv_prefixes, all_std_prefixes, cap, diff, irv_body_labels046, irv_pipe_priority, match, monset, ordered_irv_prefixes, ordered_std_prefixes, orifice, orifice_order, prefix, prioritized_irv, prioritized_std, reg, seat, std_body_labels046, std_pipe_priority, $t41, $t42, $t43, $t44;
+  let all_irv_prefixes, all_std_prefixes, cap, diff, irv_body_labels046, irv_pipe_priority, match, monset, ordered_irv_prefixes, ordered_std_prefixes, orifice, orifice_order, prefix, prioritized_irv, prioritized_std, reg, seat, std_body_labels046, std_pipe_priority, $t46, $t47, $t48, $t49;
   match = null;
   std_body_labels046 = new Map([["R046134", "3/4\""], ["R046110", "1\""], ["R04611Q", "1-1/4\""]]);
   irv_body_labels046 = new Map([["R046234", "3/4\""], ["R046210", "1\""], ["R04621Q", "1-1/4\""]]);
@@ -1487,7 +1673,7 @@ function gen_match046(result, opp) {
   orifice_order = ["12", "38", "56", "14", "36", "18"];
   diff = (inlet_input - outlet_input);
   seat = "Poly-Tan";
-  if ($truthy((($truthy(($t41 = ((maop < 600))))) ? (((diff < 400))) : $t41))) {
+  if ($truthy((($truthy(($t46 = ((maop < 600))))) ? (((diff < 400))) : $t46))) {
     seat = "Poly-Tan";
   }
   monset = 0;
@@ -1519,17 +1705,17 @@ function gen_match046(result, opp) {
     }
   }
   if ($truthy(($in("irv_input", $GLOBALS)))) {
-    if ($truthy((($truthy(($t42 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t42))) {
+    if ($truthy((($truthy(($t47 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t47))) {
       monset = irv_input;
     }
   }
-  if ($truthy((($truthy(($t43 = ($eq(opp, "IRV"))))) ? $t43 : (($eq(opp, "Partial")))))) {
+  if ($truthy((($truthy(($t48 = ($eq(opp, "IRV"))))) ? $t48 : (($eq(opp, "Partial")))))) {
     for (const prefix of $iter(ordered_irv_prefixes)) {
       for (const orifice of $iter(orifice_order)) {
         reg = `${$str(prefix)}_${$str(orifice)}`;
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
-          if ($truthy((($truthy(($t44 = ($eq(will_work(cap, reg, orifice_max046(reg)), "Yes"))))) ? (((!$eq(will_irv_work046(reg, opp), "No")))) : $t44))) {
+          if ($truthy((($truthy(($t49 = ($eq(will_work(cap, reg, orifice_max046(reg)), "Yes"))))) ? (((!$eq(will_irv_work046(reg, opp), "No")))) : $t49))) {
             match = new Map([["reg", reg], ["model", "046-2"], ["diap", null], ["body", $get(irv_body_labels046, prefix)], ["orifice", orifice_type046(reg)], ["seat", seat], ["color", $get(spring_046(outlet_input), "color")], ["range", $get(spring_046(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null]]);
             return match;
           }
@@ -1610,7 +1796,7 @@ function run_regulator_selection046(inlet, outlet, opp) {
   return [result, match, apply, warning];
 }
 function hsc_pnc046(match) {
-  let body, body_map, model, monitor_spring, orifice, orifice_map, output, seat, spring, spring_map, $t45;
+  let body, body_map, model, monitor_spring, orifice, orifice_map, output, seat, spring, spring_map, $t50;
   body_map = new Map([["3/4\"", "3/4"], ["1\"", "1"], ["1-1/4\"", "1-1/4"]]);
   orifice_map = new Map([["1/8\"", "10"], ["3/16\"", "11"], ["1/4\"", "12"], ["5/16\"", "13"], ["3/8\"", "14"], ["1/2\"", "15"]]);
   spring_map = new Map([["Yellow", "23"], ["Aluminum", "24"], ["White", "25"], ["Green", "28"], ["Tan", "26"], ["Gray", "27"]]);
@@ -1623,7 +1809,7 @@ function hsc_pnc046(match) {
   if ($truthy(($eq(model, "046-2")))) {
     output = new Map([["worker", `R.046-2.IRV.${$str(body)}.IRV.${$str(orifice)}.${$str(seat)}.${$str(spring)}.ALU`]]);
   } else {
-    if ($truthy((($truthy(($t45 = ($eq(model, "046"))))) ? (((!$eq($get(match, "opp"), "Monitor")))) : $t45))) {
+    if ($truthy((($truthy(($t50 = ($eq(model, "046"))))) ? (((!$eq($get(match, "opp"), "Monitor")))) : $t50))) {
       output = new Map([["worker", `R.046-1.STD.${$str(body)}.${$str(orifice)}.${$str(seat)}.${$str(spring)}.ALU`]]);
     } else {
       if ($truthy(((!$eq(monitor_spring, "27"))))) {
@@ -1668,10 +1854,10 @@ function body_type121(reg) {
   return "Unknown";
 }
 function body_max121(reg) {
-  let pre, suf, $t46;
+  let pre, suf, $t51;
   pre = $slice(reg, null, 6);
   suf = $slice(reg, (-2), null);
-  if ($truthy((($truthy(($t46 = ($eq(pre, "R12208"))))) ? $t46 : (($eq(pre, "R12212")))))) {
+  if ($truthy((($truthy(($t51 = ($eq(pre, "R12208"))))) ? $t51 : (($eq(pre, "R12212")))))) {
     return 15;
   } else {
     if ($truthy(($eq(suf, "30")))) {
@@ -1682,9 +1868,9 @@ function body_max121(reg) {
   }
 }
 function spring_121_122(op, reg) {
-  let $t47, $t48, $t49, $t50, $t51, $t52, $t53, $t54, $t55, $t56, $t57, $t58, $t59, $t60, $t61, $t62, $t63, $t64, $t65, $t66;
-  if ($truthy((($truthy(($t47 = ($eq(reg, "R1210813"))))) ? $t47 : (($eq(reg, "R121081Q")))))) {
-    if ($truthy((($truthy(($t48 = ((op >= (1.5 / 28)))))) ? (((op <= (3.5 / 28)))) : $t48))) {
+  let $t52, $t53, $t54, $t55, $t56, $t57, $t58, $t59, $t60, $t61, $t62, $t63, $t64, $t65, $t66, $t67, $t68, $t69, $t70, $t71;
+  if ($truthy((($truthy(($t52 = ($eq(reg, "R1210813"))))) ? $t52 : (($eq(reg, "R121081Q")))))) {
+    if ($truthy((($truthy(($t53 = ((op >= (1.5 / 28)))))) ? (((op <= (3.5 / 28)))) : $t53))) {
       return new Map([["color", "Blue-Black with Black-Red counter"], ["range", "(1.5\" - 3.5\" wc)"]]);
     } else {
       if ($truthy(((op < (6.5 / 28))))) {
@@ -1714,8 +1900,8 @@ function spring_121_122(op, reg) {
       }
     }
   } else {
-    if ($truthy((($truthy(($t50 = ($eq(reg, "R121081H"))))) ? $t50 : ((($truthy(($t49 = ($eq(reg, "R1210820"))))) ? $t49 : (($eq(reg, "R121082H")))))))) {
-      if ($truthy((($truthy(($t51 = ((op >= 1))))) ? (((op <= 2))) : $t51))) {
+    if ($truthy((($truthy(($t55 = ($eq(reg, "R121081H"))))) ? $t55 : ((($truthy(($t54 = ($eq(reg, "R1210820"))))) ? $t54 : (($eq(reg, "R121082H")))))))) {
+      if ($truthy((($truthy(($t56 = ((op >= 1))))) ? (((op <= 2))) : $t56))) {
         return new Map([["color", "Orange"], ["range", "(1 - 2 psi)"]]);
       } else {
         if ($truthy(((op <= 4.25)))) {
@@ -1725,8 +1911,8 @@ function spring_121_122(op, reg) {
         }
       }
     } else {
-      if ($truthy((($truthy(($t53 = ($eq(reg, "R121121H"))))) ? $t53 : ((($truthy(($t52 = ($eq(reg, "R1211220"))))) ? $t52 : (($eq(reg, "R121122H")))))))) {
-        if ($truthy((($truthy(($t54 = ((op >= (1.5 / 28)))))) ? (((op <= (3.5 / 28)))) : $t54))) {
+      if ($truthy((($truthy(($t58 = ($eq(reg, "R121121H"))))) ? $t58 : ((($truthy(($t57 = ($eq(reg, "R1211220"))))) ? $t57 : (($eq(reg, "R121122H")))))))) {
+        if ($truthy((($truthy(($t59 = ((op >= (1.5 / 28)))))) ? (((op <= (3.5 / 28)))) : $t59))) {
           return new Map([["color", "Red with counter"], ["range", "(1.5\" - 3.5\" wc)"]]);
         } else {
           if ($truthy(((op < (6.5 / 28))))) {
@@ -1757,7 +1943,7 @@ function spring_121_122(op, reg) {
         }
       } else {
         if ($truthy(($eq(reg, "R1211230")))) {
-          if ($truthy((($truthy(($t55 = ((op >= 1))))) ? (((op < 2))) : $t55))) {
+          if ($truthy((($truthy(($t60 = ((op >= 1))))) ? (((op < 2))) : $t60))) {
             return new Map([["color", "Black"], ["range", "(1 - 2 psi)"]]);
           } else {
             if ($truthy(((op <= 3)))) {
@@ -1768,7 +1954,7 @@ function spring_121_122(op, reg) {
           }
         } else {
           if ($truthy(($eq(reg, "R1211630")))) {
-            if ($truthy((($truthy(($t56 = ((op >= (3.5 / 28)))))) ? (((op < (6.5 / 28)))) : $t56))) {
+            if ($truthy((($truthy(($t61 = ((op >= (3.5 / 28)))))) ? (((op < (6.5 / 28)))) : $t61))) {
               return new Map([["color", "Red"], ["range", "(3.5\" - 6.5\" wc)"]]);
             } else {
               if ($truthy(((op < (8.5 / 28))))) {
@@ -1790,8 +1976,8 @@ function spring_121_122(op, reg) {
               }
             }
           } else {
-            if ($truthy((($truthy(($t60 = ($eq(reg, "R121HP13"))))) ? $t60 : ((($truthy(($t59 = ($eq(reg, "R121HP1Q"))))) ? $t59 : ((($truthy(($t58 = ($eq(reg, "R121HP1H"))))) ? $t58 : ((($truthy(($t57 = ($eq(reg, "R121HP20"))))) ? $t57 : (($eq(reg, "R121HP2H")))))))))))) {
-              if ($truthy((($truthy(($t61 = ((op >= 3))))) ? (((op < 6.5))) : $t61))) {
+            if ($truthy((($truthy(($t65 = ($eq(reg, "R121HP13"))))) ? $t65 : ((($truthy(($t64 = ($eq(reg, "R121HP1Q"))))) ? $t64 : ((($truthy(($t63 = ($eq(reg, "R121HP1H"))))) ? $t63 : ((($truthy(($t62 = ($eq(reg, "R121HP20"))))) ? $t62 : (($eq(reg, "R121HP2H")))))))))))) {
+              if ($truthy((($truthy(($t66 = ((op >= 3))))) ? (((op < 6.5))) : $t66))) {
                 return new Map([["color", "Cadmium"], ["range", "(3 - 6.5 psi)"]]);
               } else {
                 if ($truthy(((op <= 10)))) {
@@ -1801,8 +1987,8 @@ function spring_121_122(op, reg) {
                 }
               }
             } else {
-              if ($truthy((($truthy(($t62 = ($eq(reg, "R1220810"))))) ? $t62 : (($eq(reg, "R122081Q")))))) {
-                if ($truthy((($truthy(($t63 = ((op >= (1.5 / 28)))))) ? (((op <= (3.5 / 28)))) : $t63))) {
+              if ($truthy((($truthy(($t67 = ($eq(reg, "R1220810"))))) ? $t67 : (($eq(reg, "R122081Q")))))) {
+                if ($truthy((($truthy(($t68 = ((op >= (1.5 / 28)))))) ? (((op <= (3.5 / 28)))) : $t68))) {
                   return new Map([["color", "Blue-black with Black counter"], ["range", "(1.5\" - 3.5\" wc)"]]);
                 } else {
                   if ($truthy(((op < (6.5 / 28))))) {
@@ -1828,8 +2014,8 @@ function spring_121_122(op, reg) {
                   }
                 }
               } else {
-                if ($truthy((($truthy(($t65 = ($eq(reg, "R122121H"))))) ? $t65 : ((($truthy(($t64 = ($eq(reg, "R1221220"))))) ? $t64 : (($eq(reg, "R122122H")))))))) {
-                  if ($truthy((($truthy(($t66 = ((op >= (1.5 / 28)))))) ? (((op <= 3.5))) : $t66))) {
+                if ($truthy((($truthy(($t70 = ($eq(reg, "R122121H"))))) ? $t70 : ((($truthy(($t69 = ($eq(reg, "R1221220"))))) ? $t69 : (($eq(reg, "R122122H")))))))) {
+                  if ($truthy((($truthy(($t71 = ((op >= (1.5 / 28)))))) ? (((op <= 3.5))) : $t71))) {
                     return new Map([["color", "Red with Red-Black counter"], ["range", "(1.5 - 3.5)"]]);
                   } else {
                     if ($truthy(((op < (6.5 / 28))))) {
@@ -1865,11 +2051,11 @@ function spring_121_122(op, reg) {
   return new Map([["color", "None"], ["range", "None"]]);
 }
 function will_work_vp(cap, reg, vp) {
-  let min, $t67, $t68, $t69;
+  let min, $t72, $t73, $t74;
   if ($truthy(($eq(cap, "N/A")))) {
     return "No";
   } else {
-    if ($truthy((($truthy(($t67 = ((pload > 0))))) ? ((reg).startsWith("R122")) : $t67))) {
+    if ($truthy((($truthy(($t72 = ((pload > 0))))) ? ((reg).startsWith("R122")) : $t72))) {
       return "No";
     } else {
       if ($truthy(vp)) {
@@ -1877,7 +2063,7 @@ function will_work_vp(cap, reg, vp) {
       } else {
         min = 20;
       }
-      if ($truthy((($truthy(($t69 = ((cap >= (flow_rate * oversizeby)))))) ? ((($truthy(($t68 = (((cap / min) <= min_flow))))) ? (((body_max121(reg) >= maop))) : $t68)) : $t69))) {
+      if ($truthy((($truthy(($t74 = ((cap >= (flow_rate * oversizeby)))))) ? ((($truthy(($t73 = (((cap / min) <= min_flow))))) ? (((body_max121(reg) >= maop))) : $t73)) : $t74))) {
         return "Yes";
       } else {
         return "No";
@@ -1887,14 +2073,14 @@ function will_work_vp(cap, reg, vp) {
 }
 pipe_size121 = new Map([["R1210813", [[(5 / 28), [[3, "1\""], [40, "2\""], [60, "3\""]]], [(7 / 28), [[3, "1\""], [50, "2\""], [60, "3\""]]], [(11 / 28), [[5, "1\""], [60, "2\""]]], [(18 / 28), [[5, "1\""], [60, "2\""]]], [1, [[10, "1\""], [60, "2\""]]], [2, [[25, "1\""], [60, "2\""]]], [3, [[25, "1\""], [60, "2\""]]]]], ["R121081Q", [[(5 / 28), [[5, "1.25\""], [25, "2\""], [60, "3\""]]], [(7 / 28), [[5, "1.25\""], [25, "2\""], [60, "3\""]]], [(11 / 28), [[5, "1.25\""], [50, "2\""], [60, "3\""]]], [(18 / 28), [[10, "1.25\""], [50, "2\""], [60, "3\""]]], [1, [[10, "1.25\""], [60, "2\""]]], [2, [[25, "1.25\""], [60, "2\""]]], [3, [[25, "1.25\""], [60, "2\""]]]]], ["R121081H", [[2, [[40, "1.5\""], [60, "2\""]]], [3, [[60, "1.5\""]]]]], ["R1210820", [[2, [[40, "2\""], [60, "3\""]]], [3, [[60, "2\""]]]]], ["R121082H", [[2, [[40, "2.5\""], [60, "3\""]]], [3, [[60, "2.5\""]]]]], ["R121121H", [[(5 / 28), [[3, "1.5\""], [15, "2\""], [60, "3\""]]], [(7 / 28), [[3, "1.5\""], [15, "2\""], [60, "3\""]]], [(11 / 28), [[5, "1.5\""], [25, "2\""], [60, "3\""]]], [(18 / 28), [[5, "1.5\""], [25, "2\""], [60, "3\""]]], [1, [[15, "1.5\""], [50, "2\""], [60, "3\""]]], [2, [[25, "1.5\""], [60, "2\""]]], [3, [[40, "1.5\""], [60, "2\""]]]]], ["R1211220", [[(5 / 28), [[5, "2\""], [25, "3\""], [60, "4\""]]], [(7 / 28), [[5, "2\""], [25, "3\""], [60, "4\""]]], [(11 / 28), [[10, "2\""], [60, "3\""]]], [(18 / 28), [[10, "2\""], [60, "3\""]]], [1, [[15, "2\""], [60, "3\""]]], [2, [[25, "2\""], [60, "3\""]]], [3, [[40, "2\""], [60, "3\""]]]]], ["R121122H", [[(5 / 28), [[5, "2.5\""], [25, "3\""], [60, "4\""]]], [(7 / 28), [[5, "2.5\""], [25, "3\""], [60, "4\""]]], [(11 / 28), [[10, "2.5\""], [60, "3\""]]], [(18 / 28), [[10, "2.5\""], [60, "3\""]]], [1, [[15, "2.5\""], [60, "3\""]]], [2, [[25, "2.5\""], [60, "3\""]]], [3, [[40, "2.5\""], [60, "3\""]]]]], ["R1211230", [[3, [[40, "3\""]]]]], ["R1211630", [[(5 / 28), [[5, "3\""], [15, "4\""], [40, "6\""]]], [(7 / 28), [[5, "3\""], [25, "4\""], [40, "6\""]]], [(11 / 28), [[15, "3\""], [40, "4\""]]], [(18 / 28), [[15, "3\""], [40, "4\""]]], [1, [[25, "3\""], [40, "4\""]]]]], ["R121HP13", [[5, [[50, "1\""], [60, "2\""]]], [10, [[60, "1\""]]]]], ["R121HP1Q", [[5, [[40, "1.25\""], [60, "2\""]]], [10, [[60, "1.25\""]]]]], ["R121HP1H", [[5, [[60, "1.5\""]]], [10, [[60, "1.5\""]]]]], ["R121HP20", [[5, [[60, "2\""]]], [10, [[60, "2\""]]]]], ["R121HP2H", [[5, [[60, "2.5\""]]], [10, [[60, "2.5\""]]]]]]);
 function body_size_min121(ip, op, reg) {
-  let col, columns, row, rows, $t70;
+  let col, columns, row, rows, $t75;
   if ($truthy(((!$in(reg, pipe_size121))))) {
     return "None";
   }
   columns = $get(pipe_size121, reg);
   rows = null;
   for (const col of $iter(columns)) {
-    if ($truthy((($truthy(($t70 = ($eq(rows, null))))) ? (((op <= $get(col, 0)))) : $t70))) {
+    if ($truthy((($truthy(($t75 = ($eq(rows, null))))) ? (((op <= $get(col, 0)))) : $t75))) {
       rows = $get(col, 1);
     }
   }
@@ -1908,19 +2094,64 @@ function body_size_min121(ip, op, reg) {
   }
   return null;
 }
+function failopen_121(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, body, q, ratio;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  body = body_type121(reg);
+  if ($truthy(($eq(body, "3/4\" or 1\"")))) {
+    K = 1400;
+  } else {
+    if ($truthy(($eq(body, "1\"")))) {
+      K = 1400;
+    } else {
+      if ($truthy(($eq(body, "1-1/4\"")))) {
+        K = 1750;
+      } else {
+        if ($truthy(($eq(body, "1-1/2\"")))) {
+          K = 2750;
+        } else {
+          if ($truthy(($eq(body, "2\"")))) {
+            K = 4750;
+          } else {
+            if ($truthy(($eq(body, "2-1/2\"")))) {
+              K = 5250;
+            } else {
+              if ($truthy(($eq(body, "3\"")))) {
+                K = 11000;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
+}
 function gen_match121(result121, result122, vp, opp) {
-  let body, body_order121, cap, label, match, model_labels_121, model_labels_121122, mon_color, monset, novp_pipe_priority, ordered_body121, prefix, priority_list, reg, res, vp_pipe_priority, $t71, $t72, $t73, $t74, $t75, $t76, $t77, $t78, $t79, $t80, $t81, $t82, $t83, $t84, $t85;
+  let body, body_order121, cap, label, match, model_labels_121, model_labels_121122, mon_color, monset, novp_pipe_priority, ordered_body121, prefix, priority_list, reg, res, vp_pipe_priority, $t76, $t77, $t78, $t79, $t80, $t81, $t82, $t83, $t84, $t85, $t86, $t87, $t88, $t89, $t90;
   match = null;
   monset = 0;
   if ($truthy(($eq(opp, "Monitor")))) {
     if ($truthy(((outlet_input < 1)))) {
-      monset = 0.5;
+      monset = $add(outlet_input, 0.5);
     } else {
       if ($truthy(($eq(outlet_input, 1)))) {
         monset = 2;
       } else {
         if ($truthy(((outlet_input <= 3)))) {
-          monset = $add(outlet_input, 1.5);
+          monset = $add(outlet_input, 1.25);
         } else {
           if ($truthy(((outlet_input <= 8)))) {
             monset = $add(outlet_input, 2);
@@ -1932,7 +2163,7 @@ function gen_match121(result121, result122, vp, opp) {
     }
   }
   if ($truthy(($in("irv_input", $GLOBALS)))) {
-    if ($truthy((($truthy(($t71 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t71))) {
+    if ($truthy((($truthy(($t76 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t76))) {
       monset = irv_input;
     }
   }
@@ -1950,8 +2181,8 @@ function gen_match121(result121, result122, vp, opp) {
             cap = $get(result121, reg);
             if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
               mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
-              if ($truthy((($truthy(($t73 = ($eq(opp, "None"))))) ? $t73 : ((($truthy(($t72 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t72))))) {
-                match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+              if ($truthy((($truthy(($t78 = ($eq(opp, "None"))))) ? $t78 : ((($truthy(($t77 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t77))))) {
+                match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                 return match;
               }
             }
@@ -1965,8 +2196,8 @@ function gen_match121(result121, result122, vp, opp) {
           cap = $get(result121, reg);
           if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
             mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
-            if ($truthy((($truthy(($t75 = ($eq(opp, "None"))))) ? $t75 : ((($truthy(($t74 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t74))))) {
-              match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+            if ($truthy((($truthy(($t80 = ($eq(opp, "None"))))) ? $t80 : ((($truthy(($t79 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t79))))) {
+              match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
               return match;
             }
           }
@@ -1980,7 +2211,7 @@ function gen_match121(result121, result122, vp, opp) {
     ordered_body121 = $add(priority_list, (() => { const $r = []; for (const b of $iter(body_order121)) { if ($truthy(((!$in(b, priority_list))))) $r.push(b); } return $r; })());
     model_labels_121122 = new Map([["R12108", "121-8"], ["R12112", "121-12"], ["R12116", "121-16"], ["R12208", "122-8"], ["R12212", "122-12"]]);
     model_labels_121 = new Map([["R12108", "121-8"], ["R12112", "121-12"], ["R12116", "121-16"]]);
-    if ($truthy((($truthy(($t79 = (($truthy(($t78 = (($truthy(($t76 = ((outlet_input <= 2))))) ? (($eq(opp, "None"))) : $t76)))) ? $t78 : ((($truthy(($t77 = ((outlet_input <= 1))))) ? (($eq(opp, "Monitor"))) : $t77)))))) ? (($eq(((typeof (result122) === 'string')), false))) : $t79))) {
+    if ($truthy((($truthy(($t84 = (($truthy(($t83 = (($truthy(($t81 = ((outlet_input <= 2))))) ? (($eq(opp, "None"))) : $t81)))) ? $t83 : ((($truthy(($t82 = ((outlet_input <= 1))))) ? (($eq(opp, "Monitor"))) : $t82)))))) ? (($eq(((typeof (result122) === 'string')), false))) : $t84))) {
       for (const [prefix, label] of $iter($items(model_labels_121122))) {
         res = ($truthy((prefix).startsWith("R121")) ? (result121) : (result122));
         for (const body of $iter(ordered_body121)) {
@@ -1989,8 +2220,8 @@ function gen_match121(result121, result122, vp, opp) {
             cap = $get(res, reg);
             if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
               mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
-              if ($truthy((($truthy(($t81 = ($eq(opp, "None"))))) ? $t81 : ((($truthy(($t80 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t80))))) {
-                match = new Map([["reg", reg], ["model", $get(model_labels_121122, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+              if ($truthy((($truthy(($t86 = ($eq(opp, "None"))))) ? $t86 : ((($truthy(($t85 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t85))))) {
+                match = new Map([["reg", reg], ["model", $get(model_labels_121122, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                 return match;
               }
             }
@@ -2006,8 +2237,8 @@ function gen_match121(result121, result122, vp, opp) {
               cap = $get(result121, reg);
               if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
                 mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
-                if ($truthy((($truthy(($t83 = ($eq(opp, "None"))))) ? $t83 : ((($truthy(($t82 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t82))))) {
-                  match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+                if ($truthy((($truthy(($t88 = ($eq(opp, "None"))))) ? $t88 : ((($truthy(($t87 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t87))))) {
+                  match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                   return match;
                 }
               }
@@ -2021,8 +2252,8 @@ function gen_match121(result121, result122, vp, opp) {
             cap = $get(result121, reg);
             if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
               mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
-              if ($truthy((($truthy(($t85 = ($eq(opp, "None"))))) ? $t85 : ((($truthy(($t84 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t84))))) {
-                match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+              if ($truthy((($truthy(($t90 = ($eq(opp, "None"))))) ? $t90 : ((($truthy(($t89 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t89))))) {
+                match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                 return match;
               }
             }
@@ -2033,13 +2264,13 @@ function gen_match121(result121, result122, vp, opp) {
   }
 }
 function run_regulator_selection121(inlet, outlet, opp) {
-  let apply, data_used121, match, monitor, result121, result121_VP, result122, vp, warning, $t86, $t87;
+  let apply, data_used121, match, monitor, result121, result121_VP, result122, vp, warning, $t91, $t92;
   if ($truthy(((outlet_input <= 3)))) {
     data_used121 = stddata121;
   } else {
     data_used121 = hpdata121;
   }
-  if ($truthy((($truthy(($t86 = ($eq(opp, "Monitor"))))) ? $t86 : (($eq(opp, "IRV")))))) {
+  if ($truthy((($truthy(($t91 = ($eq(opp, "Monitor"))))) ? $t91 : (($eq(opp, "IRV")))))) {
     opp = "Monitor";
     monitor = true;
     warning = "Sized for worker/monitor setup";
@@ -2048,7 +2279,7 @@ function run_regulator_selection121(inlet, outlet, opp) {
     monitor = false;
     warning = null;
   }
-  if ($truthy((($truthy(($t87 = ($in("vp_preference", $GLOBALS))))) ? (($eq(vp_preference, "vport"))) : $t87))) {
+  if ($truthy((($truthy(($t92 = ($in("vp_preference", $GLOBALS))))) ? (($eq(vp_preference, "vport"))) : $t92))) {
     vp = true;
   } else {
     vp = false;
@@ -2095,7 +2326,7 @@ function run_regulator_selection121(inlet, outlet, opp) {
   return [result121, result121_VP, result122, match, apply, warning];
 }
 function hsc_pnc121(match) {
-  let body, body_map121, body_map122, diap, model, monitor_spring, output, spring, spring_map, vp, $t88, $t89, $t90;
+  let body, body_map121, body_map122, diap, model, monitor_spring, output, spring, spring_map, vp, $t93, $t94, $t95;
   body_map121 = new Map([["3/4\" or 1\"", "1SCD"], ["1\"", "1SCD"], ["1-1/4\"", "11/4SCD"], ["1-1/2\"", "11/2SCD"], ["2\"", "2SCD"], ["2-1/2\"", "21/2SCD"], ["3\"", "3SCD"]]);
   body_map122 = new Map([["3/4\" or 1\"", "1SCD"], ["1\"", "1SCD"], ["1-1/4\"", "1-1/4SCD"], ["1-1/2\"", "1-1/2SCD"], ["2\"", "2SCD"], ["2-1/2\"", "2-1/2SCD"], ["3\"", "3SCD"]]);
   spring_map = new Map([["Blue-Black with Black-Red counter", "37"], ["Red-Black", "1"], ["Blue-Black", "2"], ["Green-Black", "3"], ["Green", "12"], ["Orange", "13"], ["Black", "14"], ["Red with counter", "39"], ["Red", "10"], ["Blue", "11"], ["Cadmium", "15"], ["Yellow", "23"], ["Cadmium + White", "21"], ["Blue-black with Black counter", "33"], ["Red with Red-Black counter", "35"]]);
@@ -2105,7 +2336,7 @@ function hsc_pnc121(match) {
     vp = "STD";
   }
   model = $get(match, "model");
-  if ($truthy((($truthy(($t88 = ($eq(model, "122-12"))))) ? $t88 : (($eq(model, "122-8")))))) {
+  if ($truthy((($truthy(($t93 = ($eq(model, "122-12"))))) ? $t93 : (($eq(model, "122-8")))))) {
     body = $dget(body_map122, $get(match, "body"), null);
   } else {
     body = $dget(body_map121, $get(match, "body"), null);
@@ -2115,7 +2346,7 @@ function hsc_pnc121(match) {
   if ($truthy(($eq(model, "121-16")))) {
     diap = "16";
   } else {
-    if ($truthy((($truthy(($t89 = ($eq(model, "122-12"))))) ? $t89 : (($eq(model, "121-12")))))) {
+    if ($truthy((($truthy(($t94 = ($eq(model, "122-12"))))) ? $t94 : (($eq(model, "121-12")))))) {
       diap = "12";
     } else {
       if ($truthy(($eq(model, "121-8-HP")))) {
@@ -2125,7 +2356,7 @@ function hsc_pnc121(match) {
       }
     }
   }
-  if ($truthy((($truthy(($t90 = ($eq(model, "122-8"))))) ? $t90 : (($eq(model, "122-12")))))) {
+  if ($truthy((($truthy(($t95 = ($eq(model, "122-8"))))) ? $t95 : (($eq(model, "122-12")))))) {
     if ($truthy(($eq($get(match, "opp"), "Monitor")))) {
       output = new Map([["worker", `R.${$str(model)}.STD.${$str(body)}.${$str(diap)}.INTCON.STD.STD.${$str(spring)}.ALU`], ["monitor", `R.${$str(model)}.STD.${$str(body)}.${$str(diap)}.EXTCON.STD.STD.${$str(monitor_spring)}.ALU`], ["controlline", "CONTROL LINE KIT"], ["controllineqty", 1]]);
     } else {
@@ -2141,8 +2372,8 @@ function hsc_pnc121(match) {
   return output;
 }
 function model_461_single(inlet_p, outlet_p) {
-  let $t91, $t92;
-  if ($truthy((($truthy(($t91 = ((inlet_p <= 175))))) ? (((maop <= 175))) : $t91))) {
+  let $t96, $t97;
+  if ($truthy((($truthy(($t96 = ((inlet_p <= 175))))) ? (((maop <= 175))) : $t96))) {
     if ($truthy(((outlet_p < 1)))) {
       return "N/A";
     } else {
@@ -2169,7 +2400,7 @@ function model_461_single(inlet_p, outlet_p) {
       }
     }
   } else {
-    if ($truthy((($truthy(($t92 = ((inlet_p <= 1000))))) ? (((maop <= 1000))) : $t92))) {
+    if ($truthy((($truthy(($t97 = ((inlet_p <= 1000))))) ? (((maop <= 1000))) : $t97))) {
       if ($truthy(((outlet_p < 3)))) {
         return "N/A";
       } else {
@@ -2193,8 +2424,8 @@ function model_461_single(inlet_p, outlet_p) {
   }
 }
 function model_461_double(inlet_p, outlet_p) {
-  let $t93, $t94;
-  if ($truthy((($truthy(($t93 = ((inlet_p <= 175))))) ? (((maop <= 175))) : $t93))) {
+  let $t98, $t99;
+  if ($truthy((($truthy(($t98 = ((inlet_p <= 175))))) ? (((maop <= 175))) : $t98))) {
     if ($truthy(((outlet_p <= 3)))) {
       return "461-S";
     } else {
@@ -2217,7 +2448,7 @@ function model_461_double(inlet_p, outlet_p) {
       }
     }
   } else {
-    if ($truthy((($truthy(($t94 = ((inlet_p <= 1000))))) ? (((maop <= 1000))) : $t94))) {
+    if ($truthy((($truthy(($t99 = ((inlet_p <= 1000))))) ? (((maop <= 1000))) : $t99))) {
       if ($truthy(((outlet_p < 3)))) {
         return "N/A";
       } else {
@@ -2241,11 +2472,11 @@ function model_461_double(inlet_p, outlet_p) {
   }
 }
 function model_441_2(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
-  let $t95, $t96, $t97, $t98, $t99;
+  let $t100, $t101, $t102, $t103, $t104;
   if ($truthy(((outlet_p < (5.25 / 28))))) {
     return "N/A";
   } else {
-    if ($truthy((($truthy(($t95 = ((inlet_p <= 100))))) ? (((maop <= 100))) : $t95))) {
+    if ($truthy((($truthy(($t100 = ((inlet_p <= 100))))) ? (((maop <= 100))) : $t100))) {
       if ($truthy(((outlet_p < (5.25 / 28))))) {
         return "N/A";
       } else {
@@ -2272,7 +2503,7 @@ function model_441_2(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
         }
       }
     } else {
-      if ($truthy((($truthy(($t97 = max_pressure))) ? ((($truthy(($t96 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t96)) : $t97))) {
+      if ($truthy((($truthy(($t102 = max_pressure))) ? ((($truthy(($t101 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t101)) : $t102))) {
         if ($truthy(((outlet_p < 3)))) {
           return "N/A";
         } else {
@@ -2291,7 +2522,7 @@ function model_441_2(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
           }
         }
       } else {
-        if ($truthy((($truthy(($t99 = tier2_max))) ? ((($truthy(($t98 = ((inlet_p <= tier2_max))))) ? (((maop <= tier2_max))) : $t98)) : $t99))) {
+        if ($truthy((($truthy(($t104 = tier2_max))) ? ((($truthy(($t103 = ((inlet_p <= tier2_max))))) ? (((maop <= tier2_max))) : $t103)) : $t104))) {
           if ($truthy(((outlet_p < 3)))) {
             return "N/A";
           } else {
@@ -2309,8 +2540,8 @@ function model_441_2(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
   }
 }
 function model_441_3(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
-  let $t100, $t101, $t102, $t103, $t104;
-  if ($truthy((($truthy(($t100 = ((inlet_p <= 100))))) ? (((maop <= 100))) : $t100))) {
+  let $t105, $t106, $t107, $t108, $t109;
+  if ($truthy((($truthy(($t105 = ((inlet_p <= 100))))) ? (((maop <= 100))) : $t105))) {
     if ($truthy(((outlet_p <= 3)))) {
       return "441-S";
     } else {
@@ -2333,7 +2564,7 @@ function model_441_3(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
       }
     }
   } else {
-    if ($truthy((($truthy(($t102 = max_pressure))) ? ((($truthy(($t101 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t101)) : $t102))) {
+    if ($truthy((($truthy(($t107 = max_pressure))) ? ((($truthy(($t106 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t106)) : $t107))) {
       if ($truthy(((outlet_p < 3)))) {
         return "N/A";
       } else {
@@ -2352,7 +2583,7 @@ function model_441_3(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
         }
       }
     } else {
-      if ($truthy((($truthy(($t104 = tier2_max))) ? ((($truthy(($t103 = ((inlet_p <= tier2_max))))) ? (((maop <= tier2_max))) : $t103)) : $t104))) {
+      if ($truthy((($truthy(($t109 = tier2_max))) ? ((($truthy(($t108 = ((inlet_p <= tier2_max))))) ? (((maop <= tier2_max))) : $t108)) : $t109))) {
         if ($truthy(((outlet_p < 3)))) {
           return "N/A";
         } else {
@@ -2369,8 +2600,8 @@ function model_441_3(inlet_p, outlet_p, max_pressure = null, tier2_max = null) {
   }
 }
 function model_441_4(inlet_p, outlet_p, max_pressure) {
-  let $t105, $t106, $t107;
-  if ($truthy((($truthy(($t105 = ((inlet_p <= 100))))) ? (((maop <= 100))) : $t105))) {
+  let $t110, $t111, $t112;
+  if ($truthy((($truthy(($t110 = ((inlet_p <= 100))))) ? (((maop <= 100))) : $t110))) {
     if ($truthy(((outlet_p <= 3)))) {
       return "441-S";
     } else {
@@ -2385,11 +2616,11 @@ function model_441_4(inlet_p, outlet_p, max_pressure) {
       }
     }
   } else {
-    if ($truthy((($truthy(($t106 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t106))) {
+    if ($truthy((($truthy(($t111 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t111))) {
       if ($truthy(((outlet_p < 3)))) {
         return "N/A";
       } else {
-        if ($truthy((($truthy(($t107 = ((outlet_p <= 100))))) ? (((inlet_p < 720))) : $t107))) {
+        if ($truthy((($truthy(($t112 = ((outlet_p <= 100))))) ? (((inlet_p < 720))) : $t112))) {
           return "441-57S";
         } else {
           return "N/A";
@@ -2401,8 +2632,8 @@ function model_441_4(inlet_p, outlet_p, max_pressure) {
   }
 }
 function model_441_6(inlet_p, outlet_p, max_pressure) {
-  let $t108;
-  if ($truthy((($truthy(($t108 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t108))) {
+  let $t113;
+  if ($truthy((($truthy(($t113 = ((inlet_p <= max_pressure))))) ? (((maop <= max_pressure))) : $t113))) {
     if ($truthy(((outlet_p < 3)))) {
       return "N/A";
     } else {
@@ -2417,8 +2648,8 @@ function model_441_6(inlet_p, outlet_p, max_pressure) {
   }
 }
 function spring_diap_461S(op) {
-  let output, $t109;
-  if ($truthy((($truthy(($t109 = ((op >= (2 / 28)))))) ? (((op <= (3.5 / 28)))) : $t109))) {
+  let output, $t114;
+  if ($truthy((($truthy(($t114 = ((op >= (2 / 28)))))) ? (((op <= (3.5 / 28)))) : $t114))) {
     output = new Map([["diap", "12\" CI"], ["color", "Aluminum"], ["range", "(2\" - 10\" wc)"]]);
   } else {
     if ($truthy(((op < (6.5 / 28))))) {
@@ -2479,8 +2710,8 @@ function mon_spring_diap_461S(op) {
   return output;
 }
 function spring_diap_441S(op) {
-  let output, $t110;
-  if ($truthy((($truthy(($t110 = ((op >= (4.25 / 28)))))) ? (((op <= (4.75 / 28)))) : $t110))) {
+  let output, $t115;
+  if ($truthy((($truthy(($t115 = ((op >= (4.25 / 28)))))) ? (((op <= (4.75 / 28)))) : $t115))) {
     output = new Map([["diap", "18\""], ["color", "Aluminum"], ["range", "(4.25\" - 4.75\" wc)"]]);
   } else {
     if ($truthy(((op < (5.25 / 28))))) {
@@ -2557,8 +2788,8 @@ function mon_spring_diap_441S(op) {
   return output;
 }
 function spring_57S(op) {
-  let $t111;
-  if ($truthy((($truthy(($t111 = ((op < 6))))) ? (((op >= 3))) : $t111))) {
+  let $t116;
+  if ($truthy((($truthy(($t116 = ((op < 6))))) ? (((op >= 3))) : $t116))) {
     return new Map([["diap", null], ["color", "Yellow"], ["range", "(3 - 6 psi)"]]);
   } else {
     if ($truthy(((op < 9)))) {
@@ -2589,8 +2820,8 @@ function spring_57S(op) {
   }
 }
 function spring_X57(op) {
-  let $t112;
-  if ($truthy((($truthy(($t112 = ((op < 100))))) ? (((op >= 75))) : $t112))) {
+  let $t117;
+  if ($truthy((($truthy(($t117 = ((op < 100))))) ? (((op >= 75))) : $t117))) {
     return new Map([["diap", null], ["color", "Red"], ["range", "(75 - 100 psi)"]]);
   } else {
     if ($truthy(((op < 175)))) {
@@ -2621,19 +2852,19 @@ function calc_qmax(K, inlet_p, outlet_p, monitor) {
   return q;
 }
 function applicable(model_str, qmax, qmin, max_flow, min_flow) {
-  let $t113;
+  let $t118;
   if ($truthy(($eq(model_str, "N/A")))) {
     return "N";
   }
-  if ($truthy((($truthy(($t113 = (((max_flow * oversizeby) <= qmax))))) ? (((min_flow >= qmin))) : $t113))) {
+  if ($truthy((($truthy(($t118 = (((max_flow * oversizeby) <= qmax))))) ? (((min_flow >= qmin))) : $t118))) {
     return "Y";
   }
   return "N";
 }
 function build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp) {
-  let K, body, model, monitor, orifice, qmax, qmin, rows, table, yn, $t114;
+  let K, body, model, monitor, orifice, qmax, qmin, rows, table, yn, $t119;
   rows = [["2\"", "11/16\" single", 650, model_461_single(inlet_p, outlet_p)], ["2\"", "11/16\" double", 1000, model_461_double(inlet_p, outlet_p)], ["2\"", "1\" single", 1300, model_461_single(inlet_p, outlet_p)], ["2\"", "1\" double", 2000, model_461_double(inlet_p, outlet_p)], ["2\"", "1-1/2\"", 4270, model_441_2(inlet_p, outlet_p, 1000, null)], ["2\"", "1-3/4\"", 5450, model_441_2(inlet_p, outlet_p, 575, 1000)], ["3\"", "1-1/2\"", 4270, model_441_3(inlet_p, outlet_p, 1000, null)], ["3\"", "1-3/4\"", 6630, model_441_3(inlet_p, outlet_p, 575, 1000)], ["3\"", "2-1/8\"", 8880, model_441_3(inlet_p, outlet_p, 400, 500)], ["4\"", "1-3/4\"", 5420, model_441_4(inlet_p, outlet_p, 1000)], ["4\"", "2-1/8\"", 8880, model_441_4(inlet_p, outlet_p, 500)], ["4\"", "3\"", 17740, model_441_4(inlet_p, outlet_p, 300)], ["6\"", "2-1/8\"", 8880, model_441_6(inlet_p, outlet_p, 500)], ["6\"", "3\"", 18500, model_441_6(inlet_p, outlet_p, 300)], ["6\"", "4-1/4\"", 33000, model_441_6(inlet_p, outlet_p, 150)]];
-  if ($truthy((($truthy(($t114 = ($eq(opp, "Monitor"))))) ? $t114 : (($eq(opp, "IRV")))))) {
+  if ($truthy((($truthy(($t119 = ($eq(opp, "Monitor"))))) ? $t119 : (($eq(opp, "IRV")))))) {
     monitor = true;
     opp = "Monitor";
   } else {
@@ -2650,9 +2881,9 @@ function build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp) {
   return table;
 }
 function build_vport_table(inlet_p, outlet_p, max_flow, min_flow, opp) {
-  let K, body, model, monitor, orifice, qmax, qmin, rows, table, yn, $t115;
+  let K, body, model, monitor, orifice, qmax, qmin, rows, table, yn, $t120;
   rows = [["2\"", "1\" single", 975, model_461_single(inlet_p, outlet_p)], ["2\"", "1\" double", 1500, model_461_double(inlet_p, outlet_p)], ["2\"", "1-1/2\"", 4160, model_441_2(inlet_p, outlet_p, 1000, null)], ["2\"", "1-3/4\"", 5260, model_441_2(inlet_p, outlet_p, 575, 1000)], ["3\"", "1-1/2\"", 4160, model_441_3(inlet_p, outlet_p, 1000, null)], ["3\"", "1-3/4\"", 6390, model_441_3(inlet_p, outlet_p, 575, 1000)], ["3\"", "2-1/8\"", 8440, model_441_3(inlet_p, outlet_p, 400, 500)], ["4\"", "1-3/4\"", 5260, model_441_4(inlet_p, outlet_p, 1000)], ["4\"", "2-1/8\"", 8440, model_441_4(inlet_p, outlet_p, 500)], ["4\"", "3\"", 13850, model_441_4(inlet_p, outlet_p, 300)], ["6\"", "2-1/8\"", 8440, model_441_6(inlet_p, outlet_p, 500)], ["6\"", "3\"", 14430, model_441_6(inlet_p, outlet_p, 300)], ["6\"", "4-1/4\"", 25500, model_441_6(inlet_p, outlet_p, 150)]];
-  if ($truthy((($truthy(($t115 = ($eq(opp, "Monitor"))))) ? $t115 : (($eq(opp, "IRV")))))) {
+  if ($truthy((($truthy(($t120 = ($eq(opp, "Monitor"))))) ? $t120 : (($eq(opp, "IRV")))))) {
     monitor = true;
     opp = "Monitor";
   } else {
@@ -2678,8 +2909,8 @@ function find_first(table) {
   return null;
 }
 function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_preference) {
-  let ansi, apply, body, color, diap, dp, is_vport, match, max_capacity, model, mon_color, mon_range, monitor, monset, orifice, primary, range, raw_model, seat, std, std_match, vp, vp_match, warning, $t116, $t117, $t118, $t119, $t120, $t121, $t122, $t123, $t124, $t125;
-  if ($truthy((($truthy(($t116 = ($eq(opp, "Monitor"))))) ? $t116 : (($eq(opp, "IRV")))))) {
+  let ansi, apply, body, color, diap, dp, is_vport, match, max_capacity, model, mon_color, mon_range, monitor, monset, orifice, primary, range, raw_model, seat, std, std_match, vp, vp_match, warning, $t121, $t122, $t123, $t124, $t125, $t126, $t127, $t128, $t129, $t130;
+  if ($truthy((($truthy(($t121 = ($eq(opp, "Monitor"))))) ? $t121 : (($eq(opp, "IRV")))))) {
     monitor = true;
     opp = "Monitor";
     warning = "Sized for worker/monitor setup";
@@ -2700,7 +2931,7 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
     is_vport = ((std_match === null));
   }
   if ($truthy(((primary === null)))) {
-    match = new Map([["model", "N/A"], ["diap", "N/A"], ["body", "N/A"], ["orifice", "N/A"], ["seat", "N/A"], ["color", "N/A"], ["range", "N/A"], ["capacity", "N/A"], ["opp", "N/A"], ["mon_color", "N/A"], ["mon_range", "N/A"]]);
+    match = new Map([["model", "N/A"], ["diap", "N/A"], ["body", "N/A"], ["orifice", "N/A"], ["seat", "N/A"], ["color", "N/A"], ["range", "N/A"], ["capacity", "N/A"], ["opp", "N/A"], ["mon_color", "N/A"], ["mon_range", "N/A"], ["failopen", "N/A"]]);
     apply = false;
     warning = null;
     return [match, apply, warning];
@@ -2740,10 +2971,10 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
     }
   }
   body = $get(primary, "body");
-  if ($truthy((($truthy(($t117 = ($eq(model, "441-S"))))) ? $t117 : (($eq(model, "461-S")))))) {
+  if ($truthy((($truthy(($t122 = ($eq(model, "441-S"))))) ? $t122 : (($eq(model, "461-S")))))) {
     ansi = "ANSI125";
   } else {
-    if ($truthy((($truthy(($t118 = ($eq(model, "441-X57"))))) ? $t118 : (($eq(model, "461-X57")))))) {
+    if ($truthy((($truthy(($t123 = ($eq(model, "441-X57"))))) ? $t123 : (($eq(model, "461-X57")))))) {
       if ($truthy(((maop <= 575)))) {
         ansi = "ANSI250";
       } else {
@@ -2772,8 +3003,8 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
   body = `${$str(body)} ${$str(ansi)}`;
   orifice = $add($get(primary, "orifice"), ($truthy(is_vport) ? (" VP") : ("")));
   dp = (inlet_p - outlet_p);
-  if ($truthy((($truthy(($t119 = ((maop < 575))))) ? (((dp < 250))) : $t119))) {
-    if ($truthy((($truthy(($t120 = ($eq($get(primary, "orifice"), "11/16\" single"))))) ? $t120 : (($eq($get(primary, "orifice"), "1\" single")))))) {
+  if ($truthy((($truthy(($t124 = ((maop < 575))))) ? (((dp < 250))) : $t124))) {
+    if ($truthy((($truthy(($t125 = ($eq($get(primary, "orifice"), "11/16\" single"))))) ? $t125 : (($eq($get(primary, "orifice"), "1\" single")))))) {
       seat = "Poly-Tan";
     } else {
       seat = "BUNA";
@@ -2827,13 +3058,13 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
     }
   }
   if ($truthy(($in("irv_input", $GLOBALS)))) {
-    if ($truthy((($truthy(($t121 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t121))) {
+    if ($truthy((($truthy(($t126 = ((!$eq(irv_input, 0)))))) ? (((monset > irv_input))) : $t126))) {
       monset = irv_input;
     }
   }
   mon_color = null;
   mon_range = null;
-  if ($truthy((($truthy(($t122 = ($eq(model, "461-57S"))))) ? $t122 : (($eq(model, "441-57S")))))) {
+  if ($truthy((($truthy(($t127 = ($eq(model, "461-57S"))))) ? $t127 : (($eq(model, "441-57S")))))) {
     color = $get(spring_57S(outlet_input), "color");
     range = $get(spring_57S(outlet_input), "range");
     if ($truthy(monitor)) {
@@ -2841,7 +3072,7 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
       mon_range = $get(spring_57S(monset), "range");
     }
   } else {
-    if ($truthy((($truthy(($t123 = ($eq(model, "461-X57"))))) ? $t123 : (($eq(model, "441-X57")))))) {
+    if ($truthy((($truthy(($t128 = ($eq(model, "461-X57"))))) ? $t128 : (($eq(model, "441-X57")))))) {
       color = $get(spring_X57(outlet_input), "color");
       range = $get(spring_X57(outlet_input), "range");
       if ($truthy(monitor)) {
@@ -2871,10 +3102,10 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
       }
     }
   }
-  if ($truthy((($truthy(($t124 = ($eq(model, "461-57S"))))) ? $t124 : (($eq(model, "441-57S")))))) {
+  if ($truthy((($truthy(($t129 = ($eq(model, "461-57S"))))) ? $t129 : (($eq(model, "441-57S")))))) {
     diap = null;
   } else {
-    if ($truthy((($truthy(($t125 = ($eq(model, "461-X57"))))) ? $t125 : (($eq(model, "441-X57")))))) {
+    if ($truthy((($truthy(($t130 = ($eq(model, "461-X57"))))) ? $t130 : (($eq(model, "441-X57")))))) {
       diap = null;
     } else {
       if ($truthy(($eq(model, "441-S")))) {
@@ -2888,7 +3119,7 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
       }
     }
   }
-  match = new Map([["model", model], ["diap", diap], ["body", body], ["orifice", orifice], ["seat", seat], ["color", color], ["range", range], ["capacity", max_capacity], ["opp", opp], ["mon_color", mon_color], ["mon_range", mon_range]]);
+  match = new Map([["model", model], ["diap", diap], ["body", body], ["orifice", orifice], ["seat", seat], ["color", color], ["range", range], ["capacity", max_capacity], ["opp", opp], ["mon_color", mon_color], ["mon_range", mon_range], ["failopen", max_capacity]]);
   if ($truthy(((!$eq($get(match, "model"), "N/A"))))) {
     apply = true;
   } else {
@@ -2897,7 +3128,7 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
   return [match, apply, warning];
 }
 function hsc_pnc461(match) {
-  let body, body_map, diap, diap_map, end, model, mon_spring, opp, orifice, orifice_map, output, seat, spring, spring_map, $t126, $t127, $t128, $t129, $t130, $t131, $t132, $t133;
+  let body, body_map, diap, diap_map, end, model, mon_spring, opp, orifice, orifice_map, output, seat, spring, spring_map, $t131, $t132, $t133, $t134, $t135, $t136, $t137, $t138;
   body_map = new Map([["2\" ANSI125", "2FLG125"], ["2\" ANSI250", "2FLG250"], ["2\" ANSI300", "2FLG300"], ["2\" ANSI600", "2FLG600"], ["3\" ANSI125", "3FLG125"], ["3\" ANSI250", "3FLG250"], ["3\" ANSI300", "3FLG300"], ["3\" ANSI600", "3FLG600"], ["4\" ANSI125", "4FLG125"], ["4\" ANSI250", "4FLG250"], ["4\" ANSI300", "4FLG300"], ["6\" ANSI125", "6FLG125"], ["6\" ANSI250", "6FLG250"]]);
   diap_map = new Map([["10\"", "10"], ["12\"", "12"], ["14\"", "14"], ["16\"", "16"], ["18\"", "18"], ["20\"", "20"], ["12\" CI", "461S-12"], ["12\" Al", "461-12-S"], ["8\" Al", "461-8-S"]]);
   orifice_map = new Map([["11/16\" single", "22S"], ["11/16\" double", "22D"], ["1\" single", "20S"], ["1\" double", "20D"], ["1-1/2\"", "23"], ["1-3/4\"", "24"], ["2-1/8\"", "25"], ["3\"", "26"], ["4-1/4\"", "27"], ["1\" single VP", "20VPS"], ["1\" double VP", "20VPD"], ["1-1/2\" VP", "23VP"], ["1-3/4\" VP", "24VP"], ["2-1/8\" VP", "25VP"], ["3\" VP", "26VP"], ["4-1/4\" VP", "27VP"]]);
@@ -2921,16 +3152,16 @@ function hsc_pnc461(match) {
       output = new Map([["worker", `R.${$str(model)}.${$str(body)}.${$str(diap)}.${$str(orifice)}.${$str(seat)}.${$str(spring)}.ST`]]);
     }
   } else {
-    if ($truthy((($truthy(($t126 = ($eq(model, "461-57S"))))) ? $t126 : (($eq(model, "461-S")))))) {
+    if ($truthy((($truthy(($t131 = ($eq(model, "461-57S"))))) ? $t131 : (($eq(model, "461-S")))))) {
       seat = ($truthy(($eq(seat, "BUNA"))) ? ("B") : (seat));
-      model = ($truthy((($truthy(($t128 = ($eq(diap, "461S-12"))))) ? $t128 : ((($truthy(($t127 = ($eq(diap, "461-12-S"))))) ? $t127 : (($eq(diap, "461-8-S"))))))) ? (diap) : (model));
+      model = ($truthy((($truthy(($t133 = ($eq(diap, "461S-12"))))) ? $t133 : ((($truthy(($t132 = ($eq(diap, "461-12-S"))))) ? $t132 : (($eq(diap, "461-8-S"))))))) ? (diap) : (model));
       if ($truthy(($eq(opp, "Monitor")))) {
         output = new Map([["worker", `R.${$str(model)}.${$str(body)}.${$str(orifice)}.${$str(seat)}.${$str(spring)}`], ["monitor", `R.${$str(model)}.${$str(body)}.${$str(orifice)}.${$str(seat)}.${$str(mon_spring)}`]]);
       } else {
         output = new Map([["worker", `R.${$str(model)}.${$str(body)}.${$str(orifice)}.${$str(seat)}.${$str(spring)}`]]);
       }
     } else {
-      if ($truthy((($truthy(($t129 = ($eq(model, "441-57S"))))) ? (($in($get(body, 0), ["4", "6"]))) : $t129))) {
+      if ($truthy((($truthy(($t134 = ($eq(model, "441-57S"))))) ? (($in($get(body, 0), ["4", "6"]))) : $t134))) {
         seat = ($truthy(($eq(seat, "BUNA"))) ? ("B") : (seat));
         if ($truthy(($eq(opp, "Monitor")))) {
           output = new Map([["worker", `R.${$str(model)}.${$str(body)}.${$str(orifice)}.${$str(seat)}.${$str(spring)}.${$str(end)}`], ["monitor", `R.${$str(model)}.${$str(body)}.${$str(orifice)}.${$str(seat)}.${$str(mon_spring)}.${$str(end)}`]]);
@@ -2938,7 +3169,7 @@ function hsc_pnc461(match) {
           output = new Map([["worker", `R.${$str(model)}.${$str(body)}.${$str(orifice)}.${$str(seat)}.${$str(spring)}.${$str(end)}`]]);
         }
       } else {
-        if ($truthy((($truthy(($t131 = ($eq(model, "441-S"))))) ? ((($truthy(($t130 = ($eq(diap, "12"))))) ? (($eq(body, "2FLG125"))) : $t130)) : $t131))) {
+        if ($truthy((($truthy(($t136 = ($eq(model, "441-S"))))) ? ((($truthy(($t135 = ($eq(diap, "12"))))) ? (($eq(body, "2FLG125"))) : $t135)) : $t136))) {
           if ($truthy(($eq(opp, "Monitor")))) {
             output = new Map([["worker", `R.${$str(model)}.${$str(body)}.${$str(diap)}.${$str(orifice)}.${$str(seat)}.${$str(spring)}`], ["monitor", `R.${$str(model)}.${$str(body)}.${$str(diap)}.${$str(orifice)}.${$str(seat)}.${$str(mon_spring)}`]]);
           } else {
@@ -2957,7 +3188,7 @@ function hsc_pnc461(match) {
       }
     }
   }
-  if ($truthy((($truthy(($t133 = ($eq(model, "441-S"))))) ? $t133 : ((($truthy(($t132 = ($eq(model, "441-57S"))))) ? $t132 : (($eq(model, "441-X57")))))))) {
+  if ($truthy((($truthy(($t138 = ($eq(model, "441-S"))))) ? $t138 : ((($truthy(($t137 = ($eq(model, "441-57S"))))) ? $t137 : (($eq(model, "441-X57")))))))) {
     $set(output, "controlline", "CONTROL LINE KIT - 441-1/2\"");
     if ($truthy(($eq(opp, "Monitor")))) {
       $set(output, "controllineqty", 2);
@@ -2975,7 +3206,7 @@ function hsc_pnc461(match) {
   return output;
 }
 function allmodels_selector(inlet, outlet, opp) {
-  let add_cart, apply046, apply121, apply143, apply243, apply461, apply496, match, match046, match121, match143, match243, match461, match496, model_selection, partnumber, pipe_requirement, result046, result121, result121_VP, result122, result143, result243, result496, warning, warning046, warning121, warning143, warning243, warning461, warning496, $t134, $t135, $t136, $t137, $t138, $t139, $t140, $t141, $t142, $t143, $t144;
+  let add_cart, apply046, apply121, apply143, apply243, apply461, apply496, match, match046, match121, match143, match243, match461, match496, model_selection, partnumber, pipe_requirement, result046, result121, result121_VP, result122, result143, result243, result496, warning, warning046, warning121, warning143, warning243, warning461, warning496, $t139, $t140, $t141, $t142, $t143, $t144, $t145, $t146, $t147, $t148, $t149;
   model_selection = null;
   match = null;
   warning = null;
@@ -2993,7 +3224,7 @@ function allmodels_selector(inlet, outlet, opp) {
     if ($truthy(apply496)) {
       model_selection = "496";
     } else {
-      if ($truthy((($truthy(($t134 = apply046))) ? (apply243) : $t134))) {
+      if ($truthy((($truthy(($t139 = apply046))) ? (apply243) : $t139))) {
         if ($truthy(($eq(opp, "IRV")))) {
           if ($truthy(($eq($get(match046, "model"), "046-2")))) {
             model_selection = "046";
@@ -3010,7 +3241,7 @@ function allmodels_selector(inlet, outlet, opp) {
           if ($truthy(apply046)) {
             model_selection = "046";
           } else {
-            if ($truthy((($truthy(($t135 = apply121))) ? (apply461) : $t135))) {
+            if ($truthy((($truthy(($t140 = apply121))) ? (apply461) : $t140))) {
               if ($truthy(combust_pref)) {
                 if ($truthy(apply121)) {
                   model_selection = "121";
@@ -3043,47 +3274,47 @@ function allmodels_selector(inlet, outlet, opp) {
   if ($truthy(($eq(model_selection, "496")))) {
     match = match496;
     warning = warning496;
-    $t136 = hsc_pnc496(match496);
-    partnumber = $t136;
-    add_cart = $t136;
+    $t141 = hsc_pnc496(match496);
+    partnumber = $t141;
+    add_cart = $t141;
   } else {
     if ($truthy(($eq(model_selection, "143")))) {
       match = match143;
       warning = warning143;
-      $t137 = hsc_pnc143(match143);
-      partnumber = $t137;
-      add_cart = $t137;
+      $t142 = hsc_pnc143(match143);
+      partnumber = $t142;
+      add_cart = $t142;
     } else {
       if ($truthy(($eq(model_selection, "243")))) {
         match = match243;
         warning = warning243;
-        $t138 = hsc_pnc243(match243);
-        partnumber = $t138;
-        add_cart = $t138;
+        $t143 = hsc_pnc243(match243);
+        partnumber = $t143;
+        add_cart = $t143;
       } else {
         if ($truthy(($eq(model_selection, "046")))) {
           match = match046;
           warning = warning046;
-          $t139 = hsc_pnc046(match046);
-          partnumber = $t139;
-          add_cart = $t139;
+          $t144 = hsc_pnc046(match046);
+          partnumber = $t144;
+          add_cart = $t144;
         } else {
           if ($truthy(($eq(model_selection, "121")))) {
             match = match121;
             warning = warning121;
-            $t140 = hsc_pnc121(match121);
-            partnumber = $t140;
-            add_cart = $t140;
-            if ($truthy((($truthy(($t143 = ($eq($get(match, "model"), "121-8"))))) ? $t143 : ((($truthy(($t142 = ($eq($get(match, "model"), "121-12"))))) ? $t142 : ((($truthy(($t141 = ($eq($get(match, "model"), "121-16"))))) ? $t141 : (($eq($get(match, "model"), "121-8-HP")))))))))) {
+            $t145 = hsc_pnc121(match121);
+            partnumber = $t145;
+            add_cart = $t145;
+            if ($truthy((($truthy(($t148 = ($eq($get(match, "model"), "121-8"))))) ? $t148 : ((($truthy(($t147 = ($eq($get(match, "model"), "121-12"))))) ? $t147 : ((($truthy(($t146 = ($eq($get(match, "model"), "121-16"))))) ? $t146 : (($eq($get(match, "model"), "121-8-HP")))))))))) {
               pipe_requirement = `Note: Model 121 regulators have outlet pipe sizing requirements, regulator was sized for use with ${$str(body_size_min121(inlet_input, outlet_input, $get(match, "reg")))} outlet pipe.  For capacities with smaller outlet piping, see regulator brochure.`;
             }
           } else {
             if ($truthy(($eq(model_selection, "461")))) {
               match = match461;
               warning = warning461;
-              $t144 = hsc_pnc461(match461);
-              partnumber = $t144;
-              add_cart = $t144;
+              $t149 = hsc_pnc461(match461);
+              partnumber = $t149;
+              add_cart = $t149;
             }
           }
         }
@@ -3536,7 +3767,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['all-models'] = {
     version: '1.1.0',
-    algorithm: 'sha256:08f7d4498b48',
-    sources: 'sha256:5e50fa6df261'
+    algorithm: 'sha256:538e3930da2e',
+    sources: 'sha256:f7472bf63a7e'
   };
 })(typeof window !== 'undefined' ? window : this);
