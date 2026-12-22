@@ -35,6 +35,7 @@
     }
    ],
    "capacity": "19,900",
+   "failopen": "29,744",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.25.ALU"
    ],
@@ -266,6 +267,7 @@
     }
    ],
    "capacity": "13,930",
+   "failopen": "20,821",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.25.ALU",
     "R.046-2M.MON.1.IRV.15.TAN.25.ALU"
@@ -651,6 +653,7 @@
     }
    ],
    "capacity": "13,930",
+   "failopen": "20,821",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.25.ALU",
     "R.046-2M.MON.1.IRV.15.TAN.25.ALU"
@@ -1073,6 +1076,7 @@
     }
    ],
    "capacity": "23,300",
+   "failopen": "45,902",
    "part_numbers": [
     "R.046-1.STD.3/4.14.TAN.25.ALU"
    ],
@@ -1297,6 +1301,7 @@
     }
    ],
    "capacity": "19,900",
+   "failopen": "29,744",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.25.ALU"
    ],
@@ -1521,6 +1526,7 @@
     }
    ],
    "capacity": "19,900",
+   "failopen": "29,744",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.25.ALU"
    ],
@@ -1744,6 +1750,7 @@
     }
    ],
    "capacity": "19,900",
+   "failopen": "29,744",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.25.ALU"
    ],
@@ -1967,6 +1974,7 @@
     }
    ],
    "capacity": "10,376",
+   "failopen": "15,463",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.24.ALU"
    ],
@@ -2195,6 +2203,7 @@
     }
    ],
    "capacity": "13,456",
+   "failopen": "20,047",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.24.ALU"
    ],
@@ -2427,6 +2436,7 @@
     }
    ],
    "capacity": "11,768",
+   "failopen": "28,990",
    "part_numbers": [
     "R.046-1.STD.3/4.15.TAN.25.ALU"
    ],
@@ -2659,6 +2669,7 @@
     }
    ],
    "capacity": "12,771",
+   "failopen": "16,921",
    "part_numbers": [
     "R.046-1.STD.1.14.TAN.24.ALU"
    ],
@@ -2883,6 +2894,7 @@
     }
    ],
    "capacity": "14,610",
+   "failopen": "16,925",
    "part_numbers": [
     "R.046-1.STD.1.14.TAN.25.ALU"
    ],
@@ -3106,6 +3118,7 @@
     }
    ],
    "capacity": "12,100",
+   "failopen": "29,744",
    "part_numbers": [
     "R.046-1.STD.3/4.15.TAN.25.ALU"
    ],
@@ -3329,6 +3342,7 @@
     }
    ],
    "capacity": "19,900",
+   "failopen": "29,744",
    "part_numbers": [
     "R.046-1.STD.1.15.TAN.25.ALU"
    ],
@@ -3553,6 +3567,7 @@
     }
    ],
    "capacity": "12,100",
+   "failopen": "29,744",
    "part_numbers": [
     "R.046-1.STD.3/4.15.TAN.25.ALU"
    ],
@@ -4407,6 +4422,7 @@
     }
    ],
    "capacity": "2,835",
+   "failopen": "7,663",
    "part_numbers": [
     "R.046-2.IRV.3/4.IRV.13.TAN.23.ALU"
    ],
@@ -4800,6 +4816,7 @@
     }
    ],
    "capacity": "15,000",
+   "failopen": "16,702",
    "part_numbers": [
     "R.046-1.STD.1.14.TAN.25.ALU"
    ],

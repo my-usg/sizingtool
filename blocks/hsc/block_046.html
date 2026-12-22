@@ -1244,6 +1244,12 @@ function render(body) {
     if (body.capacity) {
       html += '<p class="usg-field"><strong>Calculated Capacity (CFH):</strong> ' + esc(body.capacity) + '</p>';
     }
+    // Fail-open capacity, for sizing a relief valve. The 046 is the only tool
+    // that reports it, for every selection (046, 046 with monitor, 046-2); it
+    // stays off the PDF and the capacity tables.
+    if (body.failopen) {
+      html += '<p class="usg-field"><strong>Fail-Open Capacity (CFH, for sizing relief valves):</strong> ' + esc(body.failopen) + '</p>';
+    }
 
     var pns = body.part_numbers || [];
     if (pns.length) {

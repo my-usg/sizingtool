@@ -326,6 +326,16 @@ function sizeTool(rawInput) {
       out.capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
     }
 
+    // Fail-open capacity, for sizing a relief valve: what the regulator passes
+    // if it fails wide open. failopen_046() sets it on every selection - 046,
+    // 046 with monitor and 046-2 - and it is null only if a value is missing.
+    var fo = mget('failopen');
+    out.failopen = null;
+    if ($truthy(fo)) {
+      var foNum = parseFloat(fo);
+      out.failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+    }
+
     // hsc_pnc* now return a dict: worker, an optional monitor, and an optional
     // control line kit with its quantity. Transpiled Python dicts are JS Maps.
     var pn = hsc_pnc046(match);

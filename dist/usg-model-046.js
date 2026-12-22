@@ -8,8 +8,8 @@
  *
  * tool:      model-046
  * version:   1.1.0
- * algorithm: sha256:cb860a1ca1ef
- * sources:   sha256:9a008b9c2b9a
+ * algorithm: sha256:f6895537b494
+ * sources:   sha256:50b756c1ec53
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel046(input)  -> result object
@@ -485,6 +485,47 @@ function will_irv_work046(reg, opp) {
     }
   }
 }
+function failopen_046(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, orif, q, ratio;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  orif = orifice_type046(reg);
+  if ($truthy(($eq(orif, "1/8\"")))) {
+    K = 33;
+  } else {
+    if ($truthy(($eq(orif, "3/16\"")))) {
+      K = 74;
+    } else {
+      if ($truthy(($eq(orif, "1/4\"")))) {
+        K = 132;
+      } else {
+        if ($truthy(($eq(orif, "5/16\"")))) {
+          K = 206;
+        } else {
+          if ($truthy(($eq(orif, "3/8\"")))) {
+            K = 292;
+          } else {
+            if ($truthy(($eq(orif, "1/2\"")))) {
+              K = 520;
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
+}
 function gen_match046(result, opp) {
   let all_irv_prefixes, all_std_prefixes, cap, diff, irv_body_labels046, irv_pipe_priority, match, monset, ordered_irv_prefixes, ordered_std_prefixes, orifice, orifice_order, prefix, prioritized_irv, prioritized_std, reg, seat, std_body_labels046, std_pipe_priority, $t11, $t12, $t13, $t14;
   match = null;
@@ -552,7 +593,7 @@ function gen_match046(result, opp) {
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
           if ($truthy((($truthy(($t14 = ($eq(will_work(cap, reg, orifice_max046(reg)), "Yes"))))) ? (((!$eq(will_irv_work046(reg, opp), "No")))) : $t14))) {
-            match = new Map([["reg", reg], ["model", "046-2"], ["diap", null], ["body", $get(irv_body_labels046, prefix)], ["orifice", orifice_type046(reg)], ["seat", seat], ["color", $get(spring_046(outlet_input), "color")], ["range", $get(spring_046(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null]]);
+            match = new Map([["reg", reg], ["model", "046-2"], ["diap", null], ["body", $get(irv_body_labels046, prefix)], ["orifice", orifice_type046(reg)], ["seat", seat], ["color", $get(spring_046(outlet_input), "color")], ["range", $get(spring_046(outlet_input), "range")], ["capacity", cap], ["opp", "IRV"], ["mon_color", null], ["mon_range", null], ["failopen", failopen_046(reg, inlet_input, outlet_input, "IRV")]]);
             return match;
           }
         }
@@ -565,7 +606,7 @@ function gen_match046(result, opp) {
         if ($truthy(($in(reg, result)))) {
           cap = $get(result, reg);
           if ($truthy(($eq(will_work(cap, reg, orifice_max046(reg)), "Yes")))) {
-            match = new Map([["reg", reg], ["model", "046"], ["diap", null], ["body", $get(std_body_labels046, prefix)], ["orifice", orifice_type046(reg)], ["seat", seat], ["color", $get(spring_046(outlet_input), "color")], ["range", $get(spring_046(outlet_input), "range")], ["capacity", cap], ["opp", opp], ["mon_color", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_046(monset), "color")) : (null))], ["mon_range", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_046(monset), "range")) : (null))]]);
+            match = new Map([["reg", reg], ["model", "046"], ["diap", null], ["body", $get(std_body_labels046, prefix)], ["orifice", orifice_type046(reg)], ["seat", seat], ["color", $get(spring_046(outlet_input), "color")], ["range", $get(spring_046(outlet_input), "range")], ["capacity", cap], ["opp", opp], ["mon_color", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_046(monset), "color")) : (null))], ["mon_range", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_046(monset), "range")) : (null))], ["failopen", failopen_046(reg, inlet_input, outlet_input, opp)]]);
             return match;
           }
         }
@@ -987,6 +1028,16 @@ function sizeTool(rawInput) {
       out.capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
     }
 
+    // Fail-open capacity, for sizing a relief valve: what the regulator passes
+    // if it fails wide open. failopen_046() sets it on every selection - 046,
+    // 046 with monitor and 046-2 - and it is null only if a value is missing.
+    var fo = mget('failopen');
+    out.failopen = null;
+    if ($truthy(fo)) {
+      var foNum = parseFloat(fo);
+      out.failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+    }
+
     // hsc_pnc* now return a dict: worker, an optional monitor, and an optional
     // control line kit with its quantity. Transpiled Python dicts are JS Maps.
     var pn = hsc_pnc046(match);
@@ -1150,7 +1201,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-046'] = {
     version: '1.1.0',
-    algorithm: 'sha256:cb860a1ca1ef',
-    sources: 'sha256:9a008b9c2b9a'
+    algorithm: 'sha256:f6895537b494',
+    sources: 'sha256:50b756c1ec53'
   };
 })(typeof window !== 'undefined' ? window : this);

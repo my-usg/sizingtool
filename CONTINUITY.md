@@ -199,7 +199,7 @@ README.md, DEPLOYING.md, VERSION
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
 | all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `08f7d4498b48` | `5e50fa6df261` |
-| model-046 | `…/model-046` | `usg-model-046.js` | `cb860a1ca1ef` | `9a008b9c2b9a` |
+| model-046 | `…/model-046` | `usg-model-046.js` | `f6895537b494` | `50b756c1ec53` |
 | model-121 | `…/model-121-122` | `usg-model-121.js` | `5dcb0364c49d` | `fcd0af94eaca` |
 | model-143 | `…/model-143` | `usg-model-143.js` | `44b42e7b8685` | `ddccc66697e5` |
 | model-243 | `…/model-243` | `usg-model-243.js` | `f82dfa029475` | `e9eafe6b88f6` |
@@ -208,7 +208,9 @@ README.md, DEPLOYING.md, VERSION
 | model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `8bf4279e24d0` | `bc6888fe47aa` |
 
 All sixteen blocks, on both sites, load `@main`. These are the hashes after the 2 December 2026
-release (new `data046` in both the 046 and all-models copies). Update the table
+release (new `data046` in both the 046 and all-models copies), except the 046
+row, which is from 22 December 2026 (fail-open capacity, section 6); before
+that it read `cb860a1ca1ef` / `9a008b9c2b9a`. Update the table
 whenever a push changes a bundle — CI's rebuild commit lists the files that
 moved, and each one's hashes are near the end of it (search for `sources:`).
 Before that release the 046 and all-models rows read `d929fe2c5c0c` /
@@ -396,6 +398,27 @@ in **two copies** — `tools/model-121/` and the 121 section of
 * The 143 no longer declines IRV above a 2 psi outlet — that check is
   commented out in both copies — and the 243 keeps its own early "No" for IRV
   at 2 psi and up, so its 5 psi default branch is never reached.
+
+### Fail-open capacity (046 only)
+
+`failopen_046(reg, inlet_p, outlet_p, opp)` in `algorithm_046.py` gives the
+flow through the selected regulator if it fails wide open, for sizing a relief
+valve. It uses an orifice coefficient K (1/8" 33, 3/16" 74, 1/4" 132, 5/16" 206,
+3/8" 292, 1/2" 520) with absolute pressures P1 and P2: `K·√(P2·(P1−P2))` below a
+pressure ratio of 1.894, otherwise `K·P1/2` (critical flow). Then ×0.7 for a
+monitor, and × the gas-type multiplier.
+
+* It is set in `gen_match046()` on **every selection**: the 046, the 046 with a
+  monitor, and the 046-2 (IRV and partial IRV), which is passed as "IRV" so it
+  gets no monitor reduction. All six orifice sizes have a K, so every selection
+  gets a value.
+* It shows on the page in **Regulator Selection**, under Calculated Capacity, as
+  "Fail-Open Capacity (CFH, for sizing relief valves)", rounded to whole CFH, on
+  both sites' 046 blocks. It is not in the PDF, the capacity tables or the
+  general tool; all-models' copy of the 046 functions does not have it.
+* It passes through `wrapper_046.js` and `reference_046.py` as `failopen`,
+  formatted like the capacity. The browser test checks it is shown when the
+  algorithm gives one and absent when it does not.
 
 ### Data tables worth knowing
 

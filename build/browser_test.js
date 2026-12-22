@@ -319,6 +319,14 @@ async function testTool(slug) {
     if (want.capacity && got.text.indexOf('Calculated Capacity (CFH): ' + want.capacity) === -1) {
       problems.push('capacity ' + want.capacity);
     }
+    // Fail-open capacity (046 only): shown under the capacity when the
+    // algorithm gives one, and absent when it does not, e.g. on other tools.
+    const FAILOPEN = 'Fail-Open Capacity (CFH, for sizing relief valves): ';
+    if (want.failopen) {
+      if (got.text.indexOf(FAILOPEN + want.failopen) === -1) problems.push('fail-open capacity ' + want.failopen);
+    } else if (got.text.indexOf('Fail-Open Capacity') !== -1) {
+      problems.push('fail-open capacity shown where the algorithm gives none');
+    }
     if (JSON.stringify(got.codes) !== JSON.stringify(want.part_numbers || [])) {
       problems.push('part numbers ' + JSON.stringify(got.codes) + ' vs ' + JSON.stringify(want.part_numbers));
     }
