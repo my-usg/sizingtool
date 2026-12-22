@@ -169,7 +169,7 @@
     },
     {
      "label": "Seat",
-     "value": "BUNA"
+     "value": "Buna-N"
     },
     {
      "label": "Spring",
@@ -849,7 +849,7 @@
     },
     {
      "label": "Seat",
-     "value": "BUNA"
+     "value": "Buna-N"
     },
     {
      "label": "Spring",
@@ -1254,7 +1254,7 @@
     },
     {
      "label": "Seat",
-     "value": "Poly-Tan"
+     "value": "Poly-U Red"
     },
     {
      "label": "Spring",
@@ -1264,7 +1264,7 @@
    "capacity": "6,448",
    "failopen": "6,448",
    "part_numbers": [
-    "R.461-8-S.2FLG125.20S.PT.14"
+    "R.461-8-S.2FLG125.20S.PR.14"
    ],
    "control_line": "CONTROL LINE KIT",
    "control_line_qty": 1,
@@ -1531,7 +1531,7 @@
     },
     {
      "label": "Seat",
-     "value": "BUNA"
+     "value": "Buna-N"
     },
     {
      "label": "Spring",
@@ -1808,7 +1808,7 @@
     },
     {
      "label": "Seat",
-     "value": "Poly-Tan"
+     "value": "Poly-U Tan"
     },
     {
      "label": "Spring",
@@ -2057,7 +2057,7 @@
     },
     {
      "label": "Seat",
-     "value": "Poly-Tan"
+     "value": "Poly-U Tan"
     },
     {
      "label": "Spring",
@@ -2204,7 +2204,7 @@
     },
     {
      "label": "Seat",
-     "value": "BUNA"
+     "value": "Buna-N"
     },
     {
      "label": "Spring",
