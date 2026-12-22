@@ -198,14 +198,14 @@ README.md, DEPLOYING.md, VERSION
 
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `8cbc8e32436a` | `42f46cf2ff84` |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `5f2bf491783e` | `6aab37928cfe` |
 | model-046 | `…/model-046` | `usg-model-046.js` | `c55afe249166` | `cdd6434c314d` |
-| model-121 | `…/model-121-122` | `usg-model-121.js` | `7d2f5095fb5d` | `a107ae205bb2` |
-| model-143 | `…/model-143` | `usg-model-143.js` | `5d4e72c041ac` | `e2c779e847c1` |
-| model-243 | `…/model-243` | `usg-model-243.js` | `3ef3438e7b99` | `b7b85b25833a` |
+| model-121 | `…/model-121-122` | `usg-model-121.js` | `5051cfb892df` | `f7b579b200cb` |
+| model-143 | `…/model-143` | `usg-model-143.js` | `8f54ecf7aa1d` | `833653f4247f` |
+| model-243 | `…/model-243` | `usg-model-243.js` | `663e1cd15dc0` | `564866b0d41c` |
 | model-461 | `…/model-441-461` | `usg-model-461.js` | `78eeeb70d5b9` | `03a6cc9339f1` |
-| model-496 | `…/model-496` | `usg-model-496.js` | `7c928a71915e` | `131749cb3e0d` |
-| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `39b683dba78c` | `77688efc88dc` |
+| model-496 | `…/model-496` | `usg-model-496.js` | `a7378f72fa29` | `378df8c94259` |
+| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `083d412342a6` | `9a531b86925c` |
 
 All sixteen blocks, on both sites, load `@main`. These are the hashes after the 2 December 2026
 release (new `data046` in both the 046 and all-models copies), except the 046
@@ -218,6 +218,13 @@ moved, and each one's hashes are near the end of it (search for `sources:`).
 Before that release the 046 and all-models rows read `d929fe2c5c0c` /
 `6415985e9e0e` and `ab4ee3ccf0ac` / `6d78d64eba68`; a page still showing either
 is running the old bundle.
+
+A comment-only edit to an algorithm still changes both hashes, because they
+cover the file's text: on 21 December 2026 new `# Fail Open Function`
+headings moved six rows while the JavaScript stayed identical line for line.
+To tell a cosmetic change from a real one, look at CI's rebuild commit: if
+only the hash lines in `dist/` changed and no `fixtures_*.json` did, nothing
+a customer sees has changed.
 
 Bundles join a shared `window.USGSizing` namespace rather than replacing it
 (`sizeAllModels`, `sizeModel046`, …), so two tools could coexist on one page.
