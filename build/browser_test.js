@@ -221,6 +221,48 @@ async function testTool(slug) {
 
   console.log(`\n=== ${slug}: block contains no algorithm ===`);
   check('block carries no capacity data', blockHtml.length < 120000, blockHtml.length + ' bytes');
+
+  // The PDF's Inputs list names only inputs this tool's form has: every label
+  // in any fixture's summary must match a field label on the block. The
+  // summary is built by the wrapper, so a row copied from another tool's
+  // wrapper (a min flow on the 143, say) would otherwise go unnoticed.
+  const SUMMARY_FIELD = [
+    [/^Inlet Pressure /, 'Inlet Pressure:'],
+    [/^Outlet Pressure /, 'Outlet Pressure:'],
+    [/^Max Flow Rate /, 'Max Gas Load/Flow Rate:'],
+    [/^Min Flow Rate /, 'Min Gas Load/Flow Rate:'],
+    [/^Max Allowable Inlet Pressure /, 'Max Allowable Inlet Pressure:'],
+    [/^Requested Pipe Size$/, 'Desired pipe size'],
+    [/^Desired RPC Model$/, 'Desired RPC model'],
+    [/^Overpressure Protection Required$/, 'Overpressure protection required?'],
+    [/^Select Regulator with IRV$/, 'internal relief valve for partial overpressure protection?'],
+    [/^Protection Type$/, 'prioritize sizing with an internal relief valve'],
+    [/^IRV Protect Downstream Pressure To /, 'Internal relief valve should'],
+    [/^Orifice Preference$/, 'Standard or V-Port orifice preferred'],
+    [/^Prioritize 441\/461 or 121\/122 Model$/, 'Prioritize choosing 441/461 model or 121/122 model?'],
+    [/^Feeding a Generator or High-Efficiency Boiler$/, 'Feeding a generator or high-efficiency boiler?'],
+    [/^Percent Load Feeding High-Efficiency Appliance$/, '% of total load feeding high-efficiency appliances'],
+    [/^Override percentage regulator is oversized by$/, 'Override percentage regulator is oversized by?'],
+    [/^Oversize Regulator By$/, 'Oversize regulator by:'],
+    [/^Gas Type$/, 'Gas type'],
+    [/^Specific Gravity$/, 'Specific gravity'],
+    [/^Altitude above 3,000 feet/, 'Altitude above 3,000 feet or atmospheric pressure below 13 psi'],
+    [/^Atmospheric Pressure /, 'Atmospheric Pressure (psi)']
+  ];
+  const formLabels = (html) => (html.match(/<label class="usg-label"[^>]*>[^<]*/g) || [])
+    .map(l => l.replace(/^[^>]*>/, '').trim());
+  const summaryLabels = new Set();
+  for (const f of fixtures) for (const r of ((f.expected || {}).summary || [])) summaryLabels.add(r.label);
+  for (const [name, html] of [['', blockHtml], ['USG ', fs.readFileSync(usgBlockFile(slug), 'utf8')]]) {
+    const labels = formLabels(html);
+    const strays = [];
+    for (const label of summaryLabels) {
+      const rule = SUMMARY_FIELD.find(r => r[0].test(label));
+      if (!rule) { strays.push(label + ' (unknown row)'); continue; }
+      if (!labels.some(l => l.indexOf(rule[1]) !== -1)) strays.push(label);
+    }
+    check(name + 'PDF inputs list only inputs this form has', strays.length === 0, strays.join('; '));
+  }
   if (QUOTE_MODE) {
     // jsdom has no fetch, so the scenarios never reach a price lookup; this is
     // the only check that the lookup really is switched off.

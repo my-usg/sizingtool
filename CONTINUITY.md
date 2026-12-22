@@ -523,11 +523,12 @@ in `.github/workflows/build.yml`** — otherwise CI silently ignores it.
   line, error message, and every cell of every capacity table. ~10,000 inputs
   per tool. Any difference fails the build — the only check that can.
 * **`build/browser_test.js`** loads each real block in a headless browser and
-  checks the rendered page against `fixtures_<model>.json`. 440 checks
-  currently: eight are the USG blocks' bundle addresses (section 6), and the
+  checks the rendered page against `fixtures_<model>.json`. 456 checks
+  currently: eight are the USG blocks' bundle addresses (section 6), sixteen the
+  PDF-inputs-match-the-form checks (section 12), and the
   count moves with how many blocks have pricing on (`PRICING_ON`, section 10).
   Each one adds seven logged-in and anonymous price display checks
-  (section 12): 440 with none on, 488 with all eight. In CI
+  (section 12): 456 with none on, 504 with all eight. In CI
   it is **report only**: CI never deploys a block, so a block problem must not
   hold back a bundle — but a red result there still deserves a look. As
   well as the sizing result it pins the cart link, the quantity box defaults,
@@ -945,11 +946,17 @@ fixtures when this went in: no sizing answer moved.
 both PDF routes. The general tool lost its "Fill in the inputs above…" line under
 the heading, and the 121 and 441/461 their V-Port note (the V-Port question's
 Details already says it). The model notes under the other headings moved into a
-Details: the RPC variant note is the RPC model question's Details; the 143's and
-496's IRV notes are a "Note:" at the bottom of the overpressure question's
-Details; the 243's and 046's are a "Note:" at the bottom of the IRV-vs-monitor
+Details: the RPC variant note is the RPC model question's Details; the 496's
+IRV note is a "Note:" at the bottom of the overpressure question's Details; the 243's and 046's are a "Note:" at the bottom of the IRV-vs-monitor
 question's Details. The 121's note about covering both models stays under its
-heading.
+heading. The 143's note ("cannot size an internal relief valve above 2 psi set
+point…") was dropped rather than moved: the 143 no longer has that limit
+(section 6, IRV pressure limit).
+
+The browser test holds each tool's PDF Inputs list to the fields that tool's
+form has, on both sites' blocks: every summary label in its fixtures must map
+(`SUMMARY_FIELD`) to a field label on the block, so a row copied in from another
+tool's wrapper fails the test. A new summary row needs an entry there.
 
 ### Price, lead time and quantity
 
