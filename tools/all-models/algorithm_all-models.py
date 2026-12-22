@@ -882,80 +882,162 @@ def will_irv_work496(reg, opp):
         return "No"
 
 
+# Fail-Open Function
+# ------------------------------------------------------------------------------------------------------
+
+def failopen_046(reg, inlet_p, outlet_p, opp):
+    P1 = inlet_p + Patm
+    P2 = outlet_p + Patm
+    ratio = P1 / P2
+
+    K = 0
+    orif = orifice_type046(reg)
+    if orif == '1/8"':
+        K = 33
+    elif orif == '3/16"':
+        K = 74
+    elif orif == '1/4"':
+        K = 132
+    elif orif == '5/16"':
+        K = 206
+    elif orif == '3/8"':
+        K = 292
+    elif orif == '1/2"':
+        K = 520
+
+    if ratio < 1.894:
+        q = K * (P2 * (P1 - P2))**0.5
+    else:
+        q = K * P1 / 2
+
+    if opp == "Monitor":
+        q *= 0.7
+
+    q *= gastypemult
+
+    return q
+
+
 # Regulator Match Functions
 # ------------------------------------------------------------------------------------------------------
 
-def gen_match496(result, model, opp):
+def gen_match046(result, opp):
     match = None
 
-    body_labels496 = {
-        'R49638': '3/8"',
-        'R49612': '1/2"',
-        'R49634': '3/4"',
-        'R49610': '1"',
+    std_body_labels046 = {
+        'R046134': '3/4"',
+        'R046110': '1"',
+        'R04611Q': '1-1/4"',
     }
 
-    pipe_priority = {
-        '3/8"': 'R49638',
-        '1/2"':   'R49612',
-        '3/4"':  'R49634',
-        '1"':     'R49610',
+    irv_body_labels046 = {
+        'R046234': '3/4"',
+        'R046210': '1"',
+        'R04621Q': '1-1/4"',
     }
 
-    all_prefixes = list(body_labels496.keys())
-    prioritized = pipe_priority.get(pipesize_input)
-    if prioritized:
-        ordered_prefixes = [prioritized] + [p for p in all_prefixes if p != prioritized]
+    std_pipe_priority = {
+        '3/4"': 'R046134',
+        '1"':    'R046110',
+        '1-1/4"': 'R04611Q',
+    }
+
+    irv_pipe_priority = {
+        '3/4"': 'R046234',
+        '1"':    'R046210',
+        '1-1/4"': 'R04621Q',
+    }
+
+    all_std_prefixes = list(std_body_labels046.keys())
+    prioritized_std = std_pipe_priority.get(pipesize_input)
+    if prioritized_std:
+        ordered_std_prefixes = [prioritized_std] + [p for p in all_std_prefixes if p != prioritized_std]
     else:
-        ordered_prefixes = all_prefixes
+        ordered_std_prefixes = all_std_prefixes
 
-    # largest to smallest orifices
-    orifice_order496 = ['12', '38', '56', '14', '36', '18']
+    all_irv_prefixes = list(irv_body_labels046.keys())
+    prioritized_irv = irv_pipe_priority.get(pipesize_input)
+    if prioritized_irv:
+        ordered_irv_prefixes = [prioritized_irv] + [p for p in all_irv_prefixes if p != prioritized_irv]
+    else:
+        ordered_irv_prefixes = all_irv_prefixes
 
-    # IRV
+    orifice_order = ['12', '38', '56', '14', '36', '18']
+
+    #seat logic
+    diff = inlet_input - outlet_input
+    seat = 'Poly-Tan'
+    if maop < 600 and diff < 400:
+        seat = 'Poly-Tan'
+
+    # monset is the monitor setpoint, will be 0 unless we are sizing for a monitor regulator
+    monset = 0
+    if opp == "Monitor":
+        if outlet_input <= 5:
+            monset = outlet_input + 2
+        elif outlet_input <= 10:
+            monset = outlet_input + 3
+        elif outlet_input <= 20:
+            monset = outlet_input + 4
+        elif outlet_input <= 50:
+            monset = outlet_input + 5
+        elif outlet_input <= 100:
+            monset = outlet_input + 7
+        elif outlet_input <= 190:
+            monset = outlet_input + 10
+        else:
+            monset = 200
+
+    if 'irv_input' in globals():
+        if irv_input != 0 and monset > irv_input:
+            monset = irv_input
+
+    # IRV sizing
     if opp == "IRV" or opp == "Partial":
-        for prefix in ordered_prefixes:
-            for orifice in orifice_order496:
+        for prefix in ordered_irv_prefixes:
+            for orifice in orifice_order:
                 reg = f"{prefix}_{orifice}"
                 if reg in result:
                     cap = result[reg]
-                    if will_work(cap, reg, orifice_max496(reg)) == "Yes" and will_irv_work496(reg, opp) != "No":
+                    if will_work(cap, reg, orifice_max046(reg)) == "Yes" and will_irv_work046(reg, opp) != "No":
                         match = {
                             'reg' : reg,
-                            'model': model,
+                            'model': '046-2',
                             'diap': None,
-                            'body': body_labels496[prefix],
-                            'orifice': orifice_type496(reg),
-                            'seat': None,
-                            'color': spring_496(outlet_input)['color'],
-                            'range': spring_496(outlet_input)['range'],
+                            'body': irv_body_labels046[prefix],
+                            'orifice': orifice_type046(reg),
+                            'seat': seat,
+                            'color': spring_046(outlet_input)['color'],
+                            'range': spring_046(outlet_input)['range'],
                             'capacity': cap,
                             'opp': "IRV",
                             'mon_color': None,
                             'mon_range': None,
+                            'failopen': failopen_046(reg, inlet_input, outlet_input, "IRV"),
                         }
                         return match
-    # No OPP
+    # STD sizing
     else:
-        for prefix in ordered_prefixes:
-            for orifice in orifice_order496:
+        for prefix in ordered_std_prefixes:
+            for orifice in orifice_order:
                 reg = f"{prefix}_{orifice}"
                 if reg in result:
                     cap = result[reg]
-                    if will_work(cap, reg, orifice_max496(reg)) == "Yes":
+                    if will_work(cap, reg, orifice_max046(reg)) == "Yes":
                         match = {
                             'reg' : reg,
-                            'model': model,
+                            'model': '046',
                             'diap': None,
-                            'body': body_labels496[prefix],
-                            'orifice': orifice_type496(reg),
-                            'seat': None,
-                            'color': spring_496(outlet_input)['color'],
-                            'range': spring_496(outlet_input)['range'],
+                            'body': std_body_labels046[prefix],
+                            'orifice': orifice_type046(reg),
+                            'seat': seat,
+                            'color': spring_046(outlet_input)['color'],
+                            'range': spring_046(outlet_input)['range'],
                             'capacity': cap,
-                            'opp': "None",
-                            'mon_color': None,
-                            'mon_range': None,
+                            'opp': opp,
+                            'mon_color': spring_046(monset)['color'] if opp == "Monitor" else None,
+                            'mon_range': spring_046(monset)['range'] if opp == "Monitor" else None,
+                            'failopen': failopen_046(reg, inlet_input, outlet_input, opp),
                         }
                         return match
 
@@ -1222,6 +1304,48 @@ def will_irv_work143(reg, opp):
         return "No"
 
 
+# Fail Open Function
+# ------------------------------------------------------------------------------------------------------
+
+def failopen_143(reg, inlet_p, outlet_p, opp):
+    P1 = inlet_p + Patm
+    P2 = outlet_p + Patm
+    ratio = P1 / P2
+
+    K = 0
+    orif = orifice_type143(reg)
+    if orif == '1/8"':
+        K = 33
+    elif orif == '9/64"':
+        K = 42
+    elif orif == '5/32"':
+        K = 52
+    elif orif == '3/16"':
+        K = 74
+    elif orif == '1/4"':
+        K = 132
+    elif orif == '5/16"':
+        K = 206
+    elif orif == '3/8"':
+        K = 292
+    elif orif == '1/2"':
+        K = 520
+    elif orif == '5/8"':
+        K = 820
+
+    if ratio < 1.894:
+        q = K * (P2 * (P1 - P2))**0.5
+    else:
+        q = K * P1 / 2
+
+    if opp == "Monitor":
+        q *= 0.7
+
+    q *= gastypemult
+
+    return q
+
+
 # Regulator Match Functions
 # ------------------------------------------------------------------------------------------------------
 
@@ -1278,6 +1402,7 @@ def gen_match143(result, opp):
                             'opp': "IRV",
                             'mon_color': None,
                             'mon_range': None,
+                            'failopen': failopen_143(reg, inlet_input, outlet_input, "IRV"),
                         }
                         return match
     # No OPP
@@ -1301,6 +1426,7 @@ def gen_match143(result, opp):
                             'opp': "None" if model == '143-1' else "IRV",
                             'mon_color': None,
                             'mon_range': None,
+                            'failopen': failopen_143(reg, inlet_input, outlet_input, "None")
                         }
                         return match
 
@@ -1661,6 +1787,44 @@ def will_irv_work243(reg, opp):
         return "No"
 
 
+# Fail Open Function
+# ------------------------------------------------------------------------------------------------------
+
+def failopen_243(reg, inlet_p, outlet_p, opp):
+    P1 = inlet_p + Patm
+    P2 = outlet_p + Patm
+    ratio = P1 / P2
+
+    K = 0
+    orif = orifice_type243(reg)
+    if orif == '0.207"':
+        K = 90
+    elif orif == '1/4"':
+        K = 132
+    elif orif == '3/8"':
+        K = 292
+    elif orif == '1/2"':
+        K = 520
+    elif orif == '3/4", 10°' or orif == '3/4", 30°':
+        K = 1100
+    elif orif == '1", 10°' or orif == '1", 30°':
+        K = 1800
+    elif orif == '1-1/4", 30°' or orif == '1-1/4", 10°':
+        K = 2480
+
+    if ratio < 1.894:
+        q = K * (P2 * (P1 - P2))**0.5
+    else:
+        q = K * P1 / 2
+
+    if opp == "Monitor":
+        q *= 0.7
+
+    q *= gastypemult
+
+    return q
+
+
 # Regulator Match Functions
 # ------------------------------------------------------------------------------------------------------
 
@@ -1774,6 +1938,7 @@ def gen_match243(result, opp):
                             'opp': "IRV" if opp == "IRV" else "None",
                             'mon_color': None,
                             'mon_range': None,
+                            'failopen': failopen_243(reg, inlet_input, outlet_input, "IRV"),
                         }
                         return match
 
@@ -1824,6 +1989,7 @@ def gen_match243(result, opp):
                                 'opp': opp,
                                 'mon_color': mon_color, # monitor spring color
                                 'mon_range': mon_range, # monitor spring range
+                                'failopen': failopen_243(reg, inlet_input, outlet_input, opp),
                             }
                             return match
 
@@ -2946,6 +3112,44 @@ def body_size_min121(ip, op, reg):
     return None
 
 
+# Fail Open Function
+# ------------------------------------------------------------------------------------------------------
+
+def failopen_121(reg, inlet_p, outlet_p, opp):
+    P1 = inlet_p + Patm
+    P2 = outlet_p + Patm
+    ratio = P1 / P2
+
+    K = 0
+    body = body_type121(reg)
+    if body == '3/4" or 1"':
+        K = 1400
+    elif body == '1"':
+        K = 1400
+    elif body == '1-1/4"':
+        K = 1750
+    elif body == '1-1/2"':
+        K = 2750
+    elif body == '2"':
+        K = 4750
+    elif body == '2-1/2"':
+        K = 5250
+    elif body == '3"':
+        K = 11000
+
+    if ratio < 1.894:
+        q = K * (P2 * (P1 - P2))**0.5
+    else:
+        q = K * P1 / 2
+
+    if opp == "Monitor":
+        q *= 0.7
+
+    q *= gastypemult
+
+    return q
+
+
 # Regulator Match Functions
 # ------------------------------------------------------------------------------------------------------
 
@@ -2958,11 +3162,11 @@ def gen_match121(result121, result122, vp, opp):
     monset = 0
     if opp == "Monitor":
         if outlet_input < 1:
-            monset = 0.5
+            monset = outlet_input + 0.5
         elif outlet_input == 1:
             monset = 2
         elif outlet_input <= 3:
-            monset = outlet_input + 1.5
+            monset = outlet_input + 1.25
         elif outlet_input <= 8:
             monset = outlet_input + 2
         else:
@@ -3014,6 +3218,7 @@ def gen_match121(result121, result122, vp, opp):
                                     'opp': opp,
                                     'mon_color': mon_color,
                                     'mon_range': spring_121_122(monset, reg)['range'],
+                                    'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                                 }
                                 return match
         # -------- 121 HP --------    
@@ -3038,6 +3243,7 @@ def gen_match121(result121, result122, vp, opp):
                                 'opp': opp,
                                 'mon_color': mon_color,
                                 'mon_range': spring_121_122(monset, reg)['range'],
+                                'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                             }
                             return match
     
@@ -3098,6 +3304,7 @@ def gen_match121(result121, result122, vp, opp):
                                     'opp': opp,
                                     'mon_color': mon_color,
                                     'mon_range': spring_121_122(monset, reg)['range'],
+                                    'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                                 }
                                 return match
         
@@ -3125,6 +3332,7 @@ def gen_match121(result121, result122, vp, opp):
                                     'opp': opp,
                                     'mon_color': mon_color,
                                     'mon_range': spring_121_122(monset, reg)['range'],
+                                    'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                                 }
                                 return match
         # -------- 121 HP --------    
@@ -3149,6 +3357,7 @@ def gen_match121(result121, result122, vp, opp):
                                 'opp': opp,
                                 'mon_color': mon_color,
                                 'mon_range': spring_121_122(monset, reg)['range'],
+                                'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                             }
                             return match
 
@@ -3920,6 +4129,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
             "opp": "N/A",
             "mon_color": "N/A",
             "mon_range": "N/A",
+            "failopen": "N/A",
         }
 
         apply = False
@@ -4079,6 +4289,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
         "opp": opp,
         "mon_color": mon_color,
         "mon_range": mon_range,
+        "failopen": max_capacity,
     }
 
     if match['model'] != "N/A":
@@ -4344,6 +4555,9 @@ def print_regulator_selection(match):
     capacity = match['capacity']
     cap_str = f"{capacity:,.0f}" if isinstance(capacity, (int, float)) else str(capacity)
     print(f"Calculated Capacity (CFH): {cap_str}")
+    failopen = match.get('failopen')
+    if failopen != None:
+        print(f"Fail-Open Capacity (CFH, for sizing relief valves): {failopen:,.0f}")
 
     print("")
     print("Sizing Adjustments")
