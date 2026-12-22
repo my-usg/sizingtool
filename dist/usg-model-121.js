@@ -8,8 +8,8 @@
  *
  * tool:      model-121
  * version:   1.1.0
- * algorithm: sha256:5dcb0364c49d
- * sources:   sha256:fcd0af94eaca
+ * algorithm: sha256:4396356f4cf7
+ * sources:   sha256:16814c5046b3
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel121(input)  -> result object
@@ -556,6 +556,47 @@ function body_size_min121(ip, op, reg) {
     }
   }
   return null;
+}
+function failopen_121(reg, inlet_p, outlet_p, opp) {
+  let K, P1, P2, body, q, ratio;
+  P1 = $add(inlet_p, Patm);
+  P2 = $add(outlet_p, Patm);
+  ratio = (P1 / P2);
+  K = 0;
+  body = body_type121(reg);
+  if ($truthy(($eq(body, "3/4\" or 1\"")))) {
+    K = 1400;
+  } else {
+    if ($truthy(($eq(body, "1-1/4\"")))) {
+      K = 1750;
+    } else {
+      if ($truthy(($eq(body, "1-1/2\"")))) {
+        K = 2750;
+      } else {
+        if ($truthy(($eq(body, "2\"")))) {
+          K = 4750;
+        } else {
+          if ($truthy(($eq(body, "2-1/2\"")))) {
+            K = 5250;
+          } else {
+            if ($truthy(($eq(body, "3\"")))) {
+              K = 11000;
+            }
+          }
+        }
+      }
+    }
+  }
+  if ($truthy(((ratio < 1.894)))) {
+    q = (K * Math.pow((P2 * (P1 - P2)), 0.5));
+  } else {
+    q = ((K * P1) / 2);
+  }
+  if ($truthy(($eq(opp, "Monitor")))) {
+    q *= 0.7;
+  }
+  q *= gastypemult;
+  return q;
 }
 function gen_match121(result121, result122, vp, opp) {
   let body, body_order121, cap, label, match, model_labels_121, model_labels_121122, mon_color, monset, novp_pipe_priority, ordered_body121, prefix, priority_list, reg, res, vp_pipe_priority, $t32, $t33, $t34, $t35, $t36, $t37, $t38, $t39, $t40, $t41, $t42, $t43, $t44, $t45, $t46;
@@ -1316,7 +1357,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-121'] = {
     version: '1.1.0',
-    algorithm: 'sha256:5dcb0364c49d',
-    sources: 'sha256:fcd0af94eaca'
+    algorithm: 'sha256:4396356f4cf7',
+    sources: 'sha256:16814c5046b3'
   };
 })(typeof window !== 'undefined' ? window : this);
