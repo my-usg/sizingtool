@@ -298,6 +298,16 @@ function sizeTool(rawInput) {
     capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
   }
 
+  // Fail-open capacity, for sizing a relief valve, from whichever family was
+  // selected: failopen_046/121/143/243/496(), or the 441/461's max capacity.
+  // Skipped when missing, 0 or "N/A".
+  var fo = mget('failopen');
+  var failopen = null;
+  if ($truthy(fo) && fo !== "N/A") {
+    var foNum = parseFloat(fo);
+    failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+  }
+
   // hsc_pnc* now return a dict: worker, an optional monitor, and an optional
   // control line kit with its quantity. Transpiled Python dicts are JS Maps.
   function pnField(key) {
@@ -378,6 +388,7 @@ function sizeTool(rawInput) {
     message: "Regulator selected!",
     selection: selection,
     capacity: capacity,
+    failopen: failopen,
     part_numbers: pns,
     control_line: controlLine,
     control_line_qty: controlLineQty,

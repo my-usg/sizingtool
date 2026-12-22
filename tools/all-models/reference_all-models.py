@@ -348,6 +348,16 @@ def run(payload) -> Dict[str, Any]:
         except (TypeError, ValueError):
             capacity_str = str(capacity)
 
+    # Fail-open capacity, for sizing a relief valve, from whichever family was
+    # selected. Skipped when missing, 0 or "N/A".
+    fo = match.get("failopen")
+    failopen_str = None
+    if fo and fo != "N/A":
+        try:
+            failopen_str = f"{int(round(float(fo))):,}"
+        except (TypeError, ValueError):
+            failopen_str = str(fo)
+
     # hsc_pnc* now return a dict: worker, an optional monitor, and an optional
     # control line kit with its quantity.
     part_numbers = [
@@ -434,6 +444,7 @@ def run(payload) -> Dict[str, Any]:
         "message": "Regulator selected!",
         "selection": selection,
         "capacity": capacity_str,
+        "failopen": failopen_str,
         "part_numbers": part_numbers,
         "control_line": control_line,
         "control_line_qty": control_line_qty,

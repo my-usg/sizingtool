@@ -520,7 +520,7 @@ def will_irv_work046(reg, opp):
         return "No"
 
     
-# Capacity Function
+# Fail Open Function
 # ------------------------------------------------------------------------------------------------------
 
 def failopen_046(reg, inlet_p, outlet_p, opp):

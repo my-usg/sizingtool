@@ -1995,6 +1995,42 @@ def will_irv_work046(reg, opp):
         return "No"
 
 
+# Fail Open Function
+# ------------------------------------------------------------------------------------------------------
+
+def failopen_046(reg, inlet_p, outlet_p, opp):
+    P1 = inlet_p + Patm
+    P2 = outlet_p + Patm
+    ratio = P1 / P2
+
+    K = 0
+    orif = orifice_type046(reg)
+    if orif == '1/8"':
+        K = 33
+    elif orif == '3/16"':
+        K = 74
+    elif orif == '1/4"':
+        K = 132
+    elif orif == '5/16"':
+        K = 206
+    elif orif == '3/8"':
+        K = 292
+    elif orif == '1/2"':
+        K = 520
+
+    if ratio < 1.894:
+        q = K * (P2 * (P1 - P2))**0.5
+    else:
+        q = K * P1 / 2
+
+    if opp == "Monitor":
+        q *= 0.7
+
+    q *= gastypemult
+
+    return q
+
+
 # Regulator Match Functions
 # ------------------------------------------------------------------------------------------------------
 
@@ -2090,6 +2126,7 @@ def gen_match046(result, opp):
                             'opp': "IRV",
                             'mon_color': None,
                             'mon_range': None,
+                            'failopen': failopen_046(reg, inlet_input, outlet_input, "IRV"),
                         }
                         return match
     # STD sizing
@@ -2113,6 +2150,7 @@ def gen_match046(result, opp):
                             'opp': opp,
                             'mon_color': spring_046(monset)['color'] if opp == "Monitor" else None,
                             'mon_range': spring_046(monset)['range'] if opp == "Monitor" else None,
+                            'failopen': failopen_046(reg, inlet_input, outlet_input, opp),
                         }
                         return match
 

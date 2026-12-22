@@ -198,7 +198,7 @@ README.md, DEPLOYING.md, VERSION
 
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `08f7d4498b48` | `5e50fa6df261` |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `2c0e66a9f2fc` | `0423d37f5b7f` |
 | model-046 | `…/model-046` | `usg-model-046.js` | `f6895537b494` | `50b756c1ec53` |
 | model-121 | `…/model-121-122` | `usg-model-121.js` | `7d2f5095fb5d` | `a107ae205bb2` |
 | model-143 | `…/model-143` | `usg-model-143.js` | `5d4e72c041ac` | `e2c779e847c1` |
@@ -227,7 +227,8 @@ Bundles join a shared `window.USGSizing` namespace rather than replacing it
 They look alike but the shapes genuinely differ; do not assume one is a copy of
 another.
 
-* **all-models** picks between every model family. No capacity tables. Its
+* **all-models** picks between every model family except the **496**, which
+  was removed from it on 21 December 2026 (`remove496`). No capacity tables. Its
   entry point returns five values. Its copy of `run_regulator_selection461`
   also takes `vp_preference`, supplied as an injected global (the 441/461 tool
   passes it as a function argument instead).
@@ -417,7 +418,7 @@ monitor, and × the gas-type multiplier.
 * It shows on the page in **Regulator Selection**, under Calculated Capacity, as
   "Fail-Open Capacity (CFH, for sizing relief valves)", rounded to whole CFH, on
   both sites' 046 blocks. It is not in the PDF, the capacity tables or the
-  general tool; all-models' copy of the 046 functions does not have it.
+  general tool (see the All Models note below for what it shows).
 * It passes through `wrapper_046.js` and `reference_046.py` as `failopen`,
   formatted like the capacity. The browser test checks it is shown when the
   algorithm gives one and absent when it does not.
@@ -459,6 +460,16 @@ non-selection carries `"N/A"`, which the wrapper skips.
 All seven show it under Calculated Capacity on both sites' blocks, through
 each tool's wrapper and reference as `failopen`, and nowhere else. A sweep of
 each tool's random inputs found no selection without a value.
+
+**All Models** shows the same line, from whichever family was selected,
+through `wrapper_all-models.js` / `reference_all-models.py` (21 December 2026).
+Its algorithm carries its own copies of `failopen_121()`, `failopen_143()` and
+`failopen_243()` (identical to the tools'), and the 441/461 section's
+`max_capacity`. It has **no `failopen_046()`**, so a 046 or 046-2 picked by All
+Models shows no fail-open line, though the 046 tool itself does; adding the
+046 tool's function and its two `'failopen'` lines to All Models'
+`gen_match046()` would close that (open item 19). The 496 family is no longer
+in All Models at all.
 
 ### Data tables worth knowing
 
@@ -1011,11 +1022,21 @@ Details that were deliberate and are easy to undo by accident:
    stale for hours after a purge — a report never confirmed, since the stale
    page seen on 9 November turned out to be pinned. If a page lags more than a
    few minutes after a green run, move `dist/` to GitHub Pages.
+19. **All Models shows no fail-open capacity for a 046 selection** (section 6):
+   its algorithm has no `failopen_046()`. Copy the function from
+   `algorithm_046.py` and add the two `'failopen'` lines to All Models'
+   `gen_match046()`, as in the 046 tool.
 
 ---
 
 ## 14. Things that bit us, in one list
 
+* **The same thing, an hour later, on the General page.** The `failall` push
+  pasted the 046's `gen_match046()` over All Models' `gen_match496()`, which
+  the selector still called, so 13 of the 20 test sizings that used to pick a
+  regulator failed for about ten minutes, until `remove496` took the 496 out
+  properly. Again nothing blocked it. When removing a function, remove or
+  change every call to it.
 * **A wrong function name took the RPC tool down for every customer.** On 21
   December 2026 the RPC algorithm called `failopen_143()` - copied from the
   143 - where its own function is `failopen_rpc()`. Every selection raised an

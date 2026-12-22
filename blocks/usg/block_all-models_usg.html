@@ -647,6 +647,10 @@ function render(body) {
   if (body.capacity) {
     html += '<p class="usg-field"><strong>Calculated Capacity (CFH):</strong> ' + esc(body.capacity) + '</p>';
   }
+  // Fail-open capacity, for sizing a relief valve. Stays off the PDF.
+  if (body.failopen) {
+    html += '<p class="usg-field"><strong>Fail-Open Capacity (CFH, for sizing relief valves):</strong> ' + esc(body.failopen) + '</p>';
+  }
 
   // Items Needed: one block per item - a blue title,
   // the part number underneath in regular weight.
