@@ -93,7 +93,7 @@ module.exports = {
     check('atmospheric pressure appears', doc.getElementById('usg-patm-block').style.display === '');
 
     check('no +/- steppers', doc.querySelectorAll('.usg-step').length === 0);
-    check('5 info tooltips', doc.querySelectorAll('.usg-help').length === 5,
+    check('no info tooltips (their text is in the Details)', doc.querySelectorAll('.usg-help').length === 0,
       doc.querySelectorAll('.usg-help').length);
   }
 };

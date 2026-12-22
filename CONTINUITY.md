@@ -198,16 +198,20 @@ README.md, DEPLOYING.md, VERSION
 
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `5f2bf491783e` | `5626979430a3` |
-| model-046 | `…/model-046` | `usg-model-046.js` | `c55afe249166` | `fbd2d2f75b77` |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `d78050f599a6` | `32482b77bab0` |
+| model-046 | `…/model-046` | `usg-model-046.js` | `6a9966150f15` | `daaa5280a461` |
 | model-121 | `…/model-121-122` | `usg-model-121.js` | `5051cfb892df` | `6f94a328db90` |
 | model-143 | `…/model-143` | `usg-model-143.js` | `8f54ecf7aa1d` | `eaa109f9dff9` |
 | model-243 | `…/model-243` | `usg-model-243.js` | `663e1cd15dc0` | `b2b3f635a71c` |
-| model-461 | `…/model-441-461` | `usg-model-461.js` | `78eeeb70d5b9` | `fa6172e010ff` |
+| model-461 | `…/model-441-461` | `usg-model-461.js` | `6d96e46e3760` | `bd890d3cfd23` |
 | model-496 | `…/model-496` | `usg-model-496.js` | `a7378f72fa29` | `942e8ab7b52a` |
 | model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `083d412342a6` | `ce9ccefb2d11` |
 
-All sixteen blocks, on both sites, load `@main`. The `sources` column is from
+All sixteen blocks, on both sites, load `@main`. The all-models, 046 and 461
+rows are from 22 December 2026 (`updates` and `seats`: new 441/461 inlet
+limits, the general tool's new model choice, seat names); before that they read
+`5f2bf491783e` / `5626979430a3`, `c55afe249166` / `fbd2d2f75b77` and
+`78eeeb70d5b9` / `fa6172e010ff`. For the other rows, the `sources` column is from
 the 22 December 2026 wrapper change that lists every input in the PDF (section
 12); it moved every `sources` hash and no `algorithm` hash. Before it the
 `sources` column read, in table order, `6aab37928cfe`, `cdd6434c314d`,
@@ -874,7 +878,10 @@ repo).
 
 * **Details**: a quiet "› Details" toggle (`<details class="usg-details">`,
   chevron `usg-chev`, notes `usg-note`, "Note:" in bold) right under the input's
-  label, opening to the explanatory text. The (i) tooltips stay as they were.
+  label, opening to the explanatory text. The (i) tooltips were removed on 22
+  December 2026 (the Details carry their text); "Oversize regulator by:" was
+  the one input with only a tooltip, and its advice ("Recommended to oversize
+  the regulator by 20-30%") became its Details.
   In Pressures & Flow the toggle takes its own grid row under the field line
   (`usg-pf-details`, `grid-column: 1 / -1`), so the label | value | units
   columns do not shift. Inputs with Details: inlet, outlet, MAIP, min gas load,
@@ -1006,7 +1013,12 @@ and both slots stay hidden when a lookup fails — the panel with them.
 Item titles (Worker Regulator, Monitor Regulator, Control Line Kit) are black,
 bold, 16 px, the same size as the Regulator Selection card; part numbers sit under them at 16 px regular, the kit's at 14 px. Seats
 are shown by their customer-facing names — Buna-N, Poly-U Tan, Poly-U Red — on
-the page and in both PDF routes, while part numbers keep the algorithm's codes.
+the page and in both PDF routes, while part numbers keep the codes (PT, PR,
+BUNA / B). Since 22 December 2026 the 046, 441/461 and general algorithms emit
+those names themselves and `hsc_pnc461()` maps them back to codes; the blocks'
+`SEAT_NAMES` map (BUNA, Poly-Tan, Poly-Red) is now a pass-through for them and
+only matters if an old code comes back. The 441/461's single-port orifices
+(11/16" and 1" single) now get **Poly-U Red** (`PR`) where they had Poly-Tan.
 
 Details that were deliberate and are easy to undo by accident:
 
@@ -1014,11 +1026,20 @@ Details that were deliberate and are easy to undo by accident:
   sets a non-16px root size and restyles headings, so rem-based sizing shrank
   the whole tool and the theme recoloured the headings.
 * Number inputs have no +/- steppers and native spinners are suppressed.
-* Info icons are a circled **i** with a custom tooltip (hover, tap, keyboard,
-  auto-positioned so it never clips). The browser `title` attribute was useless
-  on touch devices.
-* Capacity tables scroll horizontally on narrow screens rather than squashing;
-  Yes/No cells are colour-coded.
+* There are no (i) icons any more (removed 22 December 2026, with their CSS
+  and script); explanations live in each input's Details. The form maps assert
+  there are none.
+* Capacity tables scroll horizontally on narrow screens rather than squashing.
+  Since 22 December 2026 they follow the relief valve tool: each "Will … Work"
+  answer is a Yes/No pill (green `is-yes`, red `is-no`), and the rest of the row
+  is green when every answer is Yes and red when any is No (`usg-row-ok` /
+  `usg-row-no`), so a "Yes / No" row is red with a green Yes pill. The block's
+  `tableView()` also tidies the algorithm's tables for display only: "Calculated
+  Capacity (CFH)" is headed **Qmax (CFH)**, the 441/461's Y/N read Yes/No, and a
+  441/461 row whose Applicable Models is N/A shows N/A for Qmax and Qmin. The
+  algorithms and fixtures still carry the old form; the browser test applies the
+  same rules (written separately) before comparing, and checks every row's
+  colour and pill. Tables are on the page only, not in the PDF.
 * The V-Port question is worded per tool: "Standard or V-Port orifice preferred
   if applicable?" on the general tool, which sizes every family, and "Standard
   or V-Port orifice preferred?" on the 121 and 441/461 tools. The (i) note is
@@ -1131,6 +1152,15 @@ Details that were deliberate and are easy to undo by accident:
 
 ## 14. Things that bit us, in one list
 
+* **An indentation slip stopped every release.** The 22 December 2026
+  `updates` push left the new model-choice block in `allmodels_selector()`
+  indented one level too far. The build refused it ("not valid Python"), so CI
+  published nothing — not the general tool's change, and not the 441/461 or
+  seat changes pushed with and after it, since publishing waits for every tool.
+  Nothing broke for customers; the pages simply kept the old bundles. Fixed by
+  re-indenting the block, with no change to its logic. After a push, check the
+  run went green and a "Rebuild sizing bundles" commit followed.
+
 * **The same thing, an hour later, on the General page.** The `failall` push
   pasted the 046's `gen_match046()` over All Models' `gen_match496()`, which
   the selector still called, so 13 of the 20 test sizings that used to pick a
@@ -1177,8 +1207,7 @@ Details that were deliberate and are easy to undo by accident:
   differential test — by design.
 * Bulk find-and-replace across a block leaks the wrong tool's name into user
   copy. Check the PDF subtitle after any rename.
-* Adding a tooltip changes the count that `form-map_<model>.js` asserts. The 121 is at
-  8 since it gained the V-Port question.
+* The form maps assert there are no (i) tooltips (since 22 December 2026).
 * jsPDF cannot initialise under jsdom, so the browser tests verify the PDF's
   *data* but not its rendered layout. Download a real PDF after changing PDF
   layout.

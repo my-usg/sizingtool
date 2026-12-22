@@ -147,7 +147,12 @@ function driver(dom) {
             ? w.previousElementSibling.textContent.trim() : null,
           headers: Array.from(w.querySelectorAll('thead th')).map(t => t.textContent.trim()),
           rows: Array.from(w.querySelectorAll('tbody tr'))
-            .map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim()))
+            .map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim())),
+          rowClasses: Array.from(w.querySelectorAll('tbody tr')).map(tr => tr.className),
+          pills: Array.from(w.querySelectorAll('tbody tr'))
+            .map(tr => Array.from(tr.querySelectorAll('td')).map(td => {
+              const p = td.querySelector('.usg-pill'); return p ? p.className : null;
+            }))
         })),
         sectionLabels: Array.from(out.querySelectorAll('.usg-section-label')).map(e => e.textContent.trim()),
         caption: (out.querySelector('.usg-caption') || {}).textContent,
@@ -549,6 +554,35 @@ async function testTool(slug) {
       problems.push('adjustments ' + JSON.stringify(gotAdj) + ' vs ' + JSON.stringify(wantAdj));
     }
 
+    // How a capacity table should look on the page (written here independently
+    // of the block's tableView()): capacity headed Qmax (CFH), the 441/461's Y/N
+    // as Yes/No, and Qmax/Qmin N/A on a 441/461 row with no applicable model.
+    const shown = (t) => {
+      const headers = t.headers.map(h => h === 'Calculated Capacity (CFH)' ? 'Qmax (CFH)' : h);
+      const will = headers.map((h, i) => /^Will .* Work$/.test(h) ? i : -1).filter(i => i >= 0);
+      const q = headers.map((h, i) => /^Q(max|min) \(CFH\)$/.test(h) ? i : -1).filter(i => i >= 0);
+      const m = headers.indexOf('Applicable Models');
+      const rows = t.rows.map(r => r.map((c, i) => {
+        if (will.includes(i)) return c === 'Y' ? 'Yes' : c === 'N' ? 'No' : c;
+        if (m !== -1 && r[m] === 'N/A' && q.includes(i)) return 'N/A';
+        return c;
+      }));
+      return { title: t.title, headers, rows, will };
+    };
+    // Colours: a row is green when every Will ... Work answer is Yes and red
+    // when any is No, and each answer is a green or red pill.
+    const checkColours = (gotT, wantT) => {
+      wantT.rows.forEach((r, i) => {
+        if (!wantT.will.length) return;
+        const anyNo = wantT.will.some(k => r[k] === 'No');
+        const cls = anyNo ? 'usg-row-no' : 'usg-row-ok';
+        if (gotT.rowClasses[i] !== cls) problems.push('row ' + i + ' of "' + wantT.title + '" should be ' + cls);
+        wantT.will.forEach(k => {
+          const pill = r[k] === 'Yes' ? 'usg-pill is-yes' : r[k] === 'No' ? 'usg-pill is-no' : null;
+          if (gotT.pills[i][k] !== pill) problems.push('pill in row ' + i + ' of "' + wantT.title + '"');
+        });
+      });
+    };
     // Capacity tables grouped into labelled sections (the 046 shows both the
     // IRV and Monitor families when sizing for IRV). Labels and every cell are
     // compared against what Python computed.
@@ -558,7 +592,7 @@ async function testTool(slug) {
         problems.push('section labels ' + JSON.stringify(got.sectionLabels) + ' vs ' + JSON.stringify(wantLabels));
       }
       const wantFlat = [];
-      for (const g of want.sections) for (const t of g.tables) wantFlat.push(t);
+      for (const g of want.sections) for (const t of g.tables) wantFlat.push(shown(t));
       const gotTables = got.tables.filter(t => t.title !== null);
       if (gotTables.length !== wantFlat.length) {
         problems.push('table count ' + gotTables.length + ' vs ' + wantFlat.length);
@@ -573,6 +607,7 @@ async function testTool(slug) {
           if (JSON.stringify(gotTables[t].rows) !== JSON.stringify(wantFlat[t].rows)) {
             problems.push('rows differ in "' + wantFlat[t].title + '"');
           }
+          checkColours(gotTables[t], wantFlat[t]);
         }
       }
     }
@@ -584,16 +619,18 @@ async function testTool(slug) {
       if (gotTables.length !== want.tables.length) {
         problems.push('table count ' + gotTables.length + ' vs ' + want.tables.length);
       } else {
-        for (let t = 0; t < want.tables.length; t++) {
-          if (gotTables[t].title !== want.tables[t].title) {
-            problems.push('table title ' + gotTables[t].title + ' vs ' + want.tables[t].title);
+        const wantTables = want.tables.map(shown);
+        for (let t = 0; t < wantTables.length; t++) {
+          if (gotTables[t].title !== wantTables[t].title) {
+            problems.push('table title ' + gotTables[t].title + ' vs ' + wantTables[t].title);
           }
-          if (JSON.stringify(gotTables[t].headers) !== JSON.stringify(want.tables[t].headers)) {
+          if (JSON.stringify(gotTables[t].headers) !== JSON.stringify(wantTables[t].headers)) {
             problems.push('table headers ' + JSON.stringify(gotTables[t].headers));
           }
-          if (JSON.stringify(gotTables[t].rows) !== JSON.stringify(want.tables[t].rows)) {
-            problems.push('rows differ in "' + want.tables[t].title + '"');
+          if (JSON.stringify(gotTables[t].rows) !== JSON.stringify(wantTables[t].rows)) {
+            problems.push('rows differ in "' + wantTables[t].title + '"');
           }
+          checkColours(gotTables[t], wantTables[t]);
         }
       }
     }

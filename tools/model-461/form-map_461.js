@@ -87,7 +87,7 @@ module.exports = {
     check('no pipe-size field (not on this tool)', doc.getElementById('usg-pipesize') === null);
 
     check('no +/- steppers', doc.querySelectorAll('.usg-step').length === 0);
-    check('8 info tooltips', doc.querySelectorAll('.usg-help').length === 8,
+    check('no info tooltips (their text is in the Details)', doc.querySelectorAll('.usg-help').length === 0,
       doc.querySelectorAll('.usg-help').length);
   }
 };

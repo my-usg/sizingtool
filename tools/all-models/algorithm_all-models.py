@@ -4093,39 +4093,39 @@ def allmodels_selector(inlet, outlet, opp):
     match461, apply461, warning461 = run_regulator_selection461(inlet, outlet, flow_rate, min_flow, opp, vp_preference)
 
     # Determine if 243-EXT was used - don't want to select this
-        external243 = False
-        if apply243 and match243['model'] == '243-12-1 with External Control Line':
-                external243 = True
-    
-        # Determine the right model to use
-        if apply143:
-            model_selection = "143"
-        elif apply046 and apply243:
-            if outlet_input <= 10 and external243 == False:
-                model_selection = "243"
-            else:
-                model_selection = "046"
-        elif apply243 and external243 == False:
+    external243 = False
+    if apply243 and match243['model'] == '243-12-1 with External Control Line':
+            external243 = True
+
+    # Determine the right model to use
+    if apply143:
+        model_selection = "143"
+    elif apply046 and apply243:
+        if outlet_input <= 10 and external243 == False:
             model_selection = "243"
-        elif apply046:
-            model_selection = "046"
-        elif apply121 and apply461:
-            if combust_pref:
-                if apply121:
-                    model_selection = "121"
-                else:
-                    model_selection = "461"
-            else:
-                if apply461:
-                    model_selection = "461"
-                else:
-                    model_selection = "121"
-        elif apply461:
-            model_selection = "461"
-        elif apply121:
-            model_selection = "121"
         else:
-            model_selection = None
+            model_selection = "046"
+    elif apply243 and external243 == False:
+        model_selection = "243"
+    elif apply046:
+        model_selection = "046"
+    elif apply121 and apply461:
+        if combust_pref:
+            if apply121:
+                model_selection = "121"
+            else:
+                model_selection = "461"
+        else:
+            if apply461:
+                model_selection = "461"
+            else:
+                model_selection = "121"
+    elif apply461:
+        model_selection = "461"
+    elif apply121:
+        model_selection = "121"
+    else:
+        model_selection = None
 
     # Determine the match and warning to return
     if model_selection == "143":

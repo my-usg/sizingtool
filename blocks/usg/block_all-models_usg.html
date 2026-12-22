@@ -45,7 +45,7 @@
         <option>psi</option><option>in wc</option><option>oz</option><option>bar</option><option>kPa</option>
       </select>
       <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Enter the pressure the regulator will be set to. If using a monitor for overpressure protection, enter the worker regulator setpoint here.</p></details>
-      <label class="usg-label" for="usg-maop">Max Allowable Inlet Pressure: <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Not required: default 0.  Regulator sized based on inlet pressure, however program will ensure configuration can handle this max inlet pressure.">i</span></label>
+      <label class="usg-label" for="usg-maop">Max Allowable Inlet Pressure:</label>
       <div class="usg-numwrap"><input type="number" id="usg-maop" min="0" max="1000" step="any" value="0"></div>
       <select id="usg-maop-units">
         <option>psi</option><option>bar</option><option>kPa</option>
@@ -57,7 +57,7 @@
     <div class="usg-pf-side usg-pf-load">
       <label class="usg-label" id="usg-label-flow" for="usg-flow">Max Gas Load/Flow Rate:</label>
       <div class="usg-numwrap"><input type="number" id="usg-flow" min="0" max="10000000000" step="1" value="0"></div>
-      <label class="usg-label" for="usg-minflow">Min Gas Load/Flow Rate: <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Not required: default 0 (enter 0 to use max flow)">i</span></label>
+      <label class="usg-label" for="usg-minflow">Min Gas Load/Flow Rate:</label>
       <div class="usg-numwrap"><input type="number" id="usg-minflow" min="0" max="10000000000" step="1" value="0"></div>
       <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is only used for Model 441, 461, 121 and 122 regulators. These regulators are sized for a 20:1 turndown without a V-Port and 40:1 with a V-Port.</p><p class="usg-note"><b>Note:</b> If 0 is entered, this will default to the max gas load/flow rate.</p></details>
       <label class="usg-label" for="usg-flow-units">Gas Load/Flow Rate Units:</label>
@@ -127,7 +127,7 @@
       <p class="usg-group-label"><strong>Load Type</strong></p>
 
       <div class="usg-widget">
-        <label class="usg-label">Feeding a generator or high-efficiency boiler? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Program will select a regulator that has capacity for double the load feeding high-efficiency equipment">i</span></label>
+        <label class="usg-label">Feeding a generator or high-efficiency boiler?</label>
         <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will size for double the load of the generator or boiler.</p><p class="usg-note">If no, the program will size for 125% of the entered gas load/flow rate.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-higheff" value="No" checked><span>No</span></label>
@@ -136,7 +136,7 @@
       </div>
 
       <div class="usg-widget" id="usg-pload-block" style="display:none">
-        <label class="usg-label">% of total load feeding high-efficiency appliances <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Program will select a regulator that has capacity for double the load feeding high-efficiency equipment">i</span></label>
+        <label class="usg-label">% of total load feeding high-efficiency appliances</label>
         <div class="usg-sliderwrap">
           <input type="range" id="usg-pload" min="0" max="100" step="1" value="100">
           <span class="usg-slider-val" id="usg-pload-val">100</span>
@@ -169,7 +169,7 @@
         <div class="usg-adv-body">
 
       <div class="usg-widget">
-        <label class="usg-label">Standard or V-Port orifice preferred if applicable? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="The V-Port allows for increased turndown and helps reduce outlet pressure pulsation. If the preferred orifice cannot be sized the tool falls back to the other.">i</span></label>
+        <label class="usg-label">Standard or V-Port orifice preferred if applicable?</label>
         <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">The V-Port allows for increased turndown and helps reduce outlet pressure pulsation. If the preferred orifice cannot be sized the tool falls back to the other.</p><p class="usg-note"><b>Note:</b> Only applicable to Model 441, 461 and 121 regulators.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-vp" value="Standard" checked><span>Standard</span></label>
@@ -178,7 +178,7 @@
       </div>
 
       <div class="usg-widget">
-        <label class="usg-label">Prioritize choosing 441/461 model or 121/122 model? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="If Model 121/122 is selected, the program will attempt to select a Model 121 or 122 regulator before a Model 461 or 441 regulator.">i</span></label>
+        <label class="usg-label">Prioritize choosing 441/461 model or 121/122 model?</label>
         <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If Model 121/122 is selected, the program will attempt to select a Model 121 or 122 regulator before a Model 461 or 441 regulator.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-combust" value="441/461" checked><span>Model 441/461</span></label>
@@ -195,7 +195,7 @@
         </div>
 
       <div class="usg-widget">
-        <label class="usg-label">Override percentage regulator is oversized by? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Default is set to 25% or 100% for high-efficiency appliances">i</span></label>
+        <label class="usg-label">Override percentage regulator is oversized by?</label>
         <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Default is set to 25% unless a high-efficiency boiler or generator is used.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-override" value="No" checked><span>No</span></label>
@@ -204,7 +204,8 @@
       </div>
 
       <div class="usg-widget" id="usg-oversize-block" style="display:none">
-        <label class="usg-label">Oversize regulator by: <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Recommended to oversize regulator by 20-30%">i</span></label>
+        <label class="usg-label">Oversize regulator by:</label>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Recommended to oversize the regulator by 20-30%.</p></details>
         <div class="usg-sliderwrap">
           <input type="range" id="usg-oversize" min="0" max="100" step="1" value="25">
           <span class="usg-slider-val" id="usg-oversize-val">25</span>
@@ -315,29 +316,6 @@
 }
 #usg-sizing-tool .usg-req { color: rgb(255, 43, 43) !important; }
 #usg-sizing-tool .usg-req::after { content: " \2757"; }
-#usg-sizing-tool .usg-help {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 17px; height: 17px; border-radius: 50%;
-  border: 1px solid rgba(49, 51, 63, 0.45); color: rgba(49, 51, 63, 0.65);
-  font-size: 11px !important; font-weight: 700; font-style: normal;
-  font-family: Georgia, "Times New Roman", serif;
-  cursor: pointer; vertical-align: middle; margin-left: 4px;
-  user-select: none; -webkit-tap-highlight-color: transparent;
-}
-#usg-sizing-tool .usg-help:hover,
-#usg-sizing-tool .usg-help:focus,
-#usg-sizing-tool .usg-help.usg-tip-on {
-  border-color: rgb(255, 75, 75); color: rgb(255, 75, 75);
-  outline: none;
-}
-#usg-sizing-tool .usg-tipbox {
-  display: none; position: absolute; z-index: 99999;
-  background: rgb(38, 39, 48); color: #fff !important;
-  border-radius: 8px; padding: 10px 14px;
-  font-size: 14px !important; line-height: 1.5; font-weight: 400;
-  max-width: 320px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-}
-#usg-sizing-tool .usg-tipbox.usg-show { display: block; }
 #usg-sizing-tool .usg-numwrap { display: flex; align-items: stretch; }
 #usg-sizing-tool input[type="number"] {
   flex: 1 1 auto; width: 100%; height: 44px;
@@ -966,33 +944,6 @@ function printFallback() {
   w.print();
 }
 
-// ---- info tooltips (hover on desktop, tap on mobile, keyboard accessible) ----
-var tipBox = document.createElement('div');
-tipBox.className = 'usg-tipbox';
-tipBox.setAttribute('role', 'tooltip');
-$root.appendChild(tipBox);
-var tipPinnedTo = null;
-var tipShownFor = null;
-
-function showTip(icon) {
-  tipBox.textContent = icon.getAttribute('data-tip') || '';
-  tipBox.classList.add('usg-show');
-  tipShownFor = icon;
-  var rootRect = $root.getBoundingClientRect();
-  var iconRect = icon.getBoundingClientRect();
-  var left = iconRect.left - rootRect.left + iconRect.width / 2 - tipBox.offsetWidth / 2;
-  left = Math.max(8, Math.min(left, $root.clientWidth - tipBox.offsetWidth - 8));
-  tipBox.style.left = left + 'px';
-  tipBox.style.top = (iconRect.bottom - rootRect.top + 8) + 'px';
-  icon.classList.add('usg-tip-on');
-}
-function hideTip() {
-  tipBox.classList.remove('usg-show');
-  if (tipShownFor) tipShownFor.classList.remove('usg-tip-on');
-  tipShownFor = null;
-  tipPinnedTo = null;
-}
-
 // ---- wire up events ----
 (function init() {
   var inputs = $root.querySelectorAll('input, select');
@@ -1000,27 +951,6 @@ function hideTip() {
     inputs[i].addEventListener('change', function () { clampInput(this); refreshConditionals(); });
     inputs[i].addEventListener('input', function () { refreshConditionals(); });
   }
-  var helps = $root.querySelectorAll('.usg-help');
-  for (var h = 0; h < helps.length; h++) {
-    (function (icon) {
-      icon.addEventListener('mouseenter', function () { if (!tipPinnedTo) showTip(icon); });
-      icon.addEventListener('mouseleave', function () { if (!tipPinnedTo) hideTip(); });
-      icon.addEventListener('focus', function () { if (!tipPinnedTo) showTip(icon); });
-      icon.addEventListener('blur', function () { if (!tipPinnedTo) hideTip(); });
-      icon.addEventListener('click', function (ev) {
-        ev.preventDefault(); ev.stopPropagation();
-        if (tipPinnedTo === icon) { hideTip(); return; }
-        hideTip(); tipPinnedTo = icon; showTip(icon);
-      });
-      icon.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); icon.click(); }
-        else if (ev.key === 'Escape') { hideTip(); }
-      });
-    })(helps[h]);
-  }
-  document.addEventListener('click', function () { if (tipPinnedTo) hideTip(); });
-  window.addEventListener('scroll', function () { if (tipShownFor && !tipPinnedTo) hideTip(); }, true);
-  window.addEventListener('resize', function () { hideTip(); });
   $('run-btn').addEventListener('click', runSizing);
   refreshConditionals();
 })();
