@@ -604,9 +604,9 @@ def gen_match046(result, opp):
 
     #seat logic
     diff = inlet_input - outlet_input
-    seat = 'Poly-Tan'
+    seat = 'Poly-U Tan'
     if maop < 600 and diff < 400:
-        seat = 'Poly-Tan'
+        seat = 'Poly-U Tan'
 
     # monset is the monitor setpoint, will be 0 unless we are sizing for a monitor regulator
     monset = 0

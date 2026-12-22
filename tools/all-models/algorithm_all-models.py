@@ -2079,9 +2079,9 @@ def gen_match046(result, opp):
 
     #seat logic
     diff = inlet_input - outlet_input
-    seat = 'Poly-Tan'
+    seat = 'Poly-U Tan'
     if maop < 600 and diff < 400:
-        seat = 'Poly-Tan'
+        seat = 'Poly-U Tan'
 
     # monset is the monitor setpoint, will be 0 unless we are sizing for a monitor regulator
     monset = 0
@@ -3818,11 +3818,11 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
     dp = inlet_p - outlet_p
     if maop < 575 and dp < 250:
         if primary["orifice"] == '11/16" single' or primary["orifice"] == '1" single':
-            seat = "Poly-Tan"
+            seat = "Poly-U Red"
         else:
-            seat = "BUNA"
+            seat = "Buna-N"
     else:
-        seat = "Poly-Tan"
+        seat = "Poly-U Tan"
 
     # Max Capacity
     max_capacity = primary["qmax"]
@@ -3995,7 +3995,9 @@ def hsc_pnc461(match):
     diap = 'EXTCON' if diap == None else diap
     orifice = orifice_map.get(match['orifice'])
     seat = match['seat']
-    seat = 'PT' if seat == "Poly-Tan" else seat
+    seat = 'PT' if seat == "Poly-U Tan" else seat
+    seat = 'PR' if seat == "Poly-U Red" else seat
+    seat = 'BUNA' if seat == "Buna-N" else seat
     spring = spring_map.get(match['color'])
     mon_spring = spring_map.get(match['mon_color'])
     opp = match['opp']
