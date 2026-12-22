@@ -45,7 +45,7 @@ def model_461_single(inlet_p, outlet_p):
             return "461-X57"
         else:
             return "N/A"
-    elif inlet_p <= 1000 and maop <= 1000:
+    elif inlet_p <= 700 and maop <= 700:
         if outlet_p < 3:
             return "N/A"
         elif outlet_p <= 75:
@@ -53,6 +53,11 @@ def model_461_single(inlet_p, outlet_p):
         elif outlet_p <= 100:
             return "461-57S or 461-X57"
         elif outlet_p <= 250:
+            return "461-X57"
+        else:
+            return "N/A"
+    elif inlet_p <= 850 and maop <= 850:
+        if outlet_p >= 75 and outlet_p <= 250:
             return "461-X57"
         else:
             return "N/A"
@@ -74,7 +79,7 @@ def model_461_double(inlet_p, outlet_p):
             return "461-X57"
         else:
             return "N/A"
-    elif inlet_p <= 1000 and maop <= 1000:
+    elif inlet_p <= 700 and maop <= 700:
         if outlet_p < 3:
             return "N/A"
         elif outlet_p <= 75:
@@ -82,6 +87,11 @@ def model_461_double(inlet_p, outlet_p):
         elif outlet_p <= 100:
             return "461-57S or 461-X57"
         elif outlet_p <= 250:
+            return "461-X57"
+        else:
+            return "N/A"
+    elif inlet_p <= 850 and maop <= 850:
+        if outlet_p >= 75 and outlet_p <= 250:
             return "461-X57"
         else:
             return "N/A"
@@ -119,10 +129,10 @@ def model_441_2(inlet_p, outlet_p, max_pressure=None, tier2_max=None):
         else:
             return "N/A"
     elif tier2_max and inlet_p <= tier2_max and maop <= tier2_max:
-        if outlet_p < 3:
+        if outlet_p < 75:
             return "N/A"
-        elif outlet_p <= 100:
-            return "441-57S"
+        elif outlet_p <= 250:
+            return "441-X57"
         else:
             return "N/A"
     else:
@@ -143,7 +153,8 @@ def model_441_3(inlet_p, outlet_p, max_pressure=None, tier2_max=None):
             return "441-X57"
         else:
             return "N/A"
-    elif max_pressure and inlet_p <= max_pressure and maop <= max_pressure:
+    # 57S and X57
+    elif max_pressure and inlet_p <= max_pressure and maop <= max_pressure and inlet_p <= tier2_max and maop <= tier2_max:
         if outlet_p < 3:
             return "N/A"
         elif outlet_p <= 75:
@@ -154,11 +165,20 @@ def model_441_3(inlet_p, outlet_p, max_pressure=None, tier2_max=None):
             return "441-X57"
         else:
             return "N/A"
-    elif tier2_max and inlet_p <= tier2_max and maop <= tier2_max:
+    # 57S only
+    elif max_pressure and inlet_p <= max_pressure and maop <= max_pressure:
         if outlet_p < 3:
             return "N/A"
         elif outlet_p <= 100:
             return "441-57S"
+        else:
+            return "N/A"
+    # X57 only
+    elif tier2_max and inlet_p <= tier2_max and maop <= tier2_max:
+        if outlet_p < 75:
+            return "N/A"
+        elif outlet_p <= 250:
+            return "441-X57"
         else:
             return "N/A"
     else:
@@ -178,7 +198,7 @@ def model_441_4(inlet_p, outlet_p, max_pressure):
     elif inlet_p <= max_pressure and maop <= max_pressure:
         if outlet_p < 3:
             return "N/A"
-        elif outlet_p <= 100 and inlet_p < 720:
+        elif outlet_p <= 100:
             return "441-57S"
         else:
             return "N/A"
@@ -488,12 +508,12 @@ def build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp):
         ('2"',  '11/16" double',  1000,   model_461_double(inlet_p, outlet_p)),
         ('2"',  '1" single',      1300,   model_461_single(inlet_p, outlet_p)),
         ('2"',  '1" double',      2000,   model_461_double(inlet_p, outlet_p)),
-        ('2"',  '1-1/2"',         4270,   model_441_2(inlet_p, outlet_p, max_pressure=1000)),
-        ('2"',  '1-3/4"',         5450,   model_441_2(inlet_p, outlet_p, max_pressure=575, tier2_max=1000)),
-        ('3"',  '1-1/2"',         4270,   model_441_3(inlet_p, outlet_p, max_pressure=1000)),
-        ('3"',  '1-3/4"',         6630,   model_441_3(inlet_p, outlet_p, max_pressure=575, tier2_max=1000)),
-        ('3"',  '2-1/8"',         8880,   model_441_3(inlet_p, outlet_p, max_pressure=400, tier2_max=500)),
-        ('4"',  '1-3/4"',         5420,   model_441_4(inlet_p, outlet_p, max_pressure=1000)),
+        ('2"',  '1-1/2"',         4270,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
+        ('2"',  '1-3/4"',         5450,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
+        ('3"',  '1-1/2"',         4270,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
+        ('3"',  '1-3/4"',         6630,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=575)),
+        ('3"',  '2-1/8"',         8880,   model_441_3(inlet_p, outlet_p, max_pressure=500, tier2_max=400)),
+        ('4"',  '1-3/4"',         5420,   model_441_4(inlet_p, outlet_p, max_pressure=700)),
         ('4"',  '2-1/8"',         8880,   model_441_4(inlet_p, outlet_p, max_pressure=500)),
         ('4"',  '3"',            17740,   model_441_4(inlet_p, outlet_p, max_pressure=300)),
         ('6"',  '2-1/8"',         8880,   model_441_6(inlet_p, outlet_p, max_pressure=500)),
@@ -529,12 +549,12 @@ def build_vport_table(inlet_p, outlet_p, max_flow, min_flow, opp):
         # (body,   orifice,         K,      model_fn)
         ('2"',  '1" single',      975,   model_461_single(inlet_p, outlet_p)),
         ('2"',  '1" double',      1500,   model_461_double(inlet_p, outlet_p)),
-        ('2"',  '1-1/2"',         4160,   model_441_2(inlet_p, outlet_p, max_pressure=1000)),
-        ('2"',  '1-3/4"',         5260,   model_441_2(inlet_p, outlet_p, max_pressure=575, tier2_max=1000)),
-        ('3"',  '1-1/2"',         4160,   model_441_3(inlet_p, outlet_p, max_pressure=1000)),
-        ('3"',  '1-3/4"',         6390,   model_441_3(inlet_p, outlet_p, max_pressure=575, tier2_max=1000)),
-        ('3"',  '2-1/8"',         8440,   model_441_3(inlet_p, outlet_p, max_pressure=400, tier2_max=500)),
-        ('4"',  '1-3/4"',         5260,   model_441_4(inlet_p, outlet_p, max_pressure=1000)),
+        ('2"',  '1-1/2"',         4160,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
+        ('2"',  '1-3/4"',         5260,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
+        ('3"',  '1-1/2"',         4160,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
+        ('3"',  '1-3/4"',         6390,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=575)),
+        ('3"',  '2-1/8"',         8440,   model_441_3(inlet_p, outlet_p, max_pressure=500, tier2_max=400)),
+        ('4"',  '1-3/4"',         5260,   model_441_4(inlet_p, outlet_p, max_pressure=700)),
         ('4"',  '2-1/8"',         8440,   model_441_4(inlet_p, outlet_p, max_pressure=500)),
         ('4"',  '3"',            13850,   model_441_4(inlet_p, outlet_p, max_pressure=300)),
         ('6"',  '2-1/8"',         8440,   model_441_6(inlet_p, outlet_p, max_pressure=500)),
