@@ -143,8 +143,12 @@ function driver(dom) {
           return b ? { checked: b.checked } : null;
         })(),
         tables: Array.from(out.querySelectorAll('.usg-dfwrap')).map(w => ({
+          // A capacity table has a title above it, except the 143/496's combined
+          // table, which has none and is known by its class ('' here, so it still
+          // counts as a capacity table rather than the adjustments table).
           title: w.previousElementSibling && w.previousElementSibling.classList.contains('usg-df-title')
-            ? w.previousElementSibling.textContent.trim() : null,
+            ? w.previousElementSibling.textContent.trim()
+            : (w.querySelector('table.usg-df-bodies') ? '' : null),
           headers: Array.from(w.querySelectorAll('thead th')).map(t => t.textContent.trim()),
           rows: Array.from(w.querySelectorAll('tbody tr'))
             .map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim())),
@@ -627,7 +631,7 @@ async function testTool(slug) {
     if (want.tables && COMBINED.has(slug) && want.tables.length) {
       const views = want.tables.map(shown);
       const gotTables = got.tables.filter(t => t.title !== null);
-      const comb = { title: views[0].title.replace(/,.*$/, ''), headers: ['Body Size'].concat(views[0].headers),
+      const comb = { title: '', headers: ['Body Size'].concat(views[0].headers),
         rows: [], rowWill: [], spans: [], starts: [] };
       views.forEach((v, vi) => v.rows.forEach((r, ri) => {
         const body = v.title.replace(/^.*,\s*/, '').replace(/ Body$/, '');
@@ -688,7 +692,7 @@ async function testTool(slug) {
     const iCart = html.indexOf('usg-btn-cart');
     const iPdf = html.indexOf('id="usg-pdf-btn"');
     const iAdj = html.indexOf('Sizing Adjustments');
-    const iTables = html.indexOf('Regulator Sizing Table');
+    const iTables = Math.max(html.indexOf('Regulator Sizing Table'), html.indexOf('>Sizing Tables<'));
     if (iPdf !== -1) {
       if (iCart !== -1 && iPdf < iCart) problems.push('PDF summary appears above Add to Cart');
       if (iAdj !== -1 && iPdf > iAdj) problems.push('PDF summary appears below Sizing Adjustments');

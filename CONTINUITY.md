@@ -1039,12 +1039,26 @@ Details that were deliberate and are easy to undo by accident:
   441/461 row whose Applicable Models is N/A shows N/A for Qmax and Qmin. The
   algorithms and fixtures still carry the old form; the browser test applies the
   same rules (written separately) before comparing, and checks every row's
-  colour and pill. Tables are on the page only, not in the PDF.
+  colour and pill.
+* **Sizing tables in the PDF** (143, 496 and 441/461 only, since 22 December
+  2026). They start on a new page after Sizing Adjustments/Details (page 2
+  unless the summary itself runs over), under "Sizing Tables", drawn as the
+  page shows them: green and red rows, Yes/No pills, and on the 143 and 496 the
+  Body Size column with a solid line between body sizes. The 441/461 keeps its
+  Standard / V-Port tables, titled, with its caption when there is one. The
+  header row repeats on every page a table runs onto, and so does the body size.
+  `pdfTables()` shapes the data (from `lastRun.tables` / `lastRun.sections`,
+  through `tableView()`), the jsPDF code draws it, and `pdfTablesHtml()` gives
+  the print fallback the same tables on a new printed page. jsPDF cannot run
+  under jsdom, so the browser test does not see this: after changing it,
+  download a real PDF (headless Chromium with jsPDF from npm works).
 * **The 143 and 496 show one sizing table**, not one per body (22 December
   2026): a Body Size column on the left, its cell merged down each body's rows
   (`rowspan`) and kept in plain text colour, and a solid line
   (`usg-group-start`) where the body changes. The heading reads "Regulator
-  Sizing Table" and the table is titled "Model 143" / "Model 496".
+  Sizing Table" and the table is titled "Model 143" / "Model 496". (Since
+  changed: the heading reads **"Sizing Tables"** and the combined table has no
+  title above it; the browser test finds it by its `usg-df-bodies` class.)
   `renderBodyTable()` builds it from the algorithm's per-body tables (the body
   comes from each title, "Model 143, 3/4\" Body"); if the per-body tables ever
   stop sharing headers it falls back to separate tables. The browser test
