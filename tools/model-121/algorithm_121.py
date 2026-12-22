@@ -708,6 +708,42 @@ def body_size_min121(ip, op, reg):
     return None
 
 
+# Capacity Function
+# ------------------------------------------------------------------------------------------------------
+
+def failopen_121(reg, inlet_p, outlet_p, opp):
+    P1 = inlet_p + Patm
+    P2 = outlet_p + Patm
+    ratio = P1 / P2
+
+    K = 0
+    body = body_type121(reg)
+    if body == '3/4" or 1"':
+        K = 1400
+    elif body == '1-1/4"':
+        K = 1750
+    elif body == '1-1/2"':
+        K = 2750
+    elif body == '2"':
+        K = 4750
+    elif body == '2-1/2"':
+        K = 5250
+    elif body == '3"':
+        K = 11000
+
+    if ratio < 1.894:
+        q = K * (P2 * (P1 - P2))**0.5
+    else:
+        q = K * P1 / 2
+
+    if opp == "Monitor":
+        q *= 0.7
+
+    q *= gastypemult
+
+    return q
+
+
 # Regulator Match Functions
 # ------------------------------------------------------------------------------------------------------
 
