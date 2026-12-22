@@ -8,8 +8,8 @@
  *
  * tool:      model-121
  * version:   1.1.0
- * algorithm: sha256:55b64a20f10c
- * sources:   sha256:c99d6bb268bd
+ * algorithm: sha256:7d2f5095fb5d
+ * sources:   sha256:a107ae205bb2
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel121(input)  -> result object
@@ -567,20 +567,24 @@ function failopen_121(reg, inlet_p, outlet_p, opp) {
   if ($truthy(($eq(body, "3/4\" or 1\"")))) {
     K = 1400;
   } else {
-    if ($truthy(($eq(body, "1-1/4\"")))) {
-      K = 1750;
+    if ($truthy(($eq(body, "1\"")))) {
+      K = 1400;
     } else {
-      if ($truthy(($eq(body, "1-1/2\"")))) {
-        K = 2750;
+      if ($truthy(($eq(body, "1-1/4\"")))) {
+        K = 1750;
       } else {
-        if ($truthy(($eq(body, "2\"")))) {
-          K = 4750;
+        if ($truthy(($eq(body, "1-1/2\"")))) {
+          K = 2750;
         } else {
-          if ($truthy(($eq(body, "2-1/2\"")))) {
-            K = 5250;
+          if ($truthy(($eq(body, "2\"")))) {
+            K = 4750;
           } else {
-            if ($truthy(($eq(body, "3\"")))) {
-              K = 11000;
+            if ($truthy(($eq(body, "2-1/2\"")))) {
+              K = 5250;
+            } else {
+              if ($truthy(($eq(body, "3\"")))) {
+                K = 11000;
+              }
             }
           }
         }
@@ -1155,6 +1159,16 @@ function sizeTool(rawInput) {
       out.capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
     }
 
+    // Fail-open capacity, for sizing a relief valve: what the regulator passes
+    // if it fails wide open. failopen_121() sets it on every selection; it
+    // would be 0 - and so null here - only for a body size with no coefficient.
+    var fo = mget('failopen');
+    out.failopen = null;
+    if ($truthy(fo)) {
+      var foNum = parseFloat(fo);
+      out.failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+    }
+
     // ---- outlet pipe sizing note ----
     out.pipe_note = null;
     var modelName = String(mget('model') === null || mget('model') === undefined ? '' : mget('model'));
@@ -1357,7 +1371,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-121'] = {
     version: '1.1.0',
-    algorithm: 'sha256:55b64a20f10c',
-    sources: 'sha256:c99d6bb268bd'
+    algorithm: 'sha256:7d2f5095fb5d',
+    sources: 'sha256:a107ae205bb2'
   };
 })(typeof window !== 'undefined' ? window : this);
