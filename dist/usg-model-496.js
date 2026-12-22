@@ -8,8 +8,8 @@
  *
  * tool:      model-496
  * version:   1.1.0
- * algorithm: sha256:7c928a71915e
- * sources:   sha256:131749cb3e0d
+ * algorithm: sha256:a7378f72fa29
+ * sources:   sha256:378df8c94259
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel496(input)  -> result object
@@ -1000,7 +1000,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-496'] = {
     version: '1.1.0',
-    algorithm: 'sha256:7c928a71915e',
-    sources: 'sha256:131749cb3e0d'
+    algorithm: 'sha256:a7378f72fa29',
+    sources: 'sha256:378df8c94259'
   };
 })(typeof window !== 'undefined' ? window : this);

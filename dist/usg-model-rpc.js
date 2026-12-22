@@ -8,8 +8,8 @@
  *
  * tool:      model-rpc
  * version:   1.1.0
- * algorithm: sha256:39b683dba78c
- * sources:   sha256:77688efc88dc
+ * algorithm: sha256:083d412342a6
+ * sources:   sha256:9a531b86925c
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModelRPC(input)  -> result object
@@ -1037,7 +1037,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-rpc'] = {
     version: '1.1.0',
-    algorithm: 'sha256:39b683dba78c',
-    sources: 'sha256:77688efc88dc'
+    algorithm: 'sha256:083d412342a6',
+    sources: 'sha256:9a531b86925c'
   };
 })(typeof window !== 'undefined' ? window : this);

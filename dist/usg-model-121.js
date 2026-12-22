@@ -8,8 +8,8 @@
  *
  * tool:      model-121
  * version:   1.1.0
- * algorithm: sha256:7d2f5095fb5d
- * sources:   sha256:a107ae205bb2
+ * algorithm: sha256:5051cfb892df
+ * sources:   sha256:f7b579b200cb
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel121(input)  -> result object
@@ -1371,7 +1371,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-121'] = {
     version: '1.1.0',
-    algorithm: 'sha256:7d2f5095fb5d',
-    sources: 'sha256:a107ae205bb2'
+    algorithm: 'sha256:5051cfb892df',
+    sources: 'sha256:f7b579b200cb'
   };
 })(typeof window !== 'undefined' ? window : this);
