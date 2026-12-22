@@ -8,8 +8,8 @@
  *
  * tool:      model-121
  * version:   1.1.0
- * algorithm: sha256:4396356f4cf7
- * sources:   sha256:16814c5046b3
+ * algorithm: sha256:55b64a20f10c
+ * sources:   sha256:c99d6bb268bd
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel121(input)  -> result object
@@ -641,7 +641,7 @@ function gen_match121(result121, result122, vp, opp) {
             if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
               mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
               if ($truthy((($truthy(($t34 = ($eq(opp, "None"))))) ? $t34 : ((($truthy(($t33 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t33))))) {
-                match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+                match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                 return match;
               }
             }
@@ -656,7 +656,7 @@ function gen_match121(result121, result122, vp, opp) {
           if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
             mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
             if ($truthy((($truthy(($t36 = ($eq(opp, "None"))))) ? $t36 : ((($truthy(($t35 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t35))))) {
-              match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+              match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", "V-Port"], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
               return match;
             }
           }
@@ -680,7 +680,7 @@ function gen_match121(result121, result122, vp, opp) {
             if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
               mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
               if ($truthy((($truthy(($t42 = ($eq(opp, "None"))))) ? $t42 : ((($truthy(($t41 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t41))))) {
-                match = new Map([["reg", reg], ["model", $get(model_labels_121122, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+                match = new Map([["reg", reg], ["model", $get(model_labels_121122, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                 return match;
               }
             }
@@ -697,7 +697,7 @@ function gen_match121(result121, result122, vp, opp) {
               if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
                 mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
                 if ($truthy((($truthy(($t44 = ($eq(opp, "None"))))) ? $t44 : ((($truthy(($t43 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t43))))) {
-                  match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+                  match = new Map([["reg", reg], ["model", $get(model_labels_121, prefix)], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                   return match;
                 }
               }
@@ -712,7 +712,7 @@ function gen_match121(result121, result122, vp, opp) {
             if ($truthy(($eq(will_work_vp(cap, reg, vp), "Yes")))) {
               mon_color = ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_121_122(monset, reg), "color")) : (null));
               if ($truthy((($truthy(($t46 = ($eq(opp, "None"))))) ? $t46 : ((($truthy(($t45 = ($eq(opp, "Monitor"))))) ? (((!$eq(mon_color, null)))) : $t45))))) {
-                match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")]]);
+                match = new Map([["reg", reg], ["model", "121-8-HP"], ["diap", null], ["body", body_type121(reg)], ["orifice", null], ["seat", null], ["color", $get(spring_121_122(outlet_input, reg), "color")], ["range", $get(spring_121_122(outlet_input, reg), "range")], ["capacity", cap], ["opp", opp], ["mon_color", mon_color], ["mon_range", $get(spring_121_122(monset, reg), "range")], ["failopen", failopen_121(reg, inlet_input, outlet_input, opp)]]);
                 return match;
               }
             }
@@ -1357,7 +1357,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-121'] = {
     version: '1.1.0',
-    algorithm: 'sha256:4396356f4cf7',
-    sources: 'sha256:16814c5046b3'
+    algorithm: 'sha256:55b64a20f10c',
+    sources: 'sha256:c99d6bb268bd'
   };
 })(typeof window !== 'undefined' ? window : this);
