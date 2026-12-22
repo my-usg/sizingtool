@@ -9,7 +9,7 @@
  * tool:      model-243
  * version:   1.1.0
  * algorithm: sha256:3ef3438e7b99
- * sources:   sha256:66ee6286408b
+ * sources:   sha256:b7b85b25833a
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel243(input)  -> result object
@@ -1200,6 +1200,16 @@ function sizeTool(rawInput) {
       out.capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
     }
 
+    // Fail-open capacity, for sizing a relief valve: what the regulator passes
+    // if it fails wide open, from failopen_243() (the 461 reports its max
+    // capacity). Skipped when missing, 0 or "N/A".
+    var fo = mget('failopen');
+    out.failopen = null;
+    if ($truthy(fo) && fo !== "N/A") {
+      var foNum = parseFloat(fo);
+      out.failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+    }
+
     // hsc_pnc* now return a dict: worker, an optional monitor, and an optional
     // control line kit with its quantity. Transpiled Python dicts are JS Maps.
     var pn = hsc_pnc243(match);
@@ -1376,6 +1386,6 @@ function sizeTool(rawInput) {
   ns.versions['model-243'] = {
     version: '1.1.0',
     algorithm: 'sha256:3ef3438e7b99',
-    sources: 'sha256:66ee6286408b'
+    sources: 'sha256:b7b85b25833a'
   };
 })(typeof window !== 'undefined' ? window : this);

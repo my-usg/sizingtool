@@ -9,7 +9,7 @@
  * tool:      model-496
  * version:   1.1.0
  * algorithm: sha256:7c928a71915e
- * sources:   sha256:abd1a85a8ad6
+ * sources:   sha256:131749cb3e0d
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel496(input)  -> result object
@@ -827,6 +827,16 @@ function sizeTool(rawInput) {
       out.capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
     }
 
+    // Fail-open capacity, for sizing a relief valve: what the regulator passes
+    // if it fails wide open, from failopen_496() (the 461 reports its max
+    // capacity). Skipped when missing, 0 or "N/A".
+    var fo = mget('failopen');
+    out.failopen = null;
+    if ($truthy(fo) && fo !== "N/A") {
+      var foNum = parseFloat(fo);
+      out.failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+    }
+
     // hsc_pnc* now return a dict: worker, an optional monitor, and an optional
     // control line kit with its quantity. Transpiled Python dicts are JS Maps.
     var pn = hsc_pnc496(match);
@@ -991,6 +1001,6 @@ function sizeTool(rawInput) {
   ns.versions['model-496'] = {
     version: '1.1.0',
     algorithm: 'sha256:7c928a71915e',
-    sources: 'sha256:abd1a85a8ad6'
+    sources: 'sha256:131749cb3e0d'
   };
 })(typeof window !== 'undefined' ? window : this);

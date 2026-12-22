@@ -31,6 +31,7 @@
     }
    ],
    "capacity": "7,500",
+   "failopen": "21,670",
    "part_numbers": [
     "R.243-8-1.1-1/4SCD.INT.18.STD.12.ALU"
    ],
@@ -404,6 +405,7 @@
     }
    ],
    "capacity": "12,000",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -777,6 +779,7 @@
     }
    ],
    "capacity": "12,250",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.14.ALU"
    ],
@@ -995,6 +998,7 @@
     }
    ],
    "capacity": "14,667",
+   "failopen": "19,344",
    "part_numbers": [
     "R.243.HP.1-1/2SCD.8-HP.INT.15.STD.21.ALU"
    ],
@@ -1193,6 +1197,7 @@
     }
    ],
    "capacity": "15,750",
+   "failopen": "24,544",
    "part_numbers": [
     "R.243.HP.2SCD.8-HP.INT.15.STD.15.ALU"
    ],
@@ -1400,6 +1405,7 @@
     }
    ],
    "capacity": "8,400",
+   "failopen": "24,822",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU",
     "R.243-8-1M.1-1/2SCD.EXT.20.STD.13.ALU"
@@ -2968,6 +2974,7 @@
     }
    ],
    "capacity": "12,125",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-2.1-1/2SCD.INT.20.STD.13.ALU"
    ],
@@ -3342,6 +3349,7 @@
     }
    ],
    "capacity": "7,560",
+   "failopen": "22,340",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -3721,6 +3729,7 @@
     }
    ],
    "capacity": "8,485",
+   "failopen": "25,074",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -4104,6 +4113,7 @@
     }
    ],
    "capacity": "10,895",
+   "failopen": "32,400",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -4487,6 +4497,7 @@
     }
    ],
    "capacity": "12,000",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -4862,6 +4873,7 @@
     }
    ],
    "capacity": "12,000",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -5236,6 +5248,7 @@
     }
    ],
    "capacity": "17,700",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-1.2SCD.INT.20.STD.12.ALU"
    ],
@@ -5611,6 +5624,7 @@
     }
    ],
    "capacity": "11,899",
+   "failopen": "35,145",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.13.ALU"
    ],
@@ -5985,6 +5999,7 @@
     }
    ],
    "capacity": "11,847",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -6360,6 +6375,7 @@
     }
    ],
    "capacity": "12,000",
+   "failopen": "35,460",
    "part_numbers": [
     "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
    ],
@@ -7156,6 +7172,7 @@
     }
    ],
    "capacity": "7,500",
+   "failopen": "21,670",
    "part_numbers": [
     "R.243-8-1.1-1/4SCD.INT.18.STD.12.ALU"
    ],

@@ -8,8 +8,8 @@
  *
  * tool:      model-rpc
  * version:   1.1.0
- * algorithm: sha256:edaac10a4d66
- * sources:   sha256:0198e58e9416
+ * algorithm: sha256:39b683dba78c
+ * sources:   sha256:77688efc88dc
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModelRPC(input)  -> result object
@@ -513,7 +513,7 @@ function gen_matchRPC(result, opp) {
           } else {
             body = pipesize_input;
           }
-          match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", body], ["orifice", orifice_typeRPC(reg)], ["seat", null], ["color", $get(spring_RPC(outlet_input), "color")], ["range", $get(spring_RPC(outlet_input), "range")], ["capacity", cap], ["opp", opp], ["mon_color", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "color")) : (null))], ["mon_range", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "range")) : (null))], ["failopen", failopen_143(reg, inlet_input, outlet_input, opp)]]);
+          match = new Map([["reg", reg], ["model", model], ["diap", null], ["body", body], ["orifice", orifice_typeRPC(reg)], ["seat", null], ["color", $get(spring_RPC(outlet_input), "color")], ["range", $get(spring_RPC(outlet_input), "range")], ["capacity", cap], ["opp", opp], ["mon_color", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "color")) : (null))], ["mon_range", ($truthy(($eq(opp, "Monitor"))) ? ($get(spring_RPC(monset), "range")) : (null))], ["failopen", failopen_rpc(reg, inlet_input, outlet_input, opp)]]);
           return match;
         }
       }
@@ -868,6 +868,16 @@ function sizeTool(rawInput) {
       out.capacity = isNaN(capNum) ? String(cap) : $format($round(capNum), ',');
     }
 
+    // Fail-open capacity, for sizing a relief valve: what the regulator passes
+    // if it fails wide open, from failopen_rpc() (the 461 reports its max
+    // capacity). Skipped when missing, 0 or "N/A".
+    var fo = mget('failopen');
+    out.failopen = null;
+    if ($truthy(fo) && fo !== "N/A") {
+      var foNum = parseFloat(fo);
+      out.failopen = isNaN(foNum) ? String(fo) : $format($round(foNum), ',');
+    }
+
     // ---- outlet pipe sizing note ----
     out.pipe_note = null;
     var bodyVal = mget('body');
@@ -1027,7 +1037,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-rpc'] = {
     version: '1.1.0',
-    algorithm: 'sha256:edaac10a4d66',
-    sources: 'sha256:0198e58e9416'
+    algorithm: 'sha256:39b683dba78c',
+    sources: 'sha256:77688efc88dc'
   };
 })(typeof window !== 'undefined' ? window : this);

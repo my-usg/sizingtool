@@ -7,9 +7,171 @@
    "flow": 10000
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -22,9 +184,182 @@
    "opp_required": true
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [
+    "Sized for worker/monitor setup"
+   ],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    },
+    {
+     "label": "Monitor Spring",
+     "value": "White (1 - 5 psi)"
+    }
+   ],
+   "capacity": "15,260",
+   "failopen": "15,169",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU",
+    "R.243-RPC.2SCD.EXT.18.STD.25.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 2,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "29,120",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "24,990",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "15,260",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "7,210",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "4,060",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "1,820",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "24,500",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "19,950",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "15,260",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "7,210",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "4,060",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "1,820",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": "Capacity reduction due to monitor shown.",
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Monitor Capacity Reduction",
+     "value": "30%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "Yes"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -36,9 +371,171 @@
    "flow": 30000
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1\""
+    },
+    {
+     "label": "Spring",
+     "value": "Gray (3 - 15 psi)"
+    }
+   ],
+   "capacity": "58,200",
+   "failopen": "57,960",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.20.STD.27.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "1\"",
+       "58,200",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "35,500",
+       "No"
+      ],
+      [
+       "1/2\"",
+       "16,800",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "9,400",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "4,300",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "1\"",
+       "39,000",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "35,000",
+       "No"
+      ],
+      [
+       "1/2\"",
+       "16,800",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "9,400",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "4,300",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "50.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "5.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "30,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -51,9 +548,171 @@
    "model": "243-RPC"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -66,9 +725,171 @@
    "model": "243-RPC-A"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC-A"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC-A.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "243-RPC-A"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -81,9 +902,171 @@
    "model": "243-RPC-B"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC-B"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC-B.2SCD.INT.18.STD.14.ALU"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "243-RPC-B"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -96,9 +1079,171 @@
    "pipe_size": "2\""
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "2\""
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -112,9 +1257,171 @@
    "high_efficiency_pct": 50
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "62%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "12,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "50%"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -128,9 +1435,171 @@
    "oversize_pct": 40
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "40%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "12,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "40%"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -143,9 +1612,175 @@
    "gas_type": "Propane"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "13,734",
+   "failopen": "13,652",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "26,208",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "22,491",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "13,734",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "6,489",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "3,654",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "1,638",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "22,050",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "17,955",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "13,734",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "6,489",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "3,654",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "1,638",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Gas Type Factor",
+     "value": "0.6300"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "9,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Propane"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -159,9 +1794,179 @@
    "specific_gravity": 1.2
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "15,415",
+   "failopen": "15,323",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "29,416",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "25,244",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "15,415",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "7,283",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "4,101",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "1,838",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "24,749",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "20,153",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "15,415",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "7,283",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "4,101",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "1,838",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Gas Type Factor",
+     "value": "0.7071"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "9,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Other"
+    },
+    {
+     "label": "Specific Gravity",
+     "value": "1.20"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -175,9 +1980,179 @@
    "atmospheric_pressure": 11.0
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "19,793",
+   "failopen": "19,800",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "37,770",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "32,414",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "19,793",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "9,352",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,266",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,361",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "31,778",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "25,876",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "19,793",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "9,352",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,266",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,361",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Elevation capacity reduction",
+     "value": "9%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "9,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "Yes"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "11.0"
+    }
    ]
   }
  },
@@ -191,9 +2166,171 @@
    "flow": 9000
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,604",
+   "failopen": "21,478",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,236",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,385",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,604",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,209",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,744",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,579",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,042",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,487",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,604",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,209",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,744",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,579",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (bar)",
+     "value": "1.7"
+    },
+    {
+     "label": "Outlet Pressure (bar)",
+     "value": "0.07"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "9,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -206,9 +2343,171 @@
    "flow": 9000
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "28.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "9,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -221,9 +2520,171 @@
    "flow_units": "CMH"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CMH)",
+     "value": "280"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -237,9 +2698,171 @@
    "gas_type": "Natural Gas"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (BTUH)",
+     "value": "9,000,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -474,9 +3097,171 @@
    "flow": 500
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Brown (10 - 35 psi)"
+    }
+   ],
+   "capacity": "7,600",
+   "failopen": "7,550",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.12.STD.22.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "1\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "3/4\"",
+       "62,500",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "29,800",
+       "Yes"
+      ],
+      [
+       "3/8\"",
+       "16,700",
+       "Yes"
+      ],
+      [
+       "1/4\"",
+       "7,600",
+       "Yes"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "1\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "3/4\"",
+       "62,500",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/8\"",
+       "16,700",
+       "Yes"
+      ],
+      [
+       "1/4\"",
+       "7,600",
+       "Yes"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "100.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "35.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "500"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -489,9 +3274,182 @@
    "opp_required": true
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [
+    "Sized for worker/monitor setup"
+   ],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Brown (10 - 35 psi)"
+    },
+    {
+     "label": "Monitor Spring",
+     "value": "Brown (10 - 35 psi)"
+    }
+   ],
+   "capacity": "5,320",
+   "failopen": "5,285",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.12.STD.22.ALU",
+    "R.243-RPC.2SCD.EXT.12.STD.22.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 2,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "1\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "3/4\"",
+       "43,750",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "20,860",
+       "Yes"
+      ],
+      [
+       "3/8\"",
+       "11,690",
+       "Yes"
+      ],
+      [
+       "1/4\"",
+       "5,320",
+       "Yes"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "1\"",
+       "N/A",
+       "No"
+      ],
+      [
+       "3/4\"",
+       "43,750",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "19,950",
+       "Yes"
+      ],
+      [
+       "3/8\"",
+       "11,690",
+       "Yes"
+      ],
+      [
+       "1/4\"",
+       "5,320",
+       "Yes"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": "Capacity reduction due to monitor shown.",
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Monitor Capacity Reduction",
+     "value": "30%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "100.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "33.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "500"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "Yes"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -504,9 +3462,171 @@
    "model": "N/A (any)"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "Yes"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -520,9 +3640,171 @@
    "maop_units": "bar"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-RPC"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black (1 - 2 psi)"
+    }
+   ],
+   "capacity": "21,800",
+   "failopen": "21,670",
+   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
+   "part_numbers": [
+    "R.243-RPC.2SCD.EXT.18.STD.14.ALU"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "tables": [
+    {
+     "title": "243-RPC or 243-RPC-A",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "41,600",
+       "No"
+      ],
+      [
+       "1\"",
+       "35,700",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    },
+    {
+     "title": "243-RPC-B",
+     "headers": [
+      "Orifice Size",
+      "Calculated Capacity (CFH)",
+      "Will Reg Work"
+     ],
+     "rows": [
+      [
+       "1-1/4\"",
+       "35,000",
+       "No"
+      ],
+      [
+       "1\"",
+       "28,500",
+       "Yes"
+      ],
+      [
+       "3/4\"",
+       "21,800",
+       "Yes"
+      ],
+      [
+       "1/2\"",
+       "10,300",
+       "No"
+      ],
+      [
+       "3/8\"",
+       "5,800",
+       "No"
+      ],
+      [
+       "1/4\"",
+       "2,600",
+       "No"
+      ]
+     ]
+    }
+   ],
+   "tables_caption": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "10,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (bar)",
+     "value": "2.07"
+    },
+    {
+     "label": "Desired RPC Model",
+     "value": "N/A (any)"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  }
