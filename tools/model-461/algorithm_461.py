@@ -615,6 +615,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
             "opp": "N/A",
             "mon_color": "N/A",
             "mon_range": "N/A",
+            "failopen": "N/A",
         }
 
         apply = False
@@ -774,6 +775,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
         "opp": opp,
         "mon_color": mon_color,
         "mon_range": mon_range,
+        "failopen": max_capacity,
     }
 
     if match['model'] != "N/A":
@@ -949,6 +951,9 @@ def print_regulator_selection(match):
     capacity = match['capacity']
     cap_str = f"{capacity:,.0f}" if isinstance(capacity, (int, float)) else str(capacity)
     print(f"Calculated Capacity (CFH): {cap_str}")
+    failopen = match.get('failopen')
+    if failopen != None:
+        print(f"Fail-Open Capacity (CFH, for sizing relief valves): {failopen:,.0f}")
 
     print("")
     print("Sizing Adjustments")

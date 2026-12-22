@@ -451,6 +451,39 @@ def body_size_minRPC(body):
     return '3"'
 
 
+def failopen_rpc(reg, inlet_p, outlet_p, opp):
+    P1 = inlet_p + Patm
+    P2 = outlet_p + Patm
+    ratio = P1 / P2
+
+    K = 0
+    orif = orifice_typeRPC(reg)
+    if orif == '1/4"':
+        K = 132
+    elif orif == '3/8"':
+        K = 292
+    elif orif == '1/2"':
+        K = 520
+    elif orif == '3/4"':
+        K = 1100
+    elif orif == '1"':
+        K = 1800
+    elif orif == '1-1/4"':
+        K = 2480
+
+    if ratio < 1.894:
+        q = K * (P2 * (P1 - P2))**0.5
+    else:
+        q = K * P1 / 2
+
+    if opp == "Monitor":
+        q *= 0.7
+
+    q *= gastypemult
+
+    return q
+
+
 # Regulator Match Functions
 # ------------------------------------------------------------------------------------------------------
 
@@ -529,6 +562,7 @@ def gen_matchRPC(result, opp):
                         'opp': opp,
                         'mon_color': spring_RPC(monset)['color'] if opp == "Monitor" else None,
                         'mon_range': spring_RPC(monset)['range'] if opp == "Monitor" else None,
+                        'failopen': failopen_143(reg, inlet_input, outlet_input, opp),
                     }
                     return match
 
@@ -655,6 +689,9 @@ def print_regulator_selection(match):
     capacity = match['capacity']
     cap_str = f"{capacity:,.0f}" if isinstance(capacity, (int, float)) else str(capacity)
     print(f"Calculated Capacity (CFH): {cap_str}")
+    failopen = match.get('failopen')
+    if failopen != None:
+        print(f"Fail-Open Capacity (CFH, for sizing relief valves): {failopen:,.0f}")
 
     print("")
     print("Sizing Adjustments")
