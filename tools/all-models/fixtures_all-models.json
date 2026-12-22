@@ -8,9 +8,99 @@
    "flow": 500
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "143-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "5/8\""
+    },
+    {
+     "label": "Spring",
+     "value": "Blue (5\" - 8.5\" wc)"
+    }
+   ],
+   "capacity": "1,300",
+   "part_numbers": [
+    "R.143-1.3/4.16.11"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "10.0"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "7.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "500"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "500"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -28,9 +118,118 @@
    "oversize_pct": 35
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [
+    "Sized for worker/monitor setup"
+   ],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "461-S"
+    },
+    {
+     "label": "Diaphragm Size",
+     "value": "8\" Al"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\" ANSI125"
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1\" double"
+    },
+    {
+     "label": "Seat",
+     "value": "BUNA"
+    },
+    {
+     "label": "Spring",
+     "value": "Orange (1 - 2 psi)"
+    },
+    {
+     "label": "Monitor Spring",
+     "value": "Black (2 - 4.25 psi)"
+    }
+   ],
+   "capacity": "23,380",
+   "part_numbers": [
+    "R.461-8-S.2FLG125.20D.B.13",
+    "R.461-8-S.2FLG125.20D.B.14"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 2,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "35%"
+    },
+    {
+     "label": "Monitor Capacity Reduction",
+     "value": "30%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "19.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "12,321"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "12,321"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "Yes"
+    },
+    {
+     "label": "Protection Type",
+     "value": "Monitor"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "50%"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "35%"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -46,9 +245,109 @@
    "irv_pressure": 2.0
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [
+    "Sized for IRV"
+   ],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "143-2"
+    },
+    {
+     "label": "Body Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Blue (5\" - 8.5\" wc)"
+    }
+   ],
+   "capacity": "1,308",
+   "part_numbers": [
+    "R.143-2.3/4.12.11"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To",
+     "value": "2.0 psi"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "7.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "300"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "300"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "Yes"
+    },
+    {
+     "label": "Protection Type",
+     "value": "IRV"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "2.0"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -62,9 +361,99 @@
    "partial_irv": true
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "143-2"
+    },
+    {
+     "label": "Body Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "5/8\""
+    },
+    {
+     "label": "Spring",
+     "value": "Red (3.5\" - 6.5\" wc)"
+    }
+   ],
+   "capacity": "1,180",
+   "part_numbers": [
+    "R.143-2.3/4.16.10"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "8.0"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "6.5"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "350"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "350"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "Yes"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -78,9 +467,99 @@
    "flow": 3000
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-8-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "1-1/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\", 10\u00b0"
+    },
+    {
+     "label": "Spring",
+     "value": "Green (12\" \u2013 28\" wc)"
+    }
+   ],
+   "capacity": "5,281",
+   "part_numbers": [
+    "R.243-8-1.1-1/4SCD.INT.18.STD.12.ALU"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (bar)",
+     "value": "2.0"
+    },
+    {
+     "label": "Outlet Pressure (bar)",
+     "value": "0.05"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "3,000"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "3,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -314,9 +793,99 @@
    "flow_units": "BTUH"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-12-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "1-1/2\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1-1/4\", 30\u00b0"
+    },
+    {
+     "label": "Spring",
+     "value": "Green (6\" \u2013 14\" wc)"
+    }
+   ],
+   "capacity": "3,346",
+   "part_numbers": [
+    "R.243-12-1.STD.1-1/2SCD.12-1.INT.21.STD.12.ALU"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "1.5"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "11.0"
+    },
+    {
+     "label": "Max Flow Rate (BTUH)",
+     "value": "2,500,000"
+    },
+    {
+     "label": "Min Flow Rate (BTUH)",
+     "value": "2,500,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -330,9 +899,103 @@
    "gas_type": "Propane"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "143-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/8\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black + White (0.5 - 2 psi)"
+    }
+   ],
+   "capacity": "978",
+   "part_numbers": [
+    "R.143-1.3/4.14.20"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Gas Type Factor",
+     "value": "0.6300"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "25.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (BTUH)",
+     "value": "1,200,000"
+    },
+    {
+     "label": "Min Flow Rate (BTUH)",
+     "value": "1,200,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Propane"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -346,9 +1009,115 @@
    "specific_gravity": 1.2
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "461-S"
+    },
+    {
+     "label": "Diaphragm Size",
+     "value": "8\" Al"
+    },
+    {
+     "label": "Body Size",
+     "value": "2\" ANSI125"
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1\" single"
+    },
+    {
+     "label": "Seat",
+     "value": "Poly-Tan"
+    },
+    {
+     "label": "Spring",
+     "value": "Black (2 - 4.25 psi)"
+    }
+   ],
+   "capacity": "6,448",
+   "part_numbers": [
+    "R.461-8-S.2FLG125.20S.PT.14"
+   ],
+   "control_line": "CONTROL LINE KIT",
+   "control_line_qty": 1,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Gas Type Factor",
+     "value": "0.7071"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "5.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "2.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "5,000"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "5,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Other"
+    },
+    {
+     "label": "Specific Gravity",
+     "value": "1.20"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -362,9 +1131,107 @@
    "atmospheric_pressure": 12.0
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "143-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "5/8\""
+    },
+    {
+     "label": "Spring",
+     "value": "Black + White (0.5 - 2 psi)"
+    }
+   ],
+   "capacity": "1,302",
+   "part_numbers": [
+    "R.143-1.3/4.16.20"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    },
+    {
+     "label": "Elevation capacity reduction",
+     "value": "9%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "10.0"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "1.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "800"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "800"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "Yes"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "12.0"
+    }
    ]
   }
  },
@@ -500,9 +1367,99 @@
    "pipe_size": "3/4\""
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-8-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "1-1/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/4\", 10\u00b0"
+    },
+    {
+     "label": "Spring",
+     "value": "Blue-Black (5\" \u2013 8.5\" wc)"
+    }
+   ],
+   "capacity": "1,736",
+   "part_numbers": [
+    "R.243-8-1.1-1/4SCD.INT.18.STD.02.ALU"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "2.0"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "8.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "900"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "900"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (psi)",
+     "value": "0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -1145,9 +2102,99 @@
    "maop_units": "bar"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "143-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/16\""
+    },
+    {
+     "label": "Spring",
+     "value": "Blue (5\" - 8.5\" wc)"
+    }
+   ],
+   "capacity": "1,867",
+   "part_numbers": [
+    "R.143-1.3/4.11.11"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (bar)",
+     "value": "4.0"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "7.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "800"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "800"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (bar)",
+     "value": "8.5"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -1162,9 +2209,99 @@
    "maop_units": "bar"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "243-8-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "1-1/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "1/4\""
+    },
+    {
+     "label": "Spring",
+     "value": "Orange (1 \u2013 2 psi)"
+    }
+   ],
+   "capacity": "7,500",
+   "part_numbers": [
+    "R.243-8-1.1-1/4SCD.INT.12.STD.13.ALU"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (bar)",
+     "value": "8.62"
+    },
+    {
+     "label": "Outlet Pressure (psi)",
+     "value": "2.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "3,000"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "3,000"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (bar)",
+     "value": "8.62"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  },
@@ -1179,9 +2316,99 @@
    "maop_units": "kPa"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
+   "ok": true,
+   "selected": true,
+   "errors": [],
+   "warnings": [],
+   "message": "Regulator selected!",
+   "selection": [
+    {
+     "label": "Model",
+     "value": "143-1"
+    },
+    {
+     "label": "Body Size",
+     "value": "3/4\""
+    },
+    {
+     "label": "Orifice Size",
+     "value": "3/16\""
+    },
+    {
+     "label": "Spring",
+     "value": "Blue (5\" - 8.5\" wc)"
+    }
+   ],
+   "capacity": "1,360",
+   "part_numbers": [
+    "R.143-1.3/4.11.11"
+   ],
+   "control_line": null,
+   "control_line_qty": null,
+   "pipe_note": null,
+   "adjustments": [
+    {
+     "label": "Oversized By",
+     "value": "25%"
+    }
+   ],
+   "summary": [
+    {
+     "label": "Inlet Pressure (psi)",
+     "value": "30.0"
+    },
+    {
+     "label": "Outlet Pressure (in wc)",
+     "value": "7.0"
+    },
+    {
+     "label": "Max Flow Rate (CFH)",
+     "value": "800"
+    },
+    {
+     "label": "Min Flow Rate (CFH)",
+     "value": "800"
+    },
+    {
+     "label": "Max Allowable Inlet Pressure (kPa)",
+     "value": "850.0"
+    },
+    {
+     "label": "Requested Pipe Size",
+     "value": "N/A"
+    },
+    {
+     "label": "Overpressure Protection Required",
+     "value": "No"
+    },
+    {
+     "label": "Select Regulator with IRV",
+     "value": "No"
+    },
+    {
+     "label": "Percent Load Feeding High-Efficiency Appliance",
+     "value": "0"
+    },
+    {
+     "label": "Override percentage regulator is oversized by",
+     "value": "No"
+    },
+    {
+     "label": "Combustion Regulator Preferred",
+     "value": "No"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Gas Type",
+     "value": "Natural Gas"
+    },
+    {
+     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
+     "value": "No"
+    }
    ]
   }
  }
