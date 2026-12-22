@@ -8,8 +8,8 @@
  *
  * tool:      model-243
  * version:   1.1.0
- * algorithm: sha256:3ef3438e7b99
- * sources:   sha256:b7b85b25833a
+ * algorithm: sha256:663e1cd15dc0
+ * sources:   sha256:564866b0d41c
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel243(input)  -> result object
@@ -1385,7 +1385,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-243'] = {
     version: '1.1.0',
-    algorithm: 'sha256:3ef3438e7b99',
-    sources: 'sha256:b7b85b25833a'
+    algorithm: 'sha256:663e1cd15dc0',
+    sources: 'sha256:564866b0d41c'
   };
 })(typeof window !== 'undefined' ? window : this);
