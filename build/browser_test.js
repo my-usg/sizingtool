@@ -146,22 +146,27 @@ function driver(dom) {
           // A capacity table has a title above it, except the 143/496's combined
           // table, which has none and is known by its class ('' here, so it still
           // counts as a capacity table rather than the adjustments table).
-          title: w.previousElementSibling && w.previousElementSibling.classList.contains('usg-df-title')
-            ? w.previousElementSibling.textContent.trim()
-            : (w.querySelector('table.usg-df-bodies') ? '' : null),
+          // (A table note, .usg-caption, may sit between a title and its table.)
+          title: (function () {
+            let p = w.previousElementSibling;
+            if (p && p.classList.contains('usg-caption') && p.previousElementSibling &&
+                p.previousElementSibling.classList.contains('usg-df-title')) p = p.previousElementSibling;
+            if (p && p.classList.contains('usg-df-title')) return p.textContent.trim();
+            return w.querySelector('table.usg-df-bodies') ? '' : null;
+          })(),
           headers: Array.from(w.querySelectorAll('thead th')).map(t => t.textContent.trim()),
           rows: Array.from(w.querySelectorAll('tbody tr'))
             .map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim())),
           rowClasses: Array.from(w.querySelectorAll('tbody tr')).map(tr => tr.className),
-          rowspans: Array.from(w.querySelectorAll('tbody tr')).map(tr => {
-            const b = tr.querySelector('td.usg-body-cell'); return b ? Number(b.getAttribute('rowspan')) : null;
-          }),
+          rowspans: Array.from(w.querySelectorAll('tbody tr'))
+            .map(tr => Array.from(tr.querySelectorAll('td.usg-body-cell')).map(b => Number(b.getAttribute('rowspan')))),
           pills: Array.from(w.querySelectorAll('tbody tr'))
             .map(tr => Array.from(tr.querySelectorAll('td')).map(td => {
               const p = td.querySelector('.usg-pill'); return p ? p.className : null;
             }))
         })),
         sectionLabels: Array.from(out.querySelectorAll('.usg-section-label')).map(e => e.textContent.trim()),
+        captions: Array.from(out.querySelectorAll('.usg-caption')).map(e => e.textContent.trim()),
         caption: (out.querySelector('.usg-caption') || {}).textContent,
         hasError: !!out.querySelector('.usg-error'),
         hasSuccess: !!out.querySelector('.usg-success'),
@@ -202,13 +207,24 @@ function driver(dom) {
 // an existing block inherits the layout, so add its slug here too.
 const ITEMS_LAYOUT = new Set(['all-models', 'model-046', 'model-121', 'model-143',
                               'model-243', 'model-461', 'model-496', 'model-rpc']);
+function splitModelBody(t) {
+  const m = /^Model (.*), ([^,]+) Body$/.exec(t);
+  return m ? [m[1], m[2]] : [t.replace(/^Model /, ''), '\u2014'];
+}
+// 243 and 046 tables are titled by protection type, and Worker-Monitor Set
+// tables carry the monitor note.
+const SECTION_TITLE = { '': 'Standard', 'With IRV': 'Models with Internal Relief Valve (IRV)',
+  'With Partial IRV': 'Models with Internal Relief Valve (IRV)', 'With Monitor': 'Worker-Monitor Set' };
 // Tools whose capacity tables are combined into one table per set, and the
 // column that holds the group (see combineTables in the scenario checks).
 const GROUPED = {
   'model-143': { header: 'Body Size', of: t => t.replace(/^.*,\s*/, '').replace(/ Body$/, '') },
   'model-496': { header: 'Body Size', of: t => t.replace(/^.*,\s*/, '').replace(/ Body$/, '') },
   'model-121': { header: 'Model', of: t => t.replace(/^Model /, '') },
-  'model-rpc': { header: 'Model', of: t => t }
+  'model-rpc': { header: 'Model', of: t => t },
+  // 243 and 046: Model and Body Size, both merged, from "Model 243-8, 1-1/4\" Body"
+  'model-243': { headers: ['Model', 'Body Size'], keys: splitModelBody },
+  'model-046': { headers: ['Model', 'Body Size'], keys: splitModelBody }
 };
 const SEAT_NAMES = { 'BUNA': 'Buna-N', 'Poly-Tan': 'Poly-U Tan', 'Poly-Red': 'Poly-U Red' };
 
@@ -595,13 +611,27 @@ async function testTool(slug) {
     // group's first row.
     const combineTables = (tables, cfg, title) => {
       const views = tables.map(shown);
-      const comb = { title, headers: [cfg.header].concat(views[0].headers), rows: [], rowWill: [], spans: [], starts: [] };
-      views.forEach((v, vi) => v.rows.forEach((r, ri) => {
-        comb.rows.push(ri === 0 ? [cfg.of(v.title)].concat(r) : r);
-        comb.rowWill.push(v.will.map(k => ri === 0 ? k + 1 : k));
-        comb.spans.push(ri === 0 ? v.rows.length : null);
-        comb.starts.push(ri === 0 && vi > 0);
-      }));
+      const keysOf = cfg.keys || (t => [cfg.of(t)]);
+      const headers = cfg.headers || [cfg.header];
+      const n = headers.length;
+      const comb = { title, headers: headers.concat(views[0].headers), rows: [], rowWill: [], spans: [], starts: [] };
+      views.forEach((v, vi) => {
+        const keys = keysOf(v.title);
+        const newTop = vi === 0 || keysOf(views[vi - 1].title)[0] !== keys[0];
+        let topSpan = 0;
+        if (newTop) for (let j = vi; j < views.length && keysOf(views[j].title)[0] === keys[0]; j++) topSpan += views[j].rows.length;
+        v.rows.forEach((r, ri) => {
+          // cells as the DOM holds them: a merged cell only on its first row
+          const lead = [];
+          const spans = [];
+          if (n === 2 && newTop && ri === 0) { lead.push(keys[0]); spans.push(topSpan); }
+          if (ri === 0) { lead.push(keys[n - 1]); spans.push(v.rows.length); }
+          comb.rows.push(lead.concat(r));
+          comb.rowWill.push(v.will.map(k => k + lead.length));
+          comb.spans.push(spans);
+          comb.starts.push(ri === 0 && vi > 0);
+        });
+      });
       return comb;
     };
     const compareCombined = (g, comb, problems) => {
@@ -636,10 +666,15 @@ async function testTool(slug) {
       // The 121: one combined table per section, titled with the section's
       // label (Standard Valves / V-Port Valves) in the table-title style.
       const gotTables = got.tables.filter(t => t.title !== null);
+      const byType = slug === 'model-243' || slug === 'model-046';
       const combs = want.sections.filter(g => g.tables.length)
-        .map(g => combineTables(g.tables, GROUPED[slug], g.label || ''));
+        .map(g => combineTables(g.tables, GROUPED[slug], byType ? SECTION_TITLE[g.label || ''] : (g.label || '')));
       if (gotTables.length !== combs.length) problems.push('table count ' + gotTables.length + ' vs ' + combs.length);
       else combs.forEach((c, i) => compareCombined(gotTables[i], c, problems));
+      if (byType) {
+        const wantCaps = want.sections.filter(g => g.label === 'With Monitor').map(() => 'Capacity reduction due to monitor shown.');
+        if (JSON.stringify(got.captions) !== JSON.stringify(wantCaps)) problems.push('monitor notes ' + JSON.stringify(got.captions));
+      }
     } else if (want.sections) {
       const wantLabels = want.sections.filter(g => g.label).map(g => g.label);
       if (JSON.stringify(got.sectionLabels) !== JSON.stringify(wantLabels)) {

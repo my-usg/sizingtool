@@ -1051,8 +1051,25 @@ Details that were deliberate and are easy to undo by accident:
   243-RPC-A", "243-RPC-B"). The monitor caption stays under the heading.
   `renderModelTable()` and `groupOf()` build it on the page; the browser test's
   `GROUPED` table lists which tools combine their tables and by what column.
+* **The 243 and 046 tables are grouped by protection type** (22 December
+  2026): "Standard" (no protection), "Models with Internal Relief Valve (IRV)"
+  (the algorithm's "With IRV" and "With Partial IRV" sections) and
+  "Worker-Monitor Set" ("With Monitor"), each one table titled in the
+  table-title style, with "Capacity reduction due to monitor shown." under the
+  Worker-Monitor Set title. Each has **two** merged columns on the left, Model
+  and Body Size, because a 243 section mixes models (243-8, 243-12, 243-12-1);
+  the model cell spans all its bodies, the solid line falls between bodies and
+  does not cross a model cell that carries on. Both come from the per-body
+  table's title ("Model 243-8, 1-1/4\" Body"; "Model 046, 046-M or 046-2M, 3/4\"
+  Body"). "Model 243-12-1 with External Control Line" has no body in its title
+  and shows a dash for it. `sectionTitle()`, `splitTitle()`, `groupedTable()`
+  and `renderSectionTable()` in the blocks; the PDF and print fallback take
+  `groupCols` merged columns. The browser test's `GROUPED` entries for these
+  two use `headers` + `keys` (two columns) and it checks the titles and the
+  monitor notes.
 * **Sizing tables in the PDF** (143, 496, 441/461, and since the same day the
-  121 and RPC). They start on a new page after Sizing Adjustments/Details (page 2
+  121, RPC, 243 and 046 — every tool except the general one, which has no
+  tables). They start on a new page after Sizing Adjustments/Details (page 2
   unless the summary itself runs over), under "Sizing Tables", drawn as the
   page shows them: green and red rows, Yes/No pills, and on the 143 and 496 the
   Body Size column with a solid line between body sizes. The 441/461 keeps its
