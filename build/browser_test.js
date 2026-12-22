@@ -202,6 +202,14 @@ function driver(dom) {
 // an existing block inherits the layout, so add its slug here too.
 const ITEMS_LAYOUT = new Set(['all-models', 'model-046', 'model-121', 'model-143',
                               'model-243', 'model-461', 'model-496', 'model-rpc']);
+// Tools whose capacity tables are combined into one table per set, and the
+// column that holds the group (see combineTables in the scenario checks).
+const GROUPED = {
+  'model-143': { header: 'Body Size', of: t => t.replace(/^.*,\s*/, '').replace(/ Body$/, '') },
+  'model-496': { header: 'Body Size', of: t => t.replace(/^.*,\s*/, '').replace(/ Body$/, '') },
+  'model-121': { header: 'Model', of: t => t.replace(/^Model /, '') },
+  'model-rpc': { header: 'Model', of: t => t }
+};
 const SEAT_NAMES = { 'BUNA': 'Buna-N', 'Poly-Tan': 'Poly-U Tan', 'Poly-Red': 'Poly-U Red' };
 
 async function testTool(slug) {
@@ -347,8 +355,11 @@ async function testTool(slug) {
       // The 143 still lists every body size's capacities when nothing fits,
       // unless the algorithm stopped before producing them.
       const wantTableCount = want.tables
-        ? (['model-143', 'model-496'].includes(slug) ? Math.min(want.tables.length, 1) : want.tables.length)
-        : (want.sections ? want.sections.reduce((n, g) => n + g.tables.length, 0) : null);
+        ? (GROUPED[slug] ? Math.min(want.tables.length, 1) : want.tables.length)
+        : (want.sections
+          ? (GROUPED[slug] ? want.sections.filter(g => g.tables.length).length
+            : want.sections.reduce((n, g) => n + g.tables.length, 0))
+          : null);
       if (wantTableCount !== null) {
         const gotTables = got.tables.filter(t => t.title !== null);
         if (gotTables.length !== wantTableCount) {
@@ -576,6 +587,33 @@ async function testTool(slug) {
       }));
       return { title: t.title, headers, rows, will };
     };
+    // Combined tables: the 143/496 (Body Size) and the 121/RPC (Model) show a
+    // set of per-body or per-model tables as one table, with that column on
+    // the left merged (rowspan) down each group's rows and a solid line
+    // (usg-group-start) where the group changes. combineTables() builds it from
+    // the per-group tables as the DOM holds it: the group cell only on each
+    // group's first row.
+    const combineTables = (tables, cfg, title) => {
+      const views = tables.map(shown);
+      const comb = { title, headers: [cfg.header].concat(views[0].headers), rows: [], rowWill: [], spans: [], starts: [] };
+      views.forEach((v, vi) => v.rows.forEach((r, ri) => {
+        comb.rows.push(ri === 0 ? [cfg.of(v.title)].concat(r) : r);
+        comb.rowWill.push(v.will.map(k => ri === 0 ? k + 1 : k));
+        comb.spans.push(ri === 0 ? v.rows.length : null);
+        comb.starts.push(ri === 0 && vi > 0);
+      }));
+      return comb;
+    };
+    const compareCombined = (g, comb, problems) => {
+      if (g.title !== comb.title) problems.push('combined table title ' + g.title + ' vs ' + comb.title);
+      if (JSON.stringify(g.headers) !== JSON.stringify(comb.headers)) problems.push('combined headers ' + JSON.stringify(g.headers));
+      if (JSON.stringify(g.rows) !== JSON.stringify(comb.rows)) problems.push('combined rows differ in "' + comb.title + '"');
+      if (JSON.stringify(g.rowspans) !== JSON.stringify(comb.spans)) problems.push('group cells not merged per group');
+      comb.starts.forEach((st, i) => {
+        if (st !== (g.rowClasses[i] || '').split(' ').includes('usg-group-start')) problems.push('group break line at row ' + i);
+      });
+      checkColours(g, comb);
+    };
     // Colours: a row is green when every Will ... Work answer is Yes and red
     // when any is No, and each answer is a green or red pill.
     const checkColours = (gotT, wantT) => {
@@ -594,7 +632,15 @@ async function testTool(slug) {
     // Capacity tables grouped into labelled sections (the 046 shows both the
     // IRV and Monitor families when sizing for IRV). Labels and every cell are
     // compared against what Python computed.
-    if (want.sections) {
+    if (want.sections && GROUPED[slug]) {
+      // The 121: one combined table per section, titled with the section's
+      // label (Standard Valves / V-Port Valves) in the table-title style.
+      const gotTables = got.tables.filter(t => t.title !== null);
+      const combs = want.sections.filter(g => g.tables.length)
+        .map(g => combineTables(g.tables, GROUPED[slug], g.label || ''));
+      if (gotTables.length !== combs.length) problems.push('table count ' + gotTables.length + ' vs ' + combs.length);
+      else combs.forEach((c, i) => compareCombined(gotTables[i], c, problems));
+    } else if (want.sections) {
       const wantLabels = want.sections.filter(g => g.label).map(g => g.label);
       if (JSON.stringify(got.sectionLabels) !== JSON.stringify(wantLabels)) {
         problems.push('section labels ' + JSON.stringify(got.sectionLabels) + ' vs ' + JSON.stringify(wantLabels));
@@ -622,36 +668,12 @@ async function testTool(slug) {
 
     // Capacity tables, for tools that produce them (the 143's three body
     // sizes). Compared cell for cell against what Python computed.
-    // The 143 and 496 show their per-body tables as one table: a Body Size
-    // column on the left, merged (rowspan) down each body's rows, and a solid
-    // line (usg-group-start) where the body changes. Build that table here
-    // from the per-body ones, as the DOM holds it: the body cell only on each
-    // body's first row.
-    const COMBINED = new Set(['model-143', 'model-496']);
-    if (want.tables && COMBINED.has(slug) && want.tables.length) {
-      const views = want.tables.map(shown);
+    // The 143, 496 and RPC show their per-body or per-model tables as one
+    // table (combineTables / compareCombined, above).
+    if (want.tables && GROUPED[slug] && want.tables.length) {
       const gotTables = got.tables.filter(t => t.title !== null);
-      const comb = { title: '', headers: ['Body Size'].concat(views[0].headers),
-        rows: [], rowWill: [], spans: [], starts: [] };
-      views.forEach((v, vi) => v.rows.forEach((r, ri) => {
-        const body = v.title.replace(/^.*,\s*/, '').replace(/ Body$/, '');
-        comb.rows.push(ri === 0 ? [body].concat(r) : r);
-        comb.rowWill.push(v.will.map(k => ri === 0 ? k + 1 : k));
-        comb.spans.push(ri === 0 ? v.rows.length : null);
-        comb.starts.push(ri === 0 && vi > 0);
-      }));
-      if (gotTables.length !== 1) problems.push('143/496 should show one combined table, got ' + gotTables.length);
-      else {
-        const g = gotTables[0];
-        if (g.title !== comb.title) problems.push('combined table title ' + g.title + ' vs ' + comb.title);
-        if (JSON.stringify(g.headers) !== JSON.stringify(comb.headers)) problems.push('combined headers ' + JSON.stringify(g.headers));
-        if (JSON.stringify(g.rows) !== JSON.stringify(comb.rows)) problems.push('combined rows differ');
-        if (JSON.stringify(g.rowspans) !== JSON.stringify(comb.spans)) problems.push('body cells not merged per body');
-        comb.starts.forEach((st, i) => {
-          if (st !== (g.rowClasses[i] || '').split(' ').includes('usg-group-start')) problems.push('body break line at row ' + i);
-        });
-        checkColours(g, comb);
-      }
+      if (gotTables.length !== 1) problems.push(slug + ' should show one combined table, got ' + gotTables.length);
+      else compareCombined(gotTables[0], combineTables(want.tables, GROUPED[slug], ''), problems);
     } else if (want.tables) {
       const gotTables = got.tables.filter(t => t.title !== null);
       if (gotTables.length !== want.tables.length) {

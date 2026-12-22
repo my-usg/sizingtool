@@ -1040,8 +1040,19 @@ Details that were deliberate and are easy to undo by accident:
   algorithms and fixtures still carry the old form; the browser test applies the
   same rules (written separately) before comparing, and checks every row's
   colour and pill.
-* **Sizing tables in the PDF** (143, 496 and 441/461 only, since 22 December
-  2026). They start on a new page after Sizing Adjustments/Details (page 2
+* **The 121 and RPC tables use the same layout** (22 December 2026), with a
+  **Model** column on the left in place of Body Size: merged per model, a solid
+  line between models, the same classes (`usg-df-bodies`, `usg-body-cell`,
+  `usg-group-start`). The 121 shows one table per section, titled "Standard
+  Valves" / "V-Port Valves" in the 441/461's table-title style (16 px,
+  semi-bold) instead of the old large blue section label; the model is the
+  per-model table's title without "Model " (121-8, 121-12, 122-8, …). The RPC
+  shows one untitled table; its models are the algorithm's titles ("243-RPC or
+  243-RPC-A", "243-RPC-B"). The monitor caption stays under the heading.
+  `renderModelTable()` and `groupOf()` build it on the page; the browser test's
+  `GROUPED` table lists which tools combine their tables and by what column.
+* **Sizing tables in the PDF** (143, 496, 441/461, and since the same day the
+  121 and RPC). They start on a new page after Sizing Adjustments/Details (page 2
   unless the summary itself runs over), under "Sizing Tables", drawn as the
   page shows them: green and red rows, Yes/No pills, and on the 143 and 496 the
   Body Size column with a solid line between body sizes. The 441/461 keeps its

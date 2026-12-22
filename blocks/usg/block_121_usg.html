@@ -452,6 +452,15 @@
    answer is a pill, as in the relief valve tool. */
 #usg-sizing-tool table.usg-df tr.usg-row-ok td { color: rgb(23, 114, 51) !important; }
 #usg-sizing-tool table.usg-df tr.usg-row-no td { color: rgb(160, 30, 40) !important; }
+/* 121 and RPC: one table per set of models. The merged Model cell keeps the
+   plain text colour (it spans green and red rows), and a solid line separates
+   one model from the next. */
+#usg-sizing-tool table.usg-df tbody tr td.usg-body-cell {
+  color: rgb(49, 51, 63) !important; font-weight: 600; vertical-align: middle;
+  border-right: 1px solid rgba(49, 51, 63, 0.15); background: #fff;
+}
+#usg-sizing-tool table.usg-df tr.usg-group-start td { border-top: 2px solid rgba(49, 51, 63, 0.55); }
+#usg-sizing-tool table.usg-df-bodies tbody tr:hover td.usg-body-cell { background: #fff; }
 #usg-sizing-tool .usg-pill { display: inline-block; padding: 3px 10px; border-radius: 6px; font-weight: 600; white-space: nowrap; line-height: 1.3; }
 #usg-sizing-tool table.usg-df td .usg-pill.is-yes { background: rgba(33, 195, 84, 0.14); color: rgb(23, 114, 51) !important; }
 #usg-sizing-tool table.usg-df td .usg-pill.is-no { background: rgba(255, 43, 43, 0.12); color: rgb(160, 30, 40) !important; }
@@ -798,7 +807,10 @@ function render(body) {
   pns: body.part_numbers || [],
   msgs: warnings,
   adjustments: adjustmentsOf(body),
-  pipeNote: body.pipe_note || null
+  pipeNote: body.pipe_note || null,
+  tables: body.tables || [],
+  sections: body.sections || [],
+  caption: body.tables_caption || ''
       };
       html += '<hr class="usg-hr">';
       html += '<h3 class="usg-h3">Download PDF Summary</h3>';
@@ -824,12 +836,10 @@ function render(body) {
     if (body.tables_caption) {
       html += '<p class="usg-caption">' + esc(body.tables_caption) + '</p>';
     }
+    // One table per section, titled "Standard Valves" / "V-Port Valves" in the
+    // same style as the 441/461's table titles.
     for (var g = 0; g < sections.length; g++) {
-      if (sections[g].label) {
-        html += '<p class="usg-section-label">' + esc(sections[g].label) + '</p>';
-      }
-      var tables = sections[g].tables || [];
-      for (var t = 0; t < tables.length; t++) html += renderTable(tables[t]);
+      html += renderModelTable(sections[g].tables || [], sections[g].label);
     }
   }
 
@@ -905,6 +915,115 @@ function renderTable(table) {
   }
   return h + '</tbody></table></div>';
 }
+
+// 121 and RPC: each set of per-model tables is shown as one table, with a Model
+// column on the left whose cell is merged down that model's rows, and a solid
+// line where the model changes (the same layout as the 143/496 Body Size
+// column, and the same classes). groupOf() turns a table's title into its
+// model. If the tables ever stop sharing headers, they are shown separately.
+function groupOf(title) { return String(title || '').replace(/^Model /, ''); }
+function renderModelTable(tables, title) {
+  var views = tables.map(tableView);
+  var same = views.every(function (v) { return JSON.stringify(v.headers) === JSON.stringify(views[0].headers); });
+  var h = title ? '<p class="usg-df-title">' + esc(title) + '</p>' : '';
+  if (!same) return h + tables.map(renderTable).join('');
+  h += '<div class="usg-dfwrap"><table class="usg-df usg-df-bodies"><thead><tr><th>Model</th>';
+  for (var c = 0; c < views[0].headers.length; c++) h += '<th>' + esc(views[0].headers[c]) + '</th>';
+  h += '</tr></thead><tbody>';
+  for (var v = 0; v < views.length; v++) {
+    var t = views[v];
+    for (var r = 0; r < t.rows.length; r++) {
+      var row = t.rows[r], anyNo = false, cls = [];
+      for (var w = 0; w < t.willCols.length; w++) if (row[t.willCols[w]] === 'No') anyNo = true;
+      if (t.willCols.length) cls.push(anyNo ? 'usg-row-no' : 'usg-row-ok');
+      if (r === 0 && v > 0) cls.push('usg-group-start');
+      h += '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>';
+      if (r === 0) h += '<td class="usg-body-cell" rowspan="' + t.rows.length + '">' + esc(groupOf(t.title)) + '</td>';
+      for (var k = 0; k < row.length; k++) {
+        var cell = row[k];
+        if (t.willCols.indexOf(k) !== -1 && (cell === 'Yes' || cell === 'No')) {
+          h += '<td><span class="usg-pill ' + (cell === 'Yes' ? 'is-yes' : 'is-no') + '">' + cell + '</span></td>';
+        } else {
+          h += '<td>' + esc(cell) + '</td>';
+        }
+      }
+      h += '</tr>';
+    }
+  }
+  return h + '</tbody></table></div>';
+}
+
+// ---- sizing tables for the PDF ----
+// pdfTables() shapes the run's capacity tables the way the page shows them,
+// for the PDF and the print fallback: one table per section (the 121's
+// Standard and V-Port Valves) or one in all (the RPC), each with the Model
+// column. Shape: { label, title, headers, bodyCol, rows: [...] }.
+function pdfRowsOf(view, bodyLabel) {
+  return view.rows.map(function (row, i) {
+    var will = view.willCols.slice(), anyNo = false;
+    for (var w = 0; w < will.length; w++) if (row[will[w]] === 'No') anyNo = true;
+    if (bodyLabel === undefined) return { cells: row, will: will, anyNo: anyNo, bodyFirst: false, bodySpan: 0, groupStart: false };
+    return { cells: [bodyLabel].concat(row), will: will.map(function (k) { return k + 1; }), anyNo: anyNo,
+      bodyFirst: i === 0, bodySpan: i === 0 ? view.rows.length : 0, groupStart: false };
+  });
+}
+function pdfTables(run) {
+  var out = [];
+  var groups = (run.sections && run.sections.length)
+    ? run.sections.map(function (s) { return { title: s.label, tables: s.tables || [] }; })
+    : [{ title: null, tables: run.tables || [] }];
+  groups.forEach(function (g) {
+    var views = g.tables.map(tableView);
+    if (!views.length) return;
+    var same = views.every(function (v) { return JSON.stringify(v.headers) === JSON.stringify(views[0].headers); });
+    if (!same) {
+      views.forEach(function (v, i) {
+        out.push({ label: i === 0 ? g.title : null, title: v.title, headers: v.headers, bodyCol: null, rows: pdfRowsOf(v) });
+      });
+      return;
+    }
+    var rows = [];
+    views.forEach(function (v, vi) {
+      pdfRowsOf(v, groupOf(v.title)).forEach(function (r, ri) { r.groupStart = vi > 0 && ri === 0; rows.push(r); });
+    });
+    out.push({ label: null, title: g.title, headers: ['Model'].concat(views[0].headers), bodyCol: 0, rows: rows });
+  });
+  return out;
+}
+// The same tables as HTML with inline styles, for the print fallback window.
+function pdfTablesHtml(run) {
+  var tabs = pdfTables(run);
+  if (!tabs.length) return '';
+  var h = '<div style="page-break-before:always"></div><h2>Sizing Tables</h2>';
+  if (run.caption) h += '<p style="font-size:9px;color:#6b7280">' + esc(run.caption) + '</p>';
+  tabs.forEach(function (t) {
+    if (t.label) h += '<h3 style="font-size:11px;margin:14px 0 4px">' + esc(t.label) + '</h3>';
+    if (t.title) h += '<h3 style="font-size:10px;margin:10px 0 4px">' + esc(t.title) + '</h3>';
+    h += '<table class="st"><tr>' + t.headers.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr>';
+    t.rows.forEach(function (r) {
+      var col = !r.will.length ? '#111827' : (r.anyNo ? '#a01e28' : '#177233');
+      var gs = r.groupStart ? 'border-top:1.5px solid #787c87;' : '';
+      h += '<tr style="color:' + col + '">';
+      r.cells.forEach(function (c, i) {
+        if (t.bodyCol === i) {
+          if (r.bodyFirst) h += '<td rowspan="' + r.bodySpan + '" style="' + gs + 'color:#111827;font-weight:bold;vertical-align:middle;border-right:0.5px solid #e5e7eb">' + esc(c) + '</td>';
+          return;
+        }
+        if (r.will.indexOf(i) !== -1 && (c === 'Yes' || c === 'No')) {
+          var yes = c === 'Yes';
+          h += '<td style="' + gs + '"><span style="padding:1px 6px;border-radius:4px;font-weight:bold;background:' + (yes ? '#e0f7e7' : '#ffe6e6') +
+            ';color:' + (yes ? '#177233' : '#a01e28') + '">' + c + '</span></td>';
+          return;
+        }
+        h += '<td style="' + gs + '">' + esc(c) + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</table>';
+  });
+  return h;
+}
+
 
 // ---- PDF summary (same layout as the Streamlit build_summary_pdf) ----
 function downloadPdf() {
@@ -1003,6 +1122,98 @@ function downloadPdf() {
     section('Sizing Adjustments/Details');
     if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
 
+    // Sizing tables, from a new page: as the page shows them, with each row
+    // green or red, Yes/No as coloured pills and, on the 143 and 496, a Body
+    // Size column with a solid line between body sizes. The header row repeats
+    // on every page a table runs onto, and so does the body size.
+    var pdfTabs = pdfTables(lastRun);
+    if (pdfTabs.length) {
+      var GREEN = [23, 114, 51], RED = [160, 30, 40], GREEN_BG = [224, 247, 231], RED_BG = [255, 230, 230];
+      var HEAD_BG = [240, 242, 246], HEAD_INK = [75, 85, 99], SOLID = [120, 124, 135];
+      var pageTop = 0.5 * 72 + 6, pageBottom = doc.internal.pageSize.getHeight() - 0.5 * 72;
+      var subhead = function (text, size) {
+        checkPage(40);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(size);
+        doc.setTextColor(DARK[0], DARK[1], DARK[2]);
+        doc.text(text, marginX, y + 9); y += 15;
+      };
+      var pdfTable = function (t) {
+        var rowH = 15;
+        doc.setFontSize(8);
+        var w = t.headers.map(function (hd, i) {
+          doc.setFont('helvetica', 'bold');
+          var m = doc.getTextWidth(hd);
+          t.rows.forEach(function (r) { m = Math.max(m, doc.getTextWidth(String(r.cells[i])) + (r.will.indexOf(i) !== -1 ? 8 : 0)); });
+          return m + 16;
+        });
+        var tot = w.reduce(function (a, b) { return a + b; }, 0);
+        w = w.map(function (x) { return x * availW / tot; });
+        var xs = [marginX];
+        for (var i = 0; i < w.length; i++) xs.push(xs[i] + w[i]);
+        var head = function () {
+          doc.setFillColor(HEAD_BG[0], HEAD_BG[1], HEAD_BG[2]);
+          doc.rect(marginX, y, availW, rowH, 'F');
+          doc.setFont('helvetica', 'bold'); doc.setFontSize(8);
+          doc.setTextColor(HEAD_INK[0], HEAD_INK[1], HEAD_INK[2]);
+          for (var c = 0; c < t.headers.length; c++) doc.text(t.headers[c], xs[c] + 6, y + 10.3);
+          y += rowH;
+        };
+        if (y + rowH * 2 > pageBottom) { doc.addPage(); y = pageTop; }
+        head();
+        t.rows.forEach(function (r, ri) {
+          var newPage = false;
+          if (y + rowH > pageBottom) { doc.addPage(); y = pageTop; head(); newPage = true; }
+          if (r.groupStart && !newPage) {
+            doc.setDrawColor(SOLID[0], SOLID[1], SOLID[2]); doc.setLineWidth(1.2);
+            doc.line(marginX, y, marginX + availW, y);
+          }
+          var ink = !r.will.length ? DARK : (r.anyNo ? RED : GREEN);
+          doc.setFontSize(8);
+          r.cells.forEach(function (cell, c) {
+            var text = String(cell);
+            if (t.bodyCol === c) {
+              if (r.bodyFirst || newPage) {
+                doc.setFont('helvetica', 'bold'); doc.setTextColor(DARK[0], DARK[1], DARK[2]);
+                doc.text(text, xs[c] + 6, y + 10.3);
+              }
+              return;
+            }
+            if (r.will.indexOf(c) !== -1 && (text === 'Yes' || text === 'No')) {
+              var yes = text === 'Yes', bg = yes ? GREEN_BG : RED_BG, fg = yes ? GREEN : RED;
+              doc.setFont('helvetica', 'bold');
+              doc.setFillColor(bg[0], bg[1], bg[2]);
+              doc.roundedRect(xs[c] + 3, y + 2.5, doc.getTextWidth(text) + 8, rowH - 5, 2, 2, 'F');
+              doc.setTextColor(fg[0], fg[1], fg[2]);
+              doc.text(text, xs[c] + 7, y + 10.3);
+              return;
+            }
+            doc.setFont('helvetica', 'normal'); doc.setTextColor(ink[0], ink[1], ink[2]);
+            doc.text(text, xs[c] + 6, y + 10.3);
+          });
+          y += rowH;
+          var next = t.rows[ri + 1];
+          var merged = t.bodyCol !== null && next && !next.bodyFirst;
+          doc.setDrawColor(LINE[0], LINE[1], LINE[2]); doc.setLineWidth(0.4);
+          doc.line(merged ? xs[t.bodyCol + 1] : marginX, y, marginX + availW, y);
+          if (t.bodyCol !== null) doc.line(xs[t.bodyCol + 1], y - rowH, xs[t.bodyCol + 1], y);
+        });
+        y += 8;
+      };
+      doc.addPage(); y = pageTop;
+      section('Sizing Tables');
+      if (lastRun.caption) {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+        doc.setTextColor(GREY[0], GREY[1], GREY[2]);
+        var cap = doc.splitTextToSize(lastRun.caption, availW);
+        doc.text(cap, marginX, y + 8); y += cap.length * 9.5 + 6;
+      }
+      pdfTabs.forEach(function (t) {
+        if (t.label) subhead(t.label, 9.5);
+        if (t.title) subhead(t.title, 8.5);
+        pdfTable(t);
+      });
+    }
+
     doc.save('USG_Sizing_Tool_Output.pdf');
   } catch (e) {
     printFallback();
@@ -1013,7 +1224,7 @@ function printFallback() {
   if (!lastRun) return;
   var w = window.open('', '_blank');
   if (!w) { window.alert('Could not generate PDF: please allow pop-ups or check that the PDF library can load.'); return; }
-  var h = '<html><head><title>USG Sizing Tool</title><style>body{font-family:Helvetica,Arial,sans-serif;margin:40px;color:#111827}h1{color:#1F3864;font-size:20px;margin:0}h2{color:#e85d26;font-size:12px;margin:26px 0 6px}table{width:100%;border-collapse:collapse;font-size:9px}td{border-bottom:0.5px solid #e5e7eb;padding:3px 0;vertical-align:top}td:first-child{font-weight:bold;width:40%}.gen{color:#6b7280;font-size:8px}</style></head><body>';
+  var h = '<html><head><title>USG Sizing Tool</title><style>body{font-family:Helvetica,Arial,sans-serif;margin:40px;color:#111827}h1{color:#1F3864;font-size:20px;margin:0}h2{color:#e85d26;font-size:12px;margin:26px 0 6px}table{width:100%;border-collapse:collapse;font-size:9px}td{border-bottom:0.5px solid #e5e7eb;padding:3px 0;vertical-align:top}td:first-child{font-weight:bold;width:40%}.gen{color:#6b7280;font-size:8px}table.st td,table.st th{font-weight:normal;width:auto;padding:3px 6px;text-align:left}table.st th{background:#f0f2f6;color:#4b5563;font-weight:bold}</style></head><body>';
   h += '<h1>USG Sizing Tool</h1><div>Model 121/122 Sizing Tool</div><div class="gen">Generated ' + new Date().toLocaleString() + '</div>';
   var kv = function (pairs) { var t = '<table>'; for (var i = 0; i < pairs.length; i++) t += '<tr><td>' + esc(pairs[i].label) + '</td><td>' + esc(pairs[i].value) + '</td></tr>'; return t + '</table>'; };
   var li = function (items) { var t = '<table>'; for (var i = 0; i < items.length; i++) t += '<tr><td style="font-weight:normal;width:auto">' + esc(items[i]) + '</td></tr>'; return t + '</table>'; };
@@ -1025,6 +1236,7 @@ function printFallback() {
   h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
   h += '<h2>Pipe Size Requirements</h2>' + (lastRun.pipeNote ? li([lastRun.pipeNote]) : 'None');
   h += '<h2>Sizing Adjustments/Details</h2>' + kv(lastRun.adjustments);
+  h += pdfTablesHtml(lastRun);
   h += '</body></html>';
   w.document.write(h);
   w.document.close();
