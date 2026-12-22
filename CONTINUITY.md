@@ -857,23 +857,44 @@ heading, styled as in the relief valve sizing tool: a plain white button,
 
 ### Inputs
 
+Since 22 December 2026 every block (both sites) uses one design for its
+inputs, replacing the original Streamlit-style layout: a single bordered form
+(`usg-sheet`) in sections, each named in a light band across its top
+(`usg-fs-head`), with its fields below (`usg-fs-panel`). Labels sit above
+their boxes.
+
 | Section | Holds |
 | --- | --- |
-| **Pressures & Flow** | left: inlet, outlet and MAIP, each `label: [value] [units]`; right: max gas load/flow rate, then min (where the tool has one), then the gas load units |
-| **Design Parameters** | pipe size, and the RPC model on the RPC. The 441/461 has none, so the heading is absent there |
-| **Overpressure Protection** | required?, then partial IRV or the IRV-vs-monitor preference |
-| **Load Type** | generator/boiler question and the % of load |
-| **Gas Type** | gas type and specific gravity |
-| **⚙️ Advanced Settings** | collapsible, closed to begin with: V-Port preference and 441/461-vs-121/122 priority (where present), the IRV limit (when applicable), oversize override, altitude and atmospheric pressure |
+| **Pressure** | inlet, outlet and MAIP in one row, each a value box with its units fused on the right (`usg-ig`) |
+| **Gas Load/Flow Rate** | max flow, min flow (121, 441/461, general), units, in one row |
+| **Overpressure Protection** | "required?" on the left; on the right the follow-up that applies: partial IRV when No (046, 143, 243, 496, general), IRV-vs-monitor when Yes (046, 243, general). The 121, 441/461 and RPC have no follow-up |
+| **Application** | left: RPC model (RPC), pipe size (all but the 441/461), gas type with specific gravity under it when Other; right: generator/boiler with the % slider under it when Yes |
+| **⚙️ Advanced Settings** | a section of the form that is collapsed to begin with: V-Port preference and 441/461-vs-121/122 priority where present and the IRV limit (046, 143, 243, 496, general) on the left; oversize override (+ slider) and altitude (+ atmospheric pressure) on the right. Tools with none of the left-hand settings put oversizing left and altitude right |
 
-Pressures & Flow sits in the same two columns as the sections below, so the
-gas load lines up with Load Type at every width. Each side is a grid with a
-label column; pressure fields are 120 px, gas load fields 140 px, unit
-dropdowns 110 px. Below 1,060 px wide each label moves above its fields — the
-pressures side needs about 470 px to keep its longest label on one line.
-Tools without a min gas load put the units on the second line; every tool has a
-MAIP, so the pressures side always sets the section's height and the sections
-below sit in the same place in every tool.
+Then **Run Sizing** (navy, left-aligned) in a footer band. Before the first
+run the results area shows a "No results yet" panel.
+
+* Yes/No and other choices are segmented buttons (`usg-seg`) over the native
+  radio inputs, which stay in the page, so the script and keyboard use them as
+  before. The long IRV/monitor choice stacks (`usg-seg-stack`).
+* A question revealed by an earlier answer sits in a light blue panel
+  (`usg-f-follow`).
+* Required fields get a red "Required" tag (from the `usg-req` class the script
+  toggles); max allowable inlet pressure and min flow carry a grey "Optional" tag.
+* The 143 and 496 IRV limit stays in Advanced Settings, inside
+  `usg-opp-yes-block` (so it appears when protection is Yes); on the 046, 243
+  and general tool it is `usg-irv-input-block`.
+* Every input kept its id, name, options and value, which is all the script and
+  the browser test rely on, so neither changed. Labels and Details text are
+  unchanged. The layout was generated from each block's own controls by
+  `sheet_all.py` (kept outside the repo).
+* The look (navy `#1f3864`, outlined white boxes with a navy focus ring, system
+  font, smaller headings, restyled alerts, selection card and table headers) is
+  one CSS block at the end of each block's styles, headed "DESIGN (22 December
+  2026)"; it overrides the older rules above it, which were left in place.
+  Green and red Yes/No in the sizing tables are unchanged.
+* Narrower screens: below 860 px the pressure row becomes two columns; below
+  600 px every row is one column and Run Sizing spans the width.
 
 ### Details under inputs, and the Regulator Selection card
 
@@ -887,9 +908,7 @@ repo).
   December 2026 (the Details carry their text); "Oversize regulator by:" was
   the one input with only a tooltip, and its advice ("Recommended to oversize
   the regulator by 20-30%") became its Details.
-  In Pressures & Flow the toggle takes its own grid row under the field line
-  (`usg-pf-details`, `grid-column: 1 / -1`), so the label | value | units
-  columns do not shift. Inputs with Details: inlet, outlet, MAIP, min gas load,
+  Inputs with Details: inlet, outlet, MAIP, min gas load,
   pipe size, overpressure protection, partial IRV, IRV-vs-monitor priority,
   generator/boiler, V-Port, 441/461-vs-121/122, IRV limit, oversize override —
   whichever the tool has.
@@ -911,13 +930,14 @@ repo).
 * The blocks grew to about 87 KB (HSC) and 58 KB (USG); the browser test's
   "block carries no capacity data" limit was raised from 80,000 to 120,000
   bytes. An inlined algorithm would add several hundred KB, so the check still
-  catches that.
+  catches that. With the 22 December 2026 design the HSC blocks are 94-111 KB and the
+  USG blocks 66-83 KB, so the largest (the 243 and 046) are within about 9 KB
+  of the limit; raise it again if a later change needs the room.
 
 Advanced Settings is a native `<details>`, so it works by keyboard and screen
 reader. Everything in it keeps its default and is sent whether or not the
 section was opened; a value set and then closed away still applies, and shows
-in the PDF's input summary. On the 441/461 it sits in the left column, under
-Overpressure Protection.
+in the PDF's input summary.
 
 The general tool's model question reads "Prioritize choosing 441/461 model or
 121/122 model?" with **Model 441/461** the default; the options carry the values

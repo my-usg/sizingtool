@@ -39,160 +39,140 @@
     compares every USG regulator and recommends one for your conditions.
   </p>
 
-  <h2 class="usg-h2">&#128203; Inputs</h2>
-
-  <p class="usg-group-label"><strong>Pressures &amp; Flow</strong></p>
-  <!-- Each line reads: label, value, units. Pressures on the left, gas load
-       on the right. On narrower screens each label moves above its fields. -->
-  <div class="usg-row usg-cols-2 usg-pf">
-    <div class="usg-col">
-    <div class="usg-pf-side usg-pf-pressures">
-      <label class="usg-label" id="usg-label-inlet" for="usg-inlet">Inlet Pressure:</label>
-      <div class="usg-numwrap"><input type="number" id="usg-inlet" min="0" max="1000" step="0.1" value="0.0"></div>
-      <select id="usg-inlet-units">
-        <option>psi</option><option>bar</option><option>kPa</option>
-      </select>
-      <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is the inlet pressure that is used to determine the regulator's capacity. Enter the minimum inlet pressure.</p></details>
-      <label class="usg-label" id="usg-label-outlet" for="usg-outlet">Outlet Pressure:</label>
-      <div class="usg-numwrap"><input type="number" id="usg-outlet" min="0" max="1000" step="0.1" value="0.0"></div>
-      <select id="usg-outlet-units">
-        <option>psi</option><option>in wc</option><option>oz</option><option>bar</option><option>kPa</option>
-      </select>
-      <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Enter the pressure the regulator will be set to. If using a monitor for overpressure protection, enter the worker regulator setpoint here.</p></details>
-      <label class="usg-label" for="usg-maop">Max Allowable Inlet Pressure:</label>
-      <div class="usg-numwrap"><input type="number" id="usg-maop" min="0" max="1000" step="any" value="0"></div>
-      <select id="usg-maop-units">
-        <option>psi</option><option>bar</option><option>kPa</option>
-      </select>
-      <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is the max inlet pressure the regulator can see, typically the MAOP of the gas system that is feeding the regulator. The model, body and orifice selected will be able to handle this inlet pressure.</p><p class="usg-note"><b>Note:</b> If 0 is entered, this will default to the inlet pressure entered above.</p></details>
+  <!-- Inputs: one form in sections, each named in a band across its top,
+       fields below. Every input keeps its id, name and value, which is all
+       the script and the tests rely on. -->
+  <div class="usg-sheet">
+  <section class="usg-fs">
+    <div class="usg-fs-head"><p class="usg-fs-title">Pressure</p></div>
+    <div class="usg-fs-panel">
+      <div class="usg-grid3 usg-grid-p">
+        <div class="usg-f">
+          <label class="usg-label" id="usg-label-inlet" for="usg-inlet">Inlet Pressure:</label>
+          <div class="usg-ig"><input type="number" id="usg-inlet" min="0" max="1000" step="0.1" value="0.0"><select id="usg-inlet-units" aria-label="Inlet pressure units"><option>psi</option><option>bar</option><option>kPa</option></select></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is the inlet pressure that is used to determine the regulator's capacity. Enter the minimum inlet pressure.</p></details>
+        </div>
+        <div class="usg-f">
+          <label class="usg-label" id="usg-label-outlet" for="usg-outlet">Outlet Pressure:</label>
+          <div class="usg-ig"><input type="number" id="usg-outlet" min="0" max="1000" step="0.1" value="0.0"><select id="usg-outlet-units" aria-label="Outlet pressure units"><option>psi</option><option>in wc</option><option>oz</option><option>bar</option><option>kPa</option></select></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Enter the pressure the regulator will be set to. If using a monitor for overpressure protection, enter the worker regulator setpoint here.</p></details>
+        </div>
+        <div class="usg-f">
+          <label class="usg-label" for="usg-maop">Max Allowable Inlet Pressure: <span class="usg-tag">Optional</span></label>
+          <div class="usg-ig"><input type="number" id="usg-maop" min="0" max="1000" step="any" value="0"><select id="usg-maop-units" aria-label="Max allowable inlet pressure units"><option>psi</option><option>bar</option><option>kPa</option></select></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is the max inlet pressure the regulator can see, typically the MAOP of the gas system that is feeding the regulator. The model, body and orifice selected will be able to handle this inlet pressure.</p><p class="usg-note"><b>Note:</b> If 0 is entered, this will default to the inlet pressure entered above.</p></details>
+        </div>
+      </div>
     </div>
+  </section>
+  <section class="usg-fs">
+    <div class="usg-fs-head"><p class="usg-fs-title">Gas Load/Flow Rate</p></div>
+    <div class="usg-fs-panel">
+      <div class="usg-grid3">
+        <div class="usg-f">
+          <label class="usg-label" id="usg-label-flow" for="usg-flow">Max Gas Load/Flow Rate:</label>
+          <div class="usg-ig usg-ig-solo"><input type="number" id="usg-flow" min="0" max="10000000000" step="50" value="0"></div>
+        </div>
+        <div class="usg-f">
+          <label class="usg-label" for="usg-minflow">Min Gas Load/Flow Rate: <span class="usg-tag">Optional</span></label>
+          <div class="usg-ig usg-ig-solo"><input type="number" id="usg-minflow" min="0" max="10000000000" step="50" value="0"></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is only used for Model 441, 461, 121 and 122 regulators. These regulators are sized for a 20:1 turndown without a V-Port and 40:1 with a V-Port.</p><p class="usg-note"><b>Note:</b> If 0 is entered, this will default to the max gas load/flow rate.</p></details>
+        </div>
+        <div class="usg-f">
+          <label class="usg-label" for="usg-flow-units">Gas Load/Flow Rate Units:</label>
+          <select id="usg-flow-units"><option>CFH</option><option>CMH</option><option>BTUH</option></select>
+        </div>
+      </div>
     </div>
-    <div class="usg-col">
-    <div class="usg-pf-side usg-pf-load">
-      <label class="usg-label" id="usg-label-flow" for="usg-flow">Max Gas Load/Flow Rate:</label>
-      <div class="usg-numwrap"><input type="number" id="usg-flow" min="0" max="10000000000" step="50" value="0"></div>
-      <label class="usg-label" for="usg-minflow">Min Gas Load/Flow Rate:</label>
-      <div class="usg-numwrap"><input type="number" id="usg-minflow" min="0" max="10000000000" step="50" value="0"></div>
-      <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is only used for Model 441, 461, 121 and 122 regulators. These regulators are sized for a 20:1 turndown without a V-Port and 40:1 with a V-Port.</p><p class="usg-note"><b>Note:</b> If 0 is entered, this will default to the max gas load/flow rate.</p></details>
-      <label class="usg-label" for="usg-flow-units">Gas Load/Flow Rate Units:</label>
-      <select id="usg-flow-units">
-        <option>CFH</option><option>CMH</option><option>BTUH</option>
-      </select>
+  </section>
+  <section class="usg-fs">
+    <div class="usg-fs-head"><p class="usg-fs-title">Overpressure Protection</p></div>
+    <div class="usg-fs-panel">
+      <div class="usg-grid2">
+        <div>
+        <div class="usg-f">
+          <label class="usg-label">Overpressure protection required?</label>
+          <div class="usg-seg" role="radiogroup"><label class="usg-seg-opt"><input type="radio" name="usg-opp" value="No" checked><span>No</span></label><label class="usg-seg-opt"><input type="radio" name="usg-opp" value="Yes"><span>Yes</span></label></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will size two regulators as a worker-monitor set. The monitor regulator is set slightly higher than the worker regulator and will control the pressure if the worker regulator fails.</p></details>
+        </div>
+        </div>
+        <div>
+        </div>
+      </div>
     </div>
+  </section>
+  <section class="usg-fs">
+    <div class="usg-fs-head"><p class="usg-fs-title">Application</p></div>
+    <div class="usg-fs-panel">
+      <div class="usg-grid2">
+        <div>
+        <div class="usg-f">
+          <label class="usg-label" for="usg-gastype">Gas type</label>
+          <select id="usg-gastype"><option>Natural Gas</option><option>Propane</option><option>Other</option></select>
+        </div>
+        <div id="usg-sg-block" style="display:none">
+        <div class="usg-f usg-f-follow usg-f-narrow">
+          <label class="usg-label" for="usg-sg">Specific gravity</label>
+          <div class="usg-ig usg-ig-solo"><input type="number" id="usg-sg" min="0.01" max="10" step="0.01" value="0.60"></div><div class="usg-alert usg-info usg-inline-alert">Contact USG for regulator compatibility with gases other than methane or propane.</div>
+        </div>
+        </div>
+        </div>
+        <div>
+        <div class="usg-f">
+          <label class="usg-label">Feeding a generator or high-efficiency boiler?</label>
+          <div class="usg-seg" role="radiogroup"><label class="usg-seg-opt"><input type="radio" name="usg-higheff" value="No" checked><span>No</span></label><label class="usg-seg-opt"><input type="radio" name="usg-higheff" value="Yes"><span>Yes</span></label></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will size for double the load of the generator or boiler.</p><p class="usg-note">If no, the program will size for 125% of the entered gas load/flow rate.</p></details>
+        </div>
+        <div class="usg-f usg-f-follow usg-f-narrow" id="usg-pload-block" style="display:none">
+          <label class="usg-label" for="usg-pload">% of total load feeding high-efficiency appliances</label>
+          <div class="usg-sliderwrap"><input type="range" id="usg-pload" min="0" max="100" step="1" value="100"><span class="usg-slider-val" id="usg-pload-val">100</span></div>
+        </div>
+        </div>
+      </div>
     </div>
+  </section>
+  <details class="usg-fs usg-fs-adv">
+    <summary class="usg-fs-head"><p class="usg-fs-title"><span aria-hidden="true">&#9881;&#65039;</span> Advanced Settings <span class="usg-adv-chev" aria-hidden="true">&#8250;</span></p></summary>
+    <div class="usg-fs-panel">
+      <div class="usg-grid2 usg-grid-adv">
+        <div>
+        <div class="usg-f">
+          <label class="usg-label">Standard or V-Port orifice preferred?</label>
+          <div class="usg-seg" role="radiogroup"><label class="usg-seg-opt"><input type="radio" name="usg-vp" value="Standard" checked><span>Standard</span></label><label class="usg-seg-opt"><input type="radio" name="usg-vp" value="V-Port"><span>V-Port</span></label></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">The V-Port allows for increased turndown and helps reduce outlet pressure pulsation. If the preferred orifice cannot be sized the tool falls back to the other.</p><p class="usg-note"><b>Note:</b> Only applicable to Model 441, 461 and 121 regulators.</p></details>
+        </div>
+        </div>
+        <div>
+        <div class="usg-f">
+          <label class="usg-label">Override percentage regulator is oversized by?</label>
+          <div class="usg-seg" role="radiogroup"><label class="usg-seg-opt"><input type="radio" name="usg-override" value="No" checked><span>No</span></label><label class="usg-seg-opt"><input type="radio" name="usg-override" value="Yes"><span>Yes</span></label></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Default is set to 25% unless a high-efficiency boiler or generator is used.</p></details>
+        </div>
+        <div class="usg-f usg-f-follow usg-f-narrow" id="usg-oversize-block" style="display:none">
+          <label class="usg-label" for="usg-oversize">Oversize regulator by:</label>
+          <div class="usg-sliderwrap"><input type="range" id="usg-oversize" min="0" max="100" step="1" value="25"><span class="usg-slider-val" id="usg-oversize-val">25</span></div>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Recommended to oversize the regulator by 20-30%.</p></details>
+        </div>
+        <div class="usg-f">
+          <label class="usg-label">Altitude above 3,000 feet or atmospheric pressure below 13 psi</label>
+          <div class="usg-seg" role="radiogroup"><label class="usg-seg-opt"><input type="radio" name="usg-elevation" value="No" checked><span>No</span></label><label class="usg-seg-opt"><input type="radio" name="usg-elevation" value="Yes"><span>Yes</span></label></div>
+        </div>
+        <div class="usg-f usg-f-follow usg-f-narrow" id="usg-patm-block" style="display:none">
+          <label class="usg-label" for="usg-patm">Atmospheric Pressure (psi)</label>
+          <div class="usg-ig usg-ig-solo"><input type="number" id="usg-patm" min="8.80" max="14.73" step="0.01" value="14.40"></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </details>
+  <div class="usg-sheet-foot">
+    <button type="button" class="usg-btn usg-btn-primary" id="usg-run-btn">Run Sizing</button>
   </div>
-
-  <div class="usg-row usg-cols-2 usg-top-gap">
-    <div class="usg-col">
-      <p class="usg-group-label"><strong>Overpressure Protection</strong></p>
-
-      <div class="usg-widget">
-        <label class="usg-label">Overpressure protection required?</label>
-        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will size two regulators as a worker-monitor set. The monitor regulator is set slightly higher than the worker regulator and will control the pressure if the worker regulator fails.</p></details>
-        <div class="usg-radio-group">
-          <label class="usg-radio"><input type="radio" name="usg-opp" value="No" checked><span>No</span></label>
-          <label class="usg-radio"><input type="radio" name="usg-opp" value="Yes"><span>Yes</span></label>
-        </div>
-      </div>
-
-      <!-- Advanced Settings: closed to begin with. Everything in it still has
-           its default and is sent with every run, opened or not. -->
-      <details class="usg-advanced">
-        <summary class="usg-group-label usg-group-next usg-adv-summary"><span class="usg-adv-chevron" aria-hidden="true">&#8250;</span><strong>⚙️ Advanced Settings</strong></summary>
-        <div class="usg-adv-body">
-
-      <div class="usg-widget">
-        <label class="usg-label">Standard or V-Port orifice preferred?</label>
-        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">The V-Port allows for increased turndown and helps reduce outlet pressure pulsation. If the preferred orifice cannot be sized the tool falls back to the other.</p><p class="usg-note"><b>Note:</b> Only applicable to Model 441, 461 and 121 regulators.</p></details>
-        <div class="usg-radio-group">
-          <label class="usg-radio"><input type="radio" name="usg-vp" value="Standard" checked><span>Standard</span></label>
-          <label class="usg-radio"><input type="radio" name="usg-vp" value="V-Port"><span>V-Port</span></label>
-        </div>
-      </div>
-
-      <div class="usg-widget">
-        <label class="usg-label">Override percentage regulator is oversized by?</label>
-        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Default is set to 25% unless a high-efficiency boiler or generator is used.</p></details>
-        <div class="usg-radio-group">
-          <label class="usg-radio"><input type="radio" name="usg-override" value="No" checked><span>No</span></label>
-          <label class="usg-radio"><input type="radio" name="usg-override" value="Yes"><span>Yes</span></label>
-        </div>
-      </div>
-
-      <div class="usg-widget" id="usg-oversize-block" style="display:none">
-        <label class="usg-label">Oversize regulator by:</label>
-        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Recommended to oversize the regulator by 20-30%.</p></details>
-        <div class="usg-sliderwrap">
-          <input type="range" id="usg-oversize" min="0" max="100" step="1" value="25">
-          <span class="usg-slider-val" id="usg-oversize-val">25</span>
-        </div>
-      </div>
-
-      <div class="usg-widget">
-        <label class="usg-label">Altitude above 3,000 feet or atmospheric pressure below 13 psi</label>
-        <div class="usg-radio-group">
-          <label class="usg-radio"><input type="radio" name="usg-elevation" value="No" checked><span>No</span></label>
-          <label class="usg-radio"><input type="radio" name="usg-elevation" value="Yes"><span>Yes</span></label>
-        </div>
-      </div>
-
-      <div class="usg-widget usg-halfwidth" id="usg-patm-block" style="display:none">
-        <label class="usg-label">Atmospheric Pressure (psi)</label>
-        <div class="usg-numwrap">
-          <input type="number" id="usg-patm" min="8.80" max="14.73" step="0.01" value="14.40">
-        </div>
-      </div>
-        </div>
-      </details>
-    </div>
-
-    <div class="usg-col">
-      <p class="usg-group-label"><strong>Load Type</strong></p>
-
-      <div class="usg-widget">
-        <label class="usg-label">Feeding a generator or high-efficiency boiler?</label>
-        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will size for double the load of the generator or boiler.</p><p class="usg-note">If no, the program will size for 125% of the entered gas load/flow rate.</p></details>
-        <div class="usg-radio-group">
-          <label class="usg-radio"><input type="radio" name="usg-higheff" value="No" checked><span>No</span></label>
-          <label class="usg-radio"><input type="radio" name="usg-higheff" value="Yes"><span>Yes</span></label>
-        </div>
-      </div>
-
-      <div class="usg-widget" id="usg-pload-block" style="display:none">
-        <label class="usg-label">% of total load feeding high-efficiency appliances</label>
-        <div class="usg-sliderwrap">
-          <input type="range" id="usg-pload" min="0" max="100" step="1" value="100">
-          <span class="usg-slider-val" id="usg-pload-val">100</span>
-        </div>
-      </div>
-
-      <p class="usg-group-label usg-group-next"><strong>Gas Type</strong></p>
-
-      <div class="usg-widget usg-halfwidth">
-        <label class="usg-label">Gas type</label>
-        <select id="usg-gastype">
-          <option>Natural Gas</option><option>Propane</option><option>Other</option>
-        </select>
-      </div>
-
-      <div id="usg-sg-block" style="display:none">
-        <div class="usg-widget usg-halfwidth">
-          <label class="usg-label">Specific gravity</label>
-          <div class="usg-numwrap">
-            <input type="number" id="usg-sg" min="0.01" max="10" step="0.01" value="0.60">
-          </div>
-        </div>
-        <div class="usg-alert usg-info">Contact USG for regulator compatibility with gases other than methane or propane.</div>
-      </div>
-
-    </div>
   </div>
-
-  <button type="button" class="usg-btn usg-btn-primary" id="usg-run-btn">&#9654;&nbsp; Run Sizing</button>
   <hr class="usg-hr">
 
   <div id="usg-output">
-    <div class="usg-alert usg-info">&#11014;&#65039;&nbsp; Fill in the inputs above and click <strong>Run Sizing</strong>.</div>
+    <div class="usg-empty"><p class="usg-empty-title">No results yet</p><p class="usg-empty-sub">Fill in the inputs and choose Run Sizing. The regulator selection, part numbers and sizing tables appear here.</p></div>
   </div>
 </div>
 
@@ -492,6 +472,138 @@
 #usg-sizing-tool .usg-copy:hover { border-color: rgb(255, 75, 75) !important; color: rgb(255, 75, 75) !important; }
 #usg-sizing-tool .usg-copy:focus-visible { outline: 2px solid #21417F; outline-offset: 2px; }
 #usg-sizing-tool .usg-copy.is-done { border-color: rgb(23, 114, 51) !important; color: rgb(23, 114, 51) !important; }
+
+/* ==== DESIGN (22 December 2026) =============================================
+   Replaces the original Streamlit look (red accent, grey filled boxes, Source
+   Sans) with a quieter navy palette, outlined fields and a form-sheet layout:
+   each input section named in a band across its top. This block comes last,
+   so where it repeats a selector from above it wins. Yes/No
+   colours in tables stay green and red: they carry meaning. */
+#usg-sizing-tool {
+  --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --line-2: #d1d5db;
+  --navy: #1f3864; --navy-2: #2a4a80; --navy-tint: #eef2f8; --surface: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+}
+#usg-sizing-tool h1.usg-h1 { font-size: 32px !important; font-weight: 700 !important; color: var(--ink) !important; letter-spacing: -0.01em !important; padding: 12px 0 18px !important; }
+#usg-sizing-tool h2.usg-h2, #usg-sizing-tool h3.usg-h3 { font-size: 21px !important; font-weight: 650 !important; color: var(--ink) !important; padding: 8px 0 10px !important; letter-spacing: -0.005em !important; }
+#usg-sizing-tool .usg-hr { border-top: 1px solid var(--line); margin: 28px 0 20px; }
+#usg-sizing-tool .usg-label { font-size: 14px !important; font-weight: 600 !important; color: var(--ink) !important; margin: 0 0 6px !important; min-height: 0; }
+#usg-sizing-tool .usg-req { color: #b42318 !important; }
+#usg-sizing-tool .usg-req::after { content: "Required"; display: inline-block; margin-left: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: #b42318; background: #fef3f2; border: 1px solid #fecdca; border-radius: 999px; padding: 0 7px; line-height: 17px; vertical-align: 1px; }
+/* Fields: outlined, white, a navy focus ring. */
+#usg-sizing-tool input[type="number"], #usg-sizing-tool select {
+  height: 42px; background: #fff; color: var(--ink); border: 1px solid var(--line-2); border-radius: 8px;
+  font-size: 15px !important; padding: 8px 12px; box-shadow: 0 1px 1px rgba(16, 24, 40, 0.04);
+}
+#usg-sizing-tool input[type="number"]:focus, #usg-sizing-tool select:focus { border-color: var(--navy-2); box-shadow: 0 0 0 3px rgba(42, 74, 128, 0.18); outline: none; }
+#usg-sizing-tool input[type="range"] { accent-color: var(--navy); }
+#usg-sizing-tool .usg-slider-val { color: var(--navy) !important; font-weight: 600; }
+#usg-sizing-tool .usg-slider-val::after { content: "%"; }
+/* Value and units fused into one box. */
+#usg-sizing-tool .usg-ig { display: flex; max-width: 260px; }
+#usg-sizing-tool .usg-ig-solo { max-width: 200px; }
+#usg-sizing-tool .usg-ig input[type="number"] { flex: 1 1 auto; min-width: 0; border-radius: 8px 0 0 8px; }
+#usg-sizing-tool .usg-ig-solo input[type="number"] { border-radius: 8px; }
+#usg-sizing-tool .usg-ig select { flex: 0 0 auto; width: auto; min-width: 84px; border-left: none; border-radius: 0 8px 8px 0; background-color: var(--surface); color: var(--muted); font-weight: 600; }
+#usg-sizing-tool .usg-ig:focus-within select { border-color: var(--navy-2); }
+#usg-sizing-tool .usg-f > select { max-width: 200px; }
+/* Buttons. */
+#usg-sizing-tool .usg-btn { border-radius: 8px !important; border: 1px solid var(--line-2); color: var(--ink) !important; font-size: 15px !important; font-weight: 600 !important; padding: 9px 16px !important; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05); }
+#usg-sizing-tool .usg-btn:hover { border-color: var(--navy-2); color: var(--navy) !important; background: #fff; }
+#usg-sizing-tool .usg-btn-primary { background: var(--navy) !important; border-color: var(--navy) !important; color: #fff !important; padding: 11px 26px !important; }
+#usg-sizing-tool .usg-btn-primary:hover { background: var(--navy-2) !important; border-color: var(--navy-2) !important; color: #fff !important; }
+#usg-sizing-tool .usg-btn-primary:focus-visible, #usg-sizing-tool .usg-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(42, 74, 128, 0.3); }
+/* Details toggles. */
+#usg-sizing-tool .usg-details { margin: 6px 0 0; }
+#usg-sizing-tool .usg-details > summary { font-size: 13px !important; color: var(--navy-2) !important; font-weight: 500; }
+#usg-sizing-tool .usg-details > summary:hover { color: var(--navy) !important; text-decoration: underline; }
+#usg-sizing-tool .usg-note { font-size: 13.5px !important; color: var(--muted) !important; max-width: 520px; }
+#usg-sizing-tool .usg-note b { color: var(--ink) !important; }
+
+/* ---- the form sheet ---- */
+#usg-sizing-tool .usg-sheet { border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+#usg-sizing-tool .usg-fs { display: block; border-top: 1px solid var(--line); }
+#usg-sizing-tool .usg-sheet > .usg-fs:first-child { border-top: none; }
+/* Each section: its name in a band across the top, its fields below. */
+#usg-sizing-tool .usg-fs-head { padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--line); }
+#usg-sizing-tool .usg-fs-title { font-size: 17px !important; font-weight: 650 !important; color: var(--ink) !important; margin: 0 !important; line-height: 1.3; }
+#usg-sizing-tool .usg-fs-panel { padding: 20px 24px 4px; min-width: 0; }
+#usg-sizing-tool .usg-f { margin: 0 0 18px; min-width: 0; }
+#usg-sizing-tool .usg-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+#usg-sizing-tool .usg-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+#usg-sizing-tool .usg-grid-p .usg-ig { max-width: 100%; }
+#usg-sizing-tool .usg-tag { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 600; color: var(--muted); background: #f3f4f6; border-radius: 999px; padding: 0 7px; line-height: 17px; vertical-align: 1px; }
+/* A question revealed by the answer above it. */
+#usg-sizing-tool .usg-f-follow { margin-left: 2px; padding: 12px 16px; background: var(--navy-tint); border-radius: 8px; }
+#usg-sizing-tool .usg-f-narrow .usg-sliderwrap { max-width: 320px; }
+#usg-sizing-tool .usg-inline-alert { margin: 10px 0 0 !important; font-size: 13.5px !important; padding: 10px 12px !important; }
+/* Segmented choices over native radio buttons. */
+#usg-sizing-tool .usg-seg { display: inline-flex; padding: 3px; gap: 3px; background: #f3f4f6; border-radius: 9px; max-width: 100%; flex-wrap: wrap; }
+#usg-sizing-tool .usg-seg-opt { position: relative; margin: 0 !important; cursor: pointer; }
+#usg-sizing-tool .usg-seg-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+#usg-sizing-tool .usg-seg-opt span { display: block; padding: 6px 16px; border-radius: 7px; font-size: 14px !important; font-weight: 500; color: var(--muted) !important; white-space: nowrap; user-select: none; line-height: 1.45; }
+#usg-sizing-tool .usg-seg-opt:hover span { color: var(--ink) !important; }
+#usg-sizing-tool .usg-seg-opt input:checked + span { background: #fff; color: var(--navy) !important; font-weight: 650; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12), 0 0 0 1px rgba(16, 24, 40, 0.04); }
+#usg-sizing-tool .usg-seg-opt input:focus-visible + span { box-shadow: 0 0 0 2px var(--navy-2); }
+#usg-sizing-tool .usg-seg-stack { display: flex; flex-direction: column; width: 100%; max-width: 300px; }
+#usg-sizing-tool .usg-seg-stack .usg-seg-opt span { white-space: normal; }
+/* Advanced settings: a section of the sheet that opens from its left panel. */
+#usg-sizing-tool .usg-fs-adv > summary { list-style: none; cursor: pointer; user-select: none; }
+#usg-sizing-tool .usg-fs-adv > summary::-webkit-details-marker { display: none; }
+#usg-sizing-tool .usg-fs-adv > summary:hover .usg-fs-title { color: var(--navy) !important; }
+#usg-sizing-tool .usg-fs-adv > summary:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--navy-2); }
+#usg-sizing-tool .usg-adv-chev { display: inline-block; margin-left: 4px; color: var(--muted); transition: transform 0.15s ease; }
+#usg-sizing-tool .usg-fs-adv[open] .usg-adv-chev { transform: rotate(90deg); }
+#usg-sizing-tool .usg-fs-adv:not([open]) > summary { border-bottom: none; }
+#usg-sizing-tool .usg-sheet-foot { display: flex; justify-content: flex-start; padding: 16px 24px; border-top: 1px solid var(--line); background: var(--surface); }
+/* Before the first run. */
+#usg-sizing-tool .usg-empty { border: 1px dashed var(--line-2); border-radius: 12px; padding: 28px 24px; text-align: center; background: var(--surface); }
+#usg-sizing-tool .usg-empty-title { font-size: 16px !important; font-weight: 650 !important; color: var(--ink) !important; margin: 0 0 4px !important; }
+#usg-sizing-tool .usg-empty-sub { font-size: 14px !important; color: var(--muted) !important; margin: 0 auto !important; max-width: 520px; }
+
+/* ---- results, restyled to match ---- */
+#usg-sizing-tool .usg-alert { border-radius: 10px; font-size: 15px !important; border: 1px solid transparent; }
+#usg-sizing-tool .usg-success { background: #ecfdf3; border-color: #abefc6; color: #067647 !important; }
+#usg-sizing-tool .usg-error { background: #fef3f2; border-color: #fecdca; color: #b42318 !important; }
+#usg-sizing-tool .usg-warning { background: #fffaeb; border-color: #fedf89; color: #b54708 !important; }
+#usg-sizing-tool .usg-info { background: var(--navy-tint); border-color: #d5deec; color: var(--navy) !important; }
+#usg-sizing-tool .usg-rec-card { border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 10px; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04); }
+#usg-sizing-tool .usg-rec-line { font-size: 15px !important; color: var(--ink) !important; }
+#usg-sizing-tool .usg-copy:hover { border-color: var(--navy-2) !important; color: var(--navy) !important; }
+#usg-sizing-tool .usg-item-title { color: var(--ink) !important; }
+#usg-sizing-tool .usg-dfwrap { border: 1px solid var(--line); border-radius: 10px; }
+#usg-sizing-tool table.usg-df th { background: var(--surface); color: var(--muted) !important; font-size: 12px !important; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--line); }
+#usg-sizing-tool table.usg-df td { border-bottom: 1px solid #f0f1f3; font-size: 14.5px !important; }
+#usg-sizing-tool .usg-df-title { font-size: 15px !important; color: var(--ink) !important; }
+/* All Models lists its adjustments in a plain .usg-table; give it the same look. */
+#usg-sizing-tool .usg-table { border: 1px solid var(--line); border-radius: 10px; border-collapse: separate; border-spacing: 0; overflow: hidden; min-width: 50%; }
+#usg-sizing-tool .usg-table th { background: var(--surface); color: var(--muted) !important; font-size: 12px !important; text-transform: uppercase; letter-spacing: 0.04em; border: none; border-bottom: 1px solid var(--line); }
+#usg-sizing-tool .usg-table td { border: none; border-bottom: 1px solid #f0f1f3; font-size: 14.5px !important; }
+#usg-sizing-tool .usg-table tr:last-child td { border-bottom: none; }
+#usg-sizing-tool .usg-caption { font-size: 13.5px !important; color: var(--muted) !important; }
+
+/* ---- narrower screens ---- */
+@media (max-width: 860px) {
+  #usg-sizing-tool .usg-grid-p { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #usg-sizing-tool .usg-fs-head { padding: 12px 20px; }
+  #usg-sizing-tool .usg-fs-panel { padding: 18px 20px 4px; }
+  #usg-sizing-tool .usg-sheet-foot { padding: 14px 20px; }
+}
+@media (max-width: 600px) {
+  #usg-sizing-tool .usg-grid2, #usg-sizing-tool .usg-grid3 { grid-template-columns: minmax(0, 1fr); }
+  #usg-sizing-tool .usg-ig, #usg-sizing-tool .usg-ig-solo, #usg-sizing-tool .usg-f > select { max-width: 100%; }
+  #usg-sizing-tool .usg-sheet-foot .usg-btn-primary { width: 100%; }
+  #usg-sizing-tool .usg-seg-opt span { white-space: normal; }
+}
+
+/* The intro above the form (breadcrumb, lede), restyled to match. */
+#usg-sizing-tool .hsg-crumb { font-size: 14px !important; color: var(--muted) !important; }
+#usg-sizing-tool .hsg-crumb a { color: var(--navy-2) !important; }
+#usg-sizing-tool .hsg-lede { font-size: 15px !important; color: var(--muted) !important; max-width: 820px; }
+#usg-sizing-tool .hsg-lede b { color: var(--ink) !important; }
+#usg-sizing-tool .hsg-lede a { color: var(--navy-2) !important; }
+#usg-sizing-tool .hsg-lede-last { margin-bottom: 22px !important; }
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
