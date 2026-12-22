@@ -60,11 +60,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "500"
+     "value": "500 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -79,6 +79,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -87,20 +107,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -190,11 +214,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "12,321"
+     "value": "12,321 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -205,8 +229,28 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "Protection Type",
      "value": "Monitor"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "Yes"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -214,23 +258,27 @@
     },
     {
      "label": "Override percentage regulator is oversized by",
+     "value": "Yes"
+    },
+    {
+     "label": "Oversize Regulator By",
      "value": "35%"
-    },
-    {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -305,11 +353,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "300"
+     "value": "300 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -320,12 +368,28 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "Protection Type",
      "value": "IRV"
     },
     {
      "label": "IRV Protect Downstream Pressure To (psi)",
      "value": "2.0"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -336,20 +400,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -416,11 +484,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "350"
+     "value": "350 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -435,6 +503,26 @@
      "value": "Yes"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -443,20 +531,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -523,11 +615,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "3,000"
+     "value": "3,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -542,6 +634,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -550,20 +662,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -630,11 +746,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "1,500"
+     "value": "1,500 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -649,6 +765,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -657,20 +793,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -745,11 +885,11 @@
     },
     {
      "label": "Min Flow Rate (CMH)",
-     "value": "100"
+     "value": "100 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -764,6 +904,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -772,20 +932,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -852,11 +1016,11 @@
     },
     {
      "label": "Min Flow Rate (BTUH)",
-     "value": "2,500,000"
+     "value": "2,500,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -871,6 +1035,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -879,20 +1063,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -963,11 +1151,11 @@
     },
     {
      "label": "Min Flow Rate (BTUH)",
-     "value": "1,200,000"
+     "value": "1,200,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -982,6 +1170,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -990,20 +1198,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Propane"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1082,11 +1294,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "5,000"
+     "value": "5,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1101,6 +1313,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -1109,12 +1341,8 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
@@ -1127,6 +1355,10 @@
     {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1197,11 +1429,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "800"
+     "value": "800 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1216,6 +1448,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -1224,16 +1476,16 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
+    },
+    {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
     },
     {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
@@ -1324,11 +1576,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "50,000"
+     "value": "50,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1339,8 +1591,28 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "Protection Type",
      "value": "Monitor"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 121/122"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -1351,20 +1623,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "Yes"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1431,11 +1707,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "900"
+     "value": "900 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1450,6 +1726,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -1458,20 +1754,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1553,11 +1853,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "250,000"
+     "value": "250,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1568,8 +1868,28 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "Protection Type",
      "value": "Monitor"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -1580,20 +1900,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1778,11 +2102,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "800,000"
+     "value": "800,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1793,8 +2117,28 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "Protection Type",
      "value": "Monitor"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -1805,20 +2149,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1901,11 +2249,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "50,000"
+     "value": "50,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1916,8 +2264,28 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "Protection Type",
      "value": "Monitor"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "V-Port"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -1928,20 +2296,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "V-Port"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -2043,11 +2415,11 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "1,500"
+     "value": "1,500 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -2058,12 +2430,28 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "Protection Type",
      "value": "IRV"
     },
     {
      "label": "IRV Protect Downstream Pressure To (psi)",
      "value": "5.0 (default)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -2074,20 +2462,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -2171,7 +2563,7 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "800"
+     "value": "800 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (bar)",
@@ -2190,6 +2582,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -2198,20 +2610,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -2279,7 +2695,7 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "3,000"
+     "value": "3,000 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (bar)",
@@ -2298,6 +2714,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -2306,20 +2742,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -2387,7 +2827,7 @@
     },
     {
      "label": "Min Flow Rate (CFH)",
-     "value": "800"
+     "value": "800 (default: same as max)"
     },
     {
      "label": "Max Allowable Inlet Pressure (kPa)",
@@ -2406,6 +2846,26 @@
      "value": "No"
     },
     {
+     "label": "Protection Type",
+     "value": "IRV (not used)"
+    },
+    {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Orifice Preference",
+     "value": "Standard"
+    },
+    {
+     "label": "Prioritize 441/461 or 121/122 Model",
+     "value": "Model 441/461"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -2414,20 +2874,24 @@
      "value": "No"
     },
     {
-     "label": "Combustion Regulator Preferred",
-     "value": "No"
-    },
-    {
-     "label": "Orifice Preference",
-     "value": "Standard"
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }

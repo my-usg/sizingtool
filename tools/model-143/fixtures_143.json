@@ -225,7 +225,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -240,6 +240,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -248,12 +256,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -523,7 +543,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -534,8 +554,16 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "IRV Protect Downstream Pressure To (psi)",
      "value": "2.0"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -546,12 +574,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -783,7 +823,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -798,6 +838,14 @@
      "value": "Yes"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -806,12 +854,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1044,7 +1104,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1059,6 +1119,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -1067,12 +1135,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1305,7 +1385,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1320,6 +1400,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "Yes"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "50%"
     },
@@ -1328,12 +1416,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "62% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1566,7 +1666,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1581,11 +1681,23 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
     {
      "label": "Override percentage regulator is oversized by",
+     "value": "Yes"
+    },
+    {
+     "label": "Oversize Regulator By",
      "value": "40%"
     },
     {
@@ -1593,8 +1705,16 @@
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -1830,7 +1950,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -1845,6 +1965,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -1853,12 +1981,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Propane"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -2095,7 +2235,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -2110,12 +2250,24 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
     {
      "label": "Override percentage regulator is oversized by",
      "value": "No"
+    },
+    {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
     },
     {
      "label": "Gas Type",
@@ -2128,6 +2280,10 @@
     {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -2364,7 +2520,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -2379,6 +2535,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -2387,8 +2551,16 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
+    },
+    {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
     },
     {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
@@ -2629,7 +2801,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -2644,6 +2816,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -2652,12 +2832,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -2890,7 +3082,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -2905,6 +3097,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -2913,12 +3113,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -3151,7 +3363,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -3166,6 +3378,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -3174,12 +3394,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -3412,7 +3644,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -3427,6 +3659,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -3435,12 +3675,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -3677,7 +3929,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -3692,6 +3944,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -3700,12 +3960,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Propane"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -3983,7 +4255,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -3998,6 +4270,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -4006,12 +4286,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -4249,7 +4541,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -4260,8 +4552,16 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "IRV Protect Downstream Pressure To (psi)",
-     "value": "2.0"
+     "value": "2.0 (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -4272,12 +4572,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -4546,7 +4858,7 @@
     },
     {
      "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "0"
+     "value": "Same as inlet (default)"
     },
     {
      "label": "Requested Pipe Size",
@@ -4557,8 +4869,16 @@
      "value": "Yes"
     },
     {
+     "label": "Select Regulator with IRV",
+     "value": "N/A (protection required)"
+    },
+    {
      "label": "IRV Protect Downstream Pressure To (psi)",
      "value": "5.0 (default)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
     },
     {
      "label": "Percent Load Feeding High-Efficiency Appliance",
@@ -4569,12 +4889,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
@@ -4822,6 +5154,14 @@
      "value": "No"
     },
     {
+     "label": "IRV Protect Downstream Pressure To (psi)",
+     "value": "Default (not used)"
+    },
+    {
+     "label": "Feeding a Generator or High-Efficiency Boiler",
+     "value": "No"
+    },
+    {
      "label": "Percent Load Feeding High-Efficiency Appliance",
      "value": "0"
     },
@@ -4830,12 +5170,24 @@
      "value": "No"
     },
     {
+     "label": "Oversize Regulator By",
+     "value": "25% (default)"
+    },
+    {
      "label": "Gas Type",
      "value": "Natural Gas"
     },
     {
+     "label": "Specific Gravity",
+     "value": "N/A (set by gas type)"
+    },
+    {
      "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
      "value": "No"
+    },
+    {
+     "label": "Atmospheric Pressure (psi)",
+     "value": "14.4 (default)"
     }
    ]
   }
