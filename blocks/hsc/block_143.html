@@ -31,8 +31,6 @@
 
   <p class="hsg-lede">Service regulator for residential meter sets and small commercial and industrial loads. Available with an internal relief valve or a low-pressure cut-off.</p>
 
-  <p class="hsg-lede">Note: The tool cannot size an internal relief valve above 2 psi set point. If you ask for over-pressure protection with a higher outlet, the tool will report that it cannot size the application. Without over-pressure protection the full range up to 6 psi is available.</p>
-
   <p class="hsg-lede hsg-lede-last">
     <b>Not sure this is the right model?</b> The
     <a href="/resources/regulator-sizing-tools/general">General Sizing Tool</a>
@@ -98,7 +96,7 @@
 
       <div class="usg-widget">
         <label class="usg-label">Overpressure protection required?</label>
-        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will select a regulator with an internal relief valve (IRV) and ensure that the IRV is sized as a full-capacity relief. The downstream pressure will not build up beyond the limit set in Advanced Settings.</p></details>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will select a regulator with an internal relief valve (IRV) and ensure that the IRV is sized as a full-capacity relief. The downstream pressure will not build up beyond the limit set in Advanced Settings.</p><p class="usg-note"><b>Note:</b> The tool cannot size an internal relief valve above 2 psi set point. If you ask for over-pressure protection with a higher outlet, the tool will report that it cannot size the application. Without over-pressure protection the full range up to 6 psi is available.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-opp" value="No" checked><span>No</span></label>
           <label class="usg-radio"><input type="radio" name="usg-opp" value="Yes"><span>Yes</span></label>
@@ -1431,7 +1429,7 @@ function render(body) {
   var adj = adjustmentsOf(body);
   if (adj.length) {
     html += '<hr class="usg-hr">';
-    html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
+    html += '<h3 class="usg-h3">Sizing Adjustments/Details</h3>';
     html += '<div class="usg-dfwrap"><table class="usg-df"><thead><tr><th>Adjustment</th><th>Value</th></tr></thead><tbody>';
     for (var a = 0; a < adj.length; a++) {
       html += '<tr><td>' + esc(adj[a].label) + '</td><td>' + esc(adj[a].value) + '</td></tr>';
@@ -1585,7 +1583,7 @@ function downloadPdf() {
     section('Warnings');
     if (lastRun.msgs.length) listRows(lastRun.msgs); else noneText('None');
 
-    section('Sizing Adjustments');
+    section('Sizing Adjustments/Details');
     if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
 
     doc.save('USG_Sizing_Tool_Output.pdf');
@@ -1608,7 +1606,7 @@ function printFallback() {
   h += '<h2>Regulator Selection</h2>' + (sel.length ? kv(sel) : 'No regulator selected.');
   h += '<h2>Part Number(s)</h2>' + (lastRun.pns.length ? li(lastRun.pns) : 'None');
   h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
-  h += '<h2>Sizing Adjustments</h2>' + kv(lastRun.adjustments);
+  h += '<h2>Sizing Adjustments/Details</h2>' + kv(lastRun.adjustments);
   h += '</body></html>';
   w.document.write(h);
   w.document.close();

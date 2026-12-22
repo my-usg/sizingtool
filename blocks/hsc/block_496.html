@@ -31,8 +31,6 @@
 
   <p class="hsg-lede">Service regulator with a 4&quot; roll-out diaphragm delivering capacities that normally require a 6&quot; diaphragm regulator. Internal relief is standard, and it is available in straight or angled bodies for residential meter sets and small commercial loads.</p>
 
-  <p class="hsg-lede">Note: Internal relief valve cannot be sized when the outlet pressure is 2 psi.</p>
-
   <p class="hsg-lede hsg-lede-last">
     <b>Not sure this is the right model?</b> The
     <a href="/resources/regulator-sizing-tools/general">General Sizing Tool</a>
@@ -99,7 +97,7 @@
 
       <div class="usg-widget">
         <label class="usg-label">Overpressure protection required?</label>
-        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will select a regulator with an internal relief valve (IRV) and ensure that the IRV is sized as a full-capacity relief. The downstream pressure will not build up beyond the limit set in Advanced Settings.</p></details>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will select a regulator with an internal relief valve (IRV) and ensure that the IRV is sized as a full-capacity relief. The downstream pressure will not build up beyond the limit set in Advanced Settings.</p><p class="usg-note"><b>Note:</b> Internal relief valve cannot be sized when the outlet pressure is 2 psi.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-opp" value="No" checked><span>No</span></label>
           <label class="usg-radio"><input type="radio" name="usg-opp" value="Yes"><span>Yes</span></label>
@@ -1432,7 +1430,7 @@ function render(body) {
   var adj = adjustmentsOf(body);
   if (adj.length) {
     html += '<hr class="usg-hr">';
-    html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
+    html += '<h3 class="usg-h3">Sizing Adjustments/Details</h3>';
     html += '<div class="usg-dfwrap"><table class="usg-df"><thead><tr><th>Adjustment</th><th>Value</th></tr></thead><tbody>';
     for (var a = 0; a < adj.length; a++) {
       html += '<tr><td>' + esc(adj[a].label) + '</td><td>' + esc(adj[a].value) + '</td></tr>';
@@ -1586,7 +1584,7 @@ function downloadPdf() {
     section('Warnings');
     if (lastRun.msgs.length) listRows(lastRun.msgs); else noneText('None');
 
-    section('Sizing Adjustments');
+    section('Sizing Adjustments/Details');
     if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
 
     doc.save('USG_Sizing_Tool_Output.pdf');
@@ -1609,7 +1607,7 @@ function printFallback() {
   h += '<h2>Regulator Selection</h2>' + (sel.length ? kv(sel) : 'No regulator selected.');
   h += '<h2>Part Number(s)</h2>' + (lastRun.pns.length ? li(lastRun.pns) : 'None');
   h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
-  h += '<h2>Sizing Adjustments</h2>' + kv(lastRun.adjustments);
+  h += '<h2>Sizing Adjustments/Details</h2>' + kv(lastRun.adjustments);
   h += '</body></html>';
   w.document.write(h);
   w.document.close();

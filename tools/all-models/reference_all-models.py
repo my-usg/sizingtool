@@ -393,48 +393,29 @@ def run(payload) -> Dict[str, Any]:
         _kv(f"Inlet Pressure ({payload.inlet_units})", repr(inlet_input)),
         _kv(f"Outlet Pressure ({payload.outlet_units})", repr(outlet_input)),
         _kv(f"Max Flow Rate ({payload.flow_units})", f"{flow_rate:,}"),
-        _kv(f"Min Flow Rate ({payload.flow_units})", f"{min_flow:,}"),
+        _kv(f"Min Flow Rate ({payload.flow_units})", f"{min_flow:,}" + (" (default: same as max)" if min_flow_raw == 0 else "")),
         _kv(f"Max Allowable Inlet Pressure ({maop_units})",
-            f"{int(maop)}" if maop_units == "psi" else repr(maop_entered)),
+            "Same as inlet (default)" if maop == 0
+            else (f"{int(maop)}" if maop_units == "psi" else repr(maop_entered))),
         _kv("Requested Pipe Size", pipesize_raw),
         _kv("Overpressure Protection Required", "Yes" if payload.opp_required else "No"),
     ]
-    if not payload.opp_required:
-        summary.append(_kv("Select Regulator with IRV", "Yes" if opp_type == "Partial" else "No"))
-    else:
-        summary.append(_kv("Protection Type", opp_pref))
-        if opp_pref == "IRV":
-            summary.append(_kv("IRV Protect Downstream Pressure To (psi)",
-                "Default (not used)" if (irv_defaulted and not irv_sized) else f"{irv_limit:.1f}" + irv_tag))
-    summary.append(
-        _kv(
-            "Percent Load Feeding High-Efficiency Appliance",
-            f"{pload_pct}%" if payload.high_efficiency else "0",
-        )
-    )
-    summary.append(
-        _kv(
-            "Override percentage regulator is oversized by",
-            f"{oversize_percent:.0f}%" if payload.override_oversize else "No",
-        )
-    )
-    summary.append(_kv("Combustion Regulator Preferred", "Yes" if combust_pref else "No"))
-    summary.append(
-        _kv("Orifice Preference", "V-Port" if vp_preference == "vport" else "Standard")
-    )
+    # Every input is listed, defaults included, with "(not used)" or "N/A"
+    # where the form hides or ignores it, so the PDF records the whole form.
+    summary.append(_kv("Select Regulator with IRV", "N/A (protection required)" if payload.opp_required else ("Yes" if opp_type == "Partial" else "No")))
+    summary.append(_kv("Protection Type", ("IRV" if payload.opp_pref == "IRV" else "Monitor") + ("" if payload.opp_required else " (not used)")))
+    summary.append(_kv("IRV Protect Downstream Pressure To (psi)", (f"{irv_limit:.1f}" + irv_tag) if irv_sized
+        else ("Default (not used)" if irv_defaulted else f"{irv_limit:.1f} (not used)")))
+    summary.append(_kv("Orifice Preference", "V-Port" if vp_preference == "vport" else "Standard"))
+    summary.append(_kv("Prioritize 441/461 or 121/122 Model", "Model 121/122" if combust_pref else "Model 441/461"))
+    summary.append(_kv("Feeding a Generator or High-Efficiency Boiler", "Yes" if payload.high_efficiency else "No"))
+    summary.append(_kv("Percent Load Feeding High-Efficiency Appliance", f"{pload_pct}%" if payload.high_efficiency else "0"))
+    summary.append(_kv("Override percentage regulator is oversized by", "Yes" if payload.override_oversize else "No"))
+    summary.append(_kv("Oversize Regulator By", f"{oversize_percent:.0f}%" + ("" if payload.override_oversize else " (default)")))
     summary.append(_kv("Gas Type", payload.gas_type))
-    # Only meaningful for "Other" - the factor is derived from it, so the PDF
-    # should record what was entered.
-    if payload.gas_type == "Other":
-        summary.append(_kv("Specific Gravity", f"{payload.specific_gravity:.2f}"))
-    summary.append(
-        _kv(
-            "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
-            "Yes" if payload.high_altitude else "No",
-        )
-    )
-    if payload.high_altitude:
-        summary.append(_kv("Atmospheric Pressure (psi)", f"{patm:.1f}"))
+    summary.append(_kv("Specific Gravity", f"{payload.specific_gravity:.2f}" if payload.gas_type == "Other" else "N/A (set by gas type)"))
+    summary.append(_kv("Altitude above 3,000 feet or atmospheric pressure below 13 psi", "Yes" if payload.high_altitude else "No"))
+    summary.append(_kv("Atmospheric Pressure (psi)", f"{patm:.1f}" + ("" if payload.high_altitude else " (default)")))
 
     return {
         "ok": True,

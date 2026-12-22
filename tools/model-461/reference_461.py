@@ -373,38 +373,23 @@ def run(payload) -> Dict[str, Any]:
         _kv(f"Outlet Pressure ({payload.outlet_units})", repr(outlet_input)),
         _kv(f"Max Flow Rate ({payload.flow_units})", f"{flow_rate:,}"),
         # Whole numbers only - see the note in wrapper_461.js.
-        _kv(f"Min Flow Rate ({payload.flow_units})", f"{round(min_flow):,}"),
+        _kv(f"Min Flow Rate ({payload.flow_units})", f"{round(min_flow):,}" + (" (default: same as max)" if min_flow_raw == 0 else "")),
         _kv(f"Max Allowable Inlet Pressure ({maop_units})",
-            f"{int(maop)}" if maop_units == "psi" else repr(maop_entered)),
+            "Same as inlet (default)" if maop == 0
+            else (f"{int(maop)}" if maop_units == "psi" else repr(maop_entered))),
         _kv("Overpressure Protection Required", "Yes" if payload.opp_required else "No"),
-        _kv("Orifice Preference", "V-Port" if vp_preference == "vport" else "Standard"),
     ]
-    summary.append(
-        _kv(
-            "Percent Load Feeding High-Efficiency Appliance",
-            f"{pload_pct}%" if payload.high_efficiency else "0",
-        )
-    )
-    summary.append(
-        _kv(
-            "Override percentage regulator is oversized by",
-            f"{oversize_percent:.0f}%" if payload.override_oversize else "No",
-        )
-    )
+    # Every input is listed, defaults included, with "(not used)" or "N/A"
+    # where the form hides or ignores it, so the PDF records the whole form.
+    summary.append(_kv("Orifice Preference", "V-Port" if vp_preference == "vport" else "Standard"))
+    summary.append(_kv("Feeding a Generator or High-Efficiency Boiler", "Yes" if payload.high_efficiency else "No"))
+    summary.append(_kv("Percent Load Feeding High-Efficiency Appliance", f"{pload_pct}%" if payload.high_efficiency else "0"))
+    summary.append(_kv("Override percentage regulator is oversized by", "Yes" if payload.override_oversize else "No"))
+    summary.append(_kv("Oversize Regulator By", f"{oversize_percent:.0f}%" + ("" if payload.override_oversize else " (default)")))
     summary.append(_kv("Gas Type", payload.gas_type))
-    # Only meaningful for "Other" - the factor is derived from it, so the PDF
-    # should record what was entered. Sits directly after Gas Type, as in every
-    # other tool.
-    if payload.gas_type == "Other":
-        summary.append(_kv("Specific Gravity", f"{payload.specific_gravity:.2f}"))
-    summary.append(
-        _kv(
-            "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
-            "Yes" if payload.high_altitude else "No",
-        )
-    )
-    if payload.high_altitude:
-        summary.append(_kv("Atmospheric Pressure (psi)", f"{patm:.1f}"))
+    summary.append(_kv("Specific Gravity", f"{payload.specific_gravity:.2f}" if payload.gas_type == "Other" else "N/A (set by gas type)"))
+    summary.append(_kv("Altitude above 3,000 feet or atmospheric pressure below 13 psi", "Yes" if payload.high_altitude else "No"))
+    summary.append(_kv("Atmospheric Pressure (psi)", f"{patm:.1f}" + ("" if payload.high_altitude else " (default)")))
     out["summary"] = summary
 
     return out

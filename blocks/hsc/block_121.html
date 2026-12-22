@@ -33,8 +33,6 @@
 
   <p class="hsg-lede">Note: This program covers both models together. Model 122 is only offered up to a 2 psi set point, or 1 psi when a monitor is required &mdash; above that the tool returns Model 121 options.</p>
 
-  <p class="hsg-lede">Note: The V-Port allows for increased turndown and helps reduce outlet pressure pulsation.</p>
-
   <p class="hsg-lede hsg-lede-last">
     <b>Not sure this is the right model?</b> The
     <a href="/resources/regulator-sizing-tools/general">General Sizing Tool</a>
@@ -1446,7 +1444,7 @@ function render(body) {
   var adj = adjustmentsOf(body);
   if (adj.length) {
     html += '<hr class="usg-hr">';
-    html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
+    html += '<h3 class="usg-h3">Sizing Adjustments/Details</h3>';
     html += '<div class="usg-dfwrap"><table class="usg-df"><thead><tr><th>Adjustment</th><th>Value</th></tr></thead><tbody>';
     for (var a = 0; a < adj.length; a++) {
       html += '<tr><td>' + esc(adj[a].label) + '</td><td>' + esc(adj[a].value) + '</td></tr>';
@@ -1603,7 +1601,7 @@ function downloadPdf() {
     section('Pipe Size Requirements');
     if (lastRun.pipeNote) listRows([lastRun.pipeNote]); else noneText('None');
 
-    section('Sizing Adjustments');
+    section('Sizing Adjustments/Details');
     if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
 
     doc.save('USG_Sizing_Tool_Output.pdf');
@@ -1627,7 +1625,7 @@ function printFallback() {
   h += '<h2>Part Number(s)</h2>' + (lastRun.pns.length ? li(lastRun.pns) : 'None');
   h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
   h += '<h2>Pipe Size Requirements</h2>' + (lastRun.pipeNote ? li([lastRun.pipeNote]) : 'None');
-  h += '<h2>Sizing Adjustments</h2>' + kv(lastRun.adjustments);
+  h += '<h2>Sizing Adjustments/Details</h2>' + kv(lastRun.adjustments);
   h += '</body></html>';
   w.document.write(h);
   w.document.close();

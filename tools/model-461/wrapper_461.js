@@ -380,25 +380,23 @@ function sizeTool(rawInput) {
     // Whole numbers only. The original tool computed min_flow after the float
     // conversion so it printed "5,000.0"; a flow rate reads better without the
     // decimal, so it is rounded for display here.
-    kv("Min Flow Rate (" + p.flow_units + ")", $format($round(min_flow), ',')),
+    kv("Min Flow Rate (" + p.flow_units + ")", $format($round(min_flow), ',') + (min_flow_raw === 0 ? " (default: same as max)" : "")),
     kv("Max Allowable Inlet Pressure (" + maop_units + ")",
-       maop_units === "psi" ? String(Math.trunc(maop)) : pyFloatStr(maop_entered)),
-    kv("Overpressure Protection Required", p.opp_required ? "Yes" : "No"),
-    kv("Orifice Preference", vp_preference === "vport" ? "V-Port" : "Standard"),
-    kv("Percent Load Feeding High-Efficiency Appliance", p.high_efficiency ? (pload_pct + "%") : "0"),
-    kv("Override percentage regulator is oversized by",
-      p.override_oversize ? ($format(oversize_percent, ".0f") + "%") : "No"),
-    kv("Gas Type", p.gas_type)
+       maop === 0 ? "Same as inlet (default)"
+         : (maop_units === "psi" ? String(Math.trunc(maop)) : pyFloatStr(maop_entered))),
+    kv("Overpressure Protection Required", p.opp_required ? "Yes" : "No")
   ];
-  // Only meaningful for "Other" - the factor is derived from it, so the PDF
-  // should record what was entered. Sits directly after Gas Type, as in every
-  // other tool.
-  if (p.gas_type === "Other") {
-    summary.push(kv("Specific Gravity", $format(p.specific_gravity, ".2f")));
-  }
-  summary.push(kv("Altitude above 3,000 feet or atmospheric pressure below 13 psi",
-    p.high_altitude ? "Yes" : "No"));
-  if (p.high_altitude) summary.push(kv("Atmospheric Pressure (psi)", $format(Patm, ".1f")));
+  // Every input is listed, defaults included, with "(not used)" or "N/A"
+  // where the form hides or ignores it, so the PDF records the whole form.
+  summary.push(kv("Orifice Preference", vp_preference === "vport" ? "V-Port" : "Standard"));
+  summary.push(kv("Feeding a Generator or High-Efficiency Boiler", p.high_efficiency ? "Yes" : "No"));
+  summary.push(kv("Percent Load Feeding High-Efficiency Appliance", p.high_efficiency ? (pload_pct + "%") : "0"));
+  summary.push(kv("Override percentage regulator is oversized by", p.override_oversize ? "Yes" : "No"));
+  summary.push(kv("Oversize Regulator By", $format(oversize_percent, ".0f") + "%" + (p.override_oversize ? "" : " (default)")));
+  summary.push(kv("Gas Type", p.gas_type));
+  summary.push(kv("Specific Gravity", p.gas_type === "Other" ? $format(p.specific_gravity, ".2f") : "N/A (set by gas type)"));
+  summary.push(kv("Altitude above 3,000 feet or atmospheric pressure below 13 psi", p.high_altitude ? "Yes" : "No"));
+  summary.push(kv("Atmospheric Pressure (psi)", $format(Patm, ".1f") + (p.high_altitude ? "" : " (default)")));
   out.summary = summary;
 
   return out;

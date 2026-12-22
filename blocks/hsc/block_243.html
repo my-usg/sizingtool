@@ -31,8 +31,6 @@
 
   <p class="hsg-lede">Large-capacity regulator for commercial, industrial and gas distribution service, with interchangeable bodies and diaphragm cases. Available with an internal relief valve, a low-pressure cut-off, or in a high-pressure configuration.</p>
 
-  <p class="hsg-lede">Note: The tool cannot size an internal relief valve above 2 psi set point. If an internal relief valve cannot be sized, then the program will attempt to size a monitor regulator for overpressure protection.</p>
-
   <p class="hsg-lede hsg-lede-last">
     <b>Not sure this is the right model?</b> The
     <a href="/resources/regulator-sizing-tools/general">General Sizing Tool</a>
@@ -119,7 +117,7 @@
       <div id="usg-opp-yes-block" style="display:none">
         <div class="usg-widget">
           <label class="usg-label">If applicable should the program prioritize sizing with an internal relief valve or default to monitor regulator sizing?</label>
-          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">The program will either size a regulator with a full-capacity relief valve or a worker-monitor set.</p><p class="usg-note"><b>Note:</b> The monitor regulator is set slightly higher than the worker regulator and will control the pressure if the worker regulator fails.</p><p class="usg-note"><b>Note:</b> If IRV is selected but a regulator with a full-capacity relief cannot be sized, the program will size a worker-monitor set.</p></details>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">The program will either size a regulator with a full-capacity relief valve or a worker-monitor set.</p><p class="usg-note"><b>Note:</b> The monitor regulator is set slightly higher than the worker regulator and will control the pressure if the worker regulator fails.</p><p class="usg-note"><b>Note:</b> If IRV is selected but a regulator with a full-capacity relief cannot be sized, the program will size a worker-monitor set.</p><p class="usg-note"><b>Note:</b> The tool cannot size an internal relief valve above 2 psi set point. If an internal relief valve cannot be sized, then the program will attempt to size a monitor regulator for overpressure protection.</p></details>
           <div class="usg-radio-group">
             <label class="usg-radio"><input type="radio" name="usg-opppref" value="IRV (Internal Relief Valve)" checked><span>IRV (Internal Relief Valve)</span></label>
             <label class="usg-radio"><input type="radio" name="usg-opppref" value="Monitor regulator"><span>Monitor regulator</span></label>
@@ -1456,7 +1454,7 @@ function render(body) {
   var adj = adjustmentsOf(body);
   if (adj.length) {
     html += '<hr class="usg-hr">';
-    html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
+    html += '<h3 class="usg-h3">Sizing Adjustments/Details</h3>';
     html += '<div class="usg-dfwrap"><table class="usg-df"><thead><tr><th>Adjustment</th><th>Value</th></tr></thead><tbody>';
     for (var a = 0; a < adj.length; a++) {
       html += '<tr><td>' + esc(adj[a].label) + '</td><td>' + esc(adj[a].value) + '</td></tr>';
@@ -1610,7 +1608,7 @@ function downloadPdf() {
     section('Warnings');
     if (lastRun.msgs.length) listRows(lastRun.msgs); else noneText('None');
 
-    section('Sizing Adjustments');
+    section('Sizing Adjustments/Details');
     if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
 
     doc.save('USG_Sizing_Tool_Output.pdf');
@@ -1633,7 +1631,7 @@ function printFallback() {
   h += '<h2>Regulator Selection</h2>' + (sel.length ? kv(sel) : 'No regulator selected.');
   h += '<h2>Part Number(s)</h2>' + (lastRun.pns.length ? li(lastRun.pns) : 'None');
   h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
-  h += '<h2>Sizing Adjustments</h2>' + kv(lastRun.adjustments);
+  h += '<h2>Sizing Adjustments/Details</h2>' + kv(lastRun.adjustments);
   h += '</body></html>';
   w.document.write(h);
   w.document.close();

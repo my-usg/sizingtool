@@ -437,30 +437,25 @@ function sizeTool(rawInput) {
     kv("Outlet Pressure (" + p.outlet_units + ")", pyFloatStr(outlet_input)),
     kv("Max Flow Rate (" + p.flow_units + ")", $format(flow_rate, ',')),
     kv("Max Allowable Inlet Pressure (" + maop_units + ")",
-       maop_units === "psi" ? String(Math.trunc(maop)) : pyFloatStr(maop_entered)),
+       maop === 0 ? "Same as inlet (default)"
+         : (maop_units === "psi" ? String(Math.trunc(maop)) : pyFloatStr(maop_entered))),
     kv("Requested Pipe Size", pipesize_raw),
     kv("Overpressure Protection Required", p.opp_required ? "Yes" : "No")
   ];
-  if (!p.opp_required) {
-    summary.push(kv("Select Regulator with IRV", opp_type === "Partial" ? "Yes" : "No"));
-  } else {
-    summary.push(kv("Protection Type", opp_pref === "IRV" ? "IRV" : "Monitor"));
-    if (opp_pref === "IRV") {
-      summary.push(kv("IRV Protect Downstream Pressure To (psi)",
-        (irvDefaulted && !irvSized) ? "Default (not used)" : $format(irvLimit, ".1f") + irvTag));
-    }
-  }
+  // Every input is listed, defaults included, with "(not used)" or "N/A"
+  // where the form hides or ignores it, so the PDF records the whole form.
+  summary.push(kv("Select Regulator with IRV", p.opp_required ? "N/A (protection required)" : (opp_type === "Partial" ? "Yes" : "No")));
+  summary.push(kv("Protection Type", (p.opp_pref === "IRV" ? "IRV" : "Monitor") + (p.opp_required ? "" : " (not used)")));
+  summary.push(kv("IRV Protect Downstream Pressure To (psi)", irvSized ? ($format(irvLimit, ".1f") + irvTag)
+    : (irvDefaulted ? "Default (not used)" : ($format(irvLimit, ".1f") + " (not used)"))));
+  summary.push(kv("Feeding a Generator or High-Efficiency Boiler", p.high_efficiency ? "Yes" : "No"));
   summary.push(kv("Percent Load Feeding High-Efficiency Appliance", p.high_efficiency ? (pload_pct + "%") : "0"));
-  summary.push(kv("Override percentage regulator is oversized by",
-    p.override_oversize ? ($format(oversize_percent, ".0f") + "%") : "No"));
+  summary.push(kv("Override percentage regulator is oversized by", p.override_oversize ? "Yes" : "No"));
+  summary.push(kv("Oversize Regulator By", $format(oversize_percent, ".0f") + "%" + (p.override_oversize ? "" : " (default)")));
   summary.push(kv("Gas Type", p.gas_type));
-  // Only meaningful for "Other" - the factor is derived from it, so the PDF
-  // should record what was entered.
-  if (p.gas_type === "Other") {
-    summary.push(kv("Specific Gravity", $format(p.specific_gravity, ".2f")));
-  }
+  summary.push(kv("Specific Gravity", p.gas_type === "Other" ? $format(p.specific_gravity, ".2f") : "N/A (set by gas type)"));
   summary.push(kv("Altitude above 3,000 feet or atmospheric pressure below 13 psi", p.high_altitude ? "Yes" : "No"));
-  if (p.high_altitude) summary.push(kv("Atmospheric Pressure (psi)", $format(Patm, ".1f")));
+  summary.push(kv("Atmospheric Pressure (psi)", $format(Patm, ".1f") + (p.high_altitude ? "" : " (default)")));
   out.summary = summary;
 
   return out;

@@ -23,7 +23,6 @@
 
 <div id="usg-sizing-tool">
   <h1 class="usg-h1">General Sizing Tool - All Models</h1>
-  <p class="usg-sub">Fill in the inputs above and click <strong>Run Sizing</strong>.</p>
 
   <h2 class="usg-h2">&#128203; Inputs</h2>
 
@@ -1415,7 +1414,7 @@ function render(body) {
   var adj = adjustmentsOf(body);
   if (adj.length) {
     html += '<hr class="usg-hr">';
-    html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
+    html += '<h3 class="usg-h3">Sizing Adjustments/Details</h3>';
     html += '<table class="usg-table"><thead><tr><th>Adjustment</th><th>Value</th></tr></thead><tbody>';
     for (var a = 0; a < adj.length; a++) {
       html += '<tr><td>' + esc(adj[a].label) + '</td><td>' + esc(adj[a].value) + '</td></tr>';
@@ -1547,7 +1546,7 @@ function downloadPdf() {
     section('Pipe Size Requirements');
     if (lastRun.pipeNote) listRows([lastRun.pipeNote]); else noneText('None');
 
-    section('Sizing Adjustments');
+    section('Sizing Adjustments/Details');
     if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
 
     doc.save('USG_Sizing_Tool_Output.pdf');
@@ -1571,7 +1570,7 @@ function printFallback() {
   h += '<h2>Part Number(s)</h2>' + (lastRun.pns.length ? li(lastRun.pns) : 'None');
   h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
   h += '<h2>Pipe Size Requirements</h2>' + (lastRun.pipeNote ? li([lastRun.pipeNote]) : 'None');
-  h += '<h2>Sizing Adjustments</h2>' + kv(lastRun.adjustments);
+  h += '<h2>Sizing Adjustments/Details</h2>' + kv(lastRun.adjustments);
   h += '</body></html>';
   w.document.write(h);
   w.document.close();

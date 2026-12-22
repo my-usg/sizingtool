@@ -198,16 +198,21 @@ README.md, DEPLOYING.md, VERSION
 
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `5f2bf491783e` | `6aab37928cfe` |
-| model-046 | `…/model-046` | `usg-model-046.js` | `c55afe249166` | `cdd6434c314d` |
-| model-121 | `…/model-121-122` | `usg-model-121.js` | `5051cfb892df` | `f7b579b200cb` |
-| model-143 | `…/model-143` | `usg-model-143.js` | `8f54ecf7aa1d` | `833653f4247f` |
-| model-243 | `…/model-243` | `usg-model-243.js` | `663e1cd15dc0` | `564866b0d41c` |
-| model-461 | `…/model-441-461` | `usg-model-461.js` | `78eeeb70d5b9` | `03a6cc9339f1` |
-| model-496 | `…/model-496` | `usg-model-496.js` | `a7378f72fa29` | `378df8c94259` |
-| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `083d412342a6` | `9a531b86925c` |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `5f2bf491783e` | `5626979430a3` |
+| model-046 | `…/model-046` | `usg-model-046.js` | `c55afe249166` | `fbd2d2f75b77` |
+| model-121 | `…/model-121-122` | `usg-model-121.js` | `5051cfb892df` | `6f94a328db90` |
+| model-143 | `…/model-143` | `usg-model-143.js` | `8f54ecf7aa1d` | `eaa109f9dff9` |
+| model-243 | `…/model-243` | `usg-model-243.js` | `663e1cd15dc0` | `b2b3f635a71c` |
+| model-461 | `…/model-441-461` | `usg-model-461.js` | `78eeeb70d5b9` | `fa6172e010ff` |
+| model-496 | `…/model-496` | `usg-model-496.js` | `a7378f72fa29` | `942e8ab7b52a` |
+| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `083d412342a6` | `ce9ccefb2d11` |
 
-All sixteen blocks, on both sites, load `@main`. These are the hashes after the 2 December 2026
+All sixteen blocks, on both sites, load `@main`. The `sources` column is from
+the 22 December 2026 wrapper change that lists every input in the PDF (section
+12); it moved every `sources` hash and no `algorithm` hash. Before it the
+`sources` column read, in table order, `6aab37928cfe`, `cdd6434c314d`,
+`f7b579b200cb`, `833653f4247f`, `564866b0d41c`, `03a6cc9339f1`, `378df8c94259`,
+`9a531b86925c`. The `algorithm` column is the hashes after the 2 December 2026
 release (new `data046` in both the 046 and all-models copies), except the 046
 121, 143, 243, 461, 496 and RPC rows, which are from 22 December 2026
 (fail-open capacity, section 6);
@@ -904,8 +909,47 @@ Overpressure Protection.
 The general tool's model question reads "Prioritize choosing 441/461 model or
 121/122 model?" with **Model 441/461** the default; the options carry the values
 `441/461` and `121/122`, mapping to the old No and Yes of "prefer combustion
-regulator". The PDF summary still says "Combustion Regulator Preferred: Yes /
-No".
+regulator". The PDF summary says "Prioritize 441/461 or 121/122 Model: Model
+441/461" (or 121/122); until 22 December 2026 it said "Combustion Regulator
+Preferred: Yes / No".
+
+### The PDF's Inputs list (every input, every tool)
+
+Since 22 December 2026 the wrappers list **every input the form has**, on every
+result, in the same order on every tool, with defaults spelled out — not just
+the ones that applied. `wrapper_<model>.js` and `reference_<model>.py` build it
+the same way, so it moves the `sources` hash (section 5) and is live once the
+bundle is. Where a value was left to its default or the form hid or ignored it:
+
+| Input | Shown as, when defaulted or not used |
+| --- | --- |
+| Max Allowable Inlet Pressure | "Same as inlet (default)" when it was left at 0 |
+| Min Flow Rate (121, 441/461, general) | the max flow, "(default: same as max)" |
+| Select Regulator with IRV (partial IRV) | "N/A (protection required)" when protection was required |
+| Protection Type (046, 243, general) | the choice, "(not used)" when protection was not required |
+| IRV Protect Downstream Pressure To | "5.0 (default)" when the default was used; "Default (not used)" or "3.0 (not used)" when no IRV was sized |
+| Feeding a Generator or High-Efficiency Boiler | Yes / No (new row) |
+| Override percentage regulator is oversized by | Yes / No (it used to carry the percentage) |
+| Oversize Regulator By | always shown, "25% (default)" when not overridden (new row) |
+| Specific Gravity | always shown; "N/A (set by gas type)" unless Gas Type is Other |
+| Atmospheric Pressure | always shown; "14.4 (default)" when the altitude question is No |
+
+Orifice preference and the general tool's model priority are always listed
+where the tool has them, as is the RPC model. The page itself shows no inputs
+list; this is the PDF (and print fallback) only. Only `summary` changed in the
+fixtures when this went in: no sizing answer moved.
+
+### Headings and notes moved into Details (22 December 2026)
+
+"Sizing Adjustments" is now **"Sizing Adjustments/Details"**, on the page and in
+both PDF routes. The general tool lost its "Fill in the inputs above…" line under
+the heading, and the 121 and 441/461 their V-Port note (the V-Port question's
+Details already says it). The model notes under the other headings moved into a
+Details: the RPC variant note is the RPC model question's Details; the 143's and
+496's IRV notes are a "Note:" at the bottom of the overpressure question's
+Details; the 243's and 046's are a "Note:" at the bottom of the IRV-vs-monitor
+question's Details. The 121's note about covering both models stays under its
+heading.
 
 ### Price, lead time and quantity
 

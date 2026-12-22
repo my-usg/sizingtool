@@ -31,8 +31,6 @@
 
   <p class="hsg-lede">Pilot-operated regulator for fixed-factor billing, pressure-compensated metering and pressure factor measurement where precise outlet control matters.</p>
 
-  <p class="hsg-lede">Note: You can let the tool choose between the 243-RPC, -A and -B variants, or specify one. The 243-RPC-A and 243-RPC-B contain a throat opening for faster response. The 243-RPC-B does not require a sense line.</p>
-
   <p class="hsg-lede hsg-lede-last">
     <b>Not sure this is the right model?</b> The
     <a href="/resources/regulator-sizing-tools/general">General Sizing Tool</a>
@@ -85,6 +83,7 @@
 
       <div class="usg-widget usg-halfwidth">
         <label class="usg-label">Desired RPC model</label>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">You can let the tool choose between the 243-RPC, -A and -B variants, or specify one. The 243-RPC-A and 243-RPC-B contain a throat opening for faster response. The 243-RPC-B does not require a sense line.</p></details>
         <select id="usg-model">
           <option selected>N/A (any)</option>
           <option>243-RPC</option>
@@ -1429,7 +1428,7 @@ function render(body) {
   var adj = adjustmentsOf(body);
   if (adj.length) {
     html += '<hr class="usg-hr">';
-    html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
+    html += '<h3 class="usg-h3">Sizing Adjustments/Details</h3>';
     html += '<div class="usg-dfwrap"><table class="usg-df"><thead><tr><th>Adjustment</th><th>Value</th></tr></thead><tbody>';
     for (var a = 0; a < adj.length; a++) {
       html += '<tr><td>' + esc(adj[a].label) + '</td><td>' + esc(adj[a].value) + '</td></tr>';
@@ -1586,7 +1585,7 @@ function downloadPdf() {
     section('Pipe Size Requirements');
     if (lastRun.pipeNote) listRows([lastRun.pipeNote]); else noneText('None');
 
-    section('Sizing Adjustments');
+    section('Sizing Adjustments/Details');
     if (lastRun.adjustments.length) kvRows(lastRun.adjustments); else noneText('None');
 
     doc.save('USG_Sizing_Tool_Output.pdf');
@@ -1610,7 +1609,7 @@ function printFallback() {
   h += '<h2>Part Number(s)</h2>' + (lastRun.pns.length ? li(lastRun.pns) : 'None');
   h += '<h2>Warnings</h2>' + (lastRun.msgs.length ? li(lastRun.msgs) : 'None');
   h += '<h2>Pipe Size Requirements</h2>' + (lastRun.pipeNote ? li([lastRun.pipeNote]) : 'None');
-  h += '<h2>Sizing Adjustments</h2>' + kv(lastRun.adjustments);
+  h += '<h2>Sizing Adjustments/Details</h2>' + kv(lastRun.adjustments);
   h += '</body></html>';
   w.document.write(h);
   w.document.close();
