@@ -52,16 +52,19 @@
       <select id="usg-inlet-units">
         <option>psi</option><option>bar</option><option>kPa</option>
       </select>
+      <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is the inlet pressure that is used to determine the regulator's capacity. Enter the minimum inlet pressure.</p></details>
       <label class="usg-label" id="usg-label-outlet" for="usg-outlet">Outlet Pressure:</label>
       <div class="usg-numwrap"><input type="number" id="usg-outlet" min="0" max="1000" step="0.1" value="0.0"></div>
       <select id="usg-outlet-units">
         <option>psi</option><option>in wc</option><option>oz</option><option>bar</option><option>kPa</option>
       </select>
+      <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Enter the pressure the regulator will be set to. If using a monitor for overpressure protection, enter the worker regulator setpoint here.</p></details>
       <label class="usg-label" for="usg-maop">Max Allowable Inlet Pressure: <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Not required: default 0.  Regulator sized based on inlet pressure, however program will ensure configuration can handle this max inlet pressure.">i</span></label>
       <div class="usg-numwrap"><input type="number" id="usg-maop" min="0" max="1000" step="any" value="0"></div>
       <select id="usg-maop-units">
         <option>psi</option><option>bar</option><option>kPa</option>
       </select>
+      <details class="usg-details usg-pf-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is the max inlet pressure the regulator can see, typically the MAOP of the gas system that is feeding the regulator. The model, body and orifice selected will be able to handle this inlet pressure.</p><p class="usg-note"><b>Note:</b> If 0 is entered, this will default to the inlet pressure entered above.</p></details>
     </div>
     </div>
     <div class="usg-col">
@@ -82,6 +85,7 @@
 
       <div class="usg-widget usg-halfwidth">
         <label class="usg-label">Desired pipe size</label>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If entered, the tool will try to select a regulator with this body size. If it is not available, or if N/A is entered, the program will select the smallest regulator that works.</p></details>
         <select id="usg-pipesize">
           <option value="0" selected>N/A</option>
           <option value="1">3/4"</option>
@@ -94,6 +98,7 @@
 
       <div class="usg-widget">
         <label class="usg-label">Overpressure protection required?</label>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will select a regulator with an internal relief valve (IRV) and ensure that the IRV is sized as a full-capacity relief. The downstream pressure will not build up beyond the limit set in Advanced Settings.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-opp" value="No" checked><span>No</span></label>
           <label class="usg-radio"><input type="radio" name="usg-opp" value="Yes"><span>Yes</span></label>
@@ -103,6 +108,7 @@
       <div id="usg-opp-no-block">
         <div class="usg-widget">
           <label class="usg-label">If applicable, select regulator with an internal relief valve for partial overpressure protection?</label>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will select a regulator with an IRV for use as a token relief valve.</p></details>
           <div class="usg-radio-group">
             <label class="usg-radio"><input type="radio" name="usg-partial" value="No" checked><span>No</span></label>
             <label class="usg-radio"><input type="radio" name="usg-partial" value="Yes"><span>Yes</span></label>
@@ -117,6 +123,7 @@
 
       <div class="usg-widget">
         <label class="usg-label">Feeding a generator or high-efficiency boiler? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Program will select a regulator that has capacity for double the load feeding high-efficiency equipment">i</span></label>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">If yes, the program will size for double the load of the generator or boiler.</p><p class="usg-note">If no, the program will size for 125% of the entered gas load/flow rate.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-higheff" value="No" checked><span>No</span></label>
           <label class="usg-radio"><input type="radio" name="usg-higheff" value="Yes"><span>Yes</span></label>
@@ -159,6 +166,7 @@
       <div id="usg-opp-yes-block" style="display:none">
         <div class="usg-widget">
           <label class="usg-label">Internal relief valve should limit downstream pressure buildup to (psi)</label>
+          <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">This is used when sizing a full-capacity IRV for overpressure protection. The program will ensure that if the regulator fails and the relief valve is being used, the downstream pressure will not build up beyond this value.</p><p class="usg-note"><b>Note:</b> If 0 (default) is entered, the program will use 2 psi if the outlet pressure is below 2 psi. If the outlet pressure is 2 psi or above, it will use 5 psi.</p></details>
           <div class="usg-numwrap">
             <input type="number" id="usg-irv" min="0" max="500" step="0.1" value="0">
           </div>
@@ -167,6 +175,7 @@
 
       <div class="usg-widget">
         <label class="usg-label">Override percentage regulator is oversized by? <span class="usg-help" tabindex="0" role="button" aria-label="More information" data-tip="Default is set to 25% or 100% for high-efficiency appliances">i</span></label>
+        <details class="usg-details"><summary><span class="usg-chev" aria-hidden="true">&#8250;</span>Details</summary><p class="usg-note">Default is set to 25% unless a high-efficiency boiler or generator is used.</p></details>
         <div class="usg-radio-group">
           <label class="usg-radio"><input type="radio" name="usg-override" value="No" checked><span>No</span></label>
           <label class="usg-radio"><input type="radio" name="usg-override" value="Yes"><span>Yes</span></label>
@@ -534,6 +543,47 @@
   #usg-sizing-tool h1.usg-h1 { font-size: 30px !important; }
   #usg-sizing-tool h2.usg-h2, #usg-sizing-tool h3.usg-h3 { font-size: 24px !important; }
 }
+/* Details under an input, as in the relief valve tool: a quiet "> Details"
+   toggle that opens to a note. In the Pressures & Flow grid it spans its own
+   row under the field line, so the label | value | units columns stay put. */
+#usg-sizing-tool .usg-details { margin: -2px 0 8px; }
+#usg-sizing-tool .usg-details > summary {
+  list-style: none; cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 4px;
+  font-size: 14px !important; color: #6B7280 !important;
+}
+#usg-sizing-tool .usg-details > summary::-webkit-details-marker { display: none; }
+#usg-sizing-tool .usg-details > summary:hover { color: rgb(49, 51, 63) !important; }
+#usg-sizing-tool .usg-details > summary:focus-visible { outline: 2px solid #21417F; outline-offset: 2px; border-radius: 3px; }
+#usg-sizing-tool .usg-chev { display: inline-block; width: 0.8em; font-weight: 700; transition: transform 0.15s ease; }
+#usg-sizing-tool .usg-details[open] .usg-chev { transform: rotate(90deg); }
+#usg-sizing-tool .usg-details[open] { margin-bottom: 10px; }
+#usg-sizing-tool .usg-note { font-size: 14px !important; color: #6B7280 !important; margin: 6px 0 0 !important; line-height: 1.45; max-width: 460px; }
+#usg-sizing-tool .usg-note + .usg-note { margin-top: 8px !important; }
+#usg-sizing-tool .usg-note b { color: rgb(49, 51, 63) !important; }
+#usg-sizing-tool .usg-details.usg-pf-details { grid-column: 1 / -1; margin: -8px 0 2px; }
+/* Regulator Selection: the relief valve tool's card, one "Label: value" line
+   each, with a Copy button in the corner. The button is guarded against the
+   theme's button styles, which would otherwise make it a large orange button. */
+#usg-sizing-tool .usg-rec-card {
+  position: relative; max-width: 760px; margin: 8px 0 20px; padding: 14px 56px 14px 16px;
+  border: 1px solid rgba(49, 51, 63, 0.15); border-radius: 8px; background: #fff;
+}
+#usg-sizing-tool .usg-rec-line { font-size: 16px !important; line-height: 1.75; color: rgb(49, 51, 63) !important; }
+#usg-sizing-tool .usg-rec-line strong { font-weight: 600 !important; }
+#usg-sizing-tool .usg-copy {
+  position: absolute; top: 10px; right: 10px; margin: 0 !important;
+  font-family: inherit !important; font-size: 14px !important; font-weight: 400 !important; line-height: 1.4 !important;
+  text-transform: none !important; letter-spacing: normal !important;
+  width: auto !important; min-width: 0 !important; height: auto !important; min-height: 0 !important;
+  padding: 6px !important; border-radius: 6px !important; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(49, 51, 63, 0.2) !important; background: #fff !important; background-image: none !important;
+  box-shadow: none !important; color: rgb(49, 51, 63) !important;
+}
+#usg-sizing-tool .usg-copy svg { display: block; }
+#usg-sizing-tool .usg-copy:hover { border-color: rgb(255, 75, 75) !important; color: rgb(255, 75, 75) !important; }
+#usg-sizing-tool .usg-copy:focus-visible { outline: 2px solid #21417F; outline-offset: 2px; }
+#usg-sizing-tool .usg-copy.is-done { border-color: rgb(23, 114, 51) !important; color: rgb(23, 114, 51) !important; }
 </style>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1162,6 +1212,77 @@ function displayValue(label, value) {
   }
   return value;
 }
+
+// ---- Regulator Selection card and its Copy button (as the relief valve tool) ----
+var REC_TITLE = 'Regulator Selection';
+var lastSelLines = [];
+var ICON_COPY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+var ICON_CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<polyline points="20 6 9 17 4 12"></polyline></svg>';
+// The card's lines: every selection field, then the calculated capacity.
+function selectionLines(body) {
+  var lines = [], sel = body.selection || [];
+  for (var i = 0; i < sel.length; i++) lines.push([sel[i].label, displayValue(sel[i].label, sel[i].value)]);
+  if (body.capacity) lines.push(['Calculated Capacity (CFH)', body.capacity]);
+  return lines;
+}
+function selectionCardHtml(lines) {
+  return '<div class="usg-rec-card"><button type="button" class="usg-copy" id="usg-copy-btn" aria-label="Copy" title="Copy">' + ICON_COPY + '</button>' +
+    lines.map(function (l) { return '<div class="usg-rec-line">' + esc(l[0]) + ': <strong>' + esc(l[1]) + '</strong></div>'; }).join('') +
+    '</div>';
+}
+// Copy as plain text for anything, and as simple HTML so Word and email keep one item per line.
+function recText(lines) {
+  return [REC_TITLE].concat(lines.map(function (l) { return l[0] + ': ' + l[1]; })).join('\r\n');
+}
+function recHtml(lines) {
+  return '<p style="margin:0"><b>' + esc(REC_TITLE) + '</b></p>' + lines.map(function (l) {
+    return '<p style="margin:0">' + esc(l[0]) + ': <b>' + esc(l[1]) + '</b></p>';
+  }).join('');
+}
+function copySelection(btn, lines) {
+  var text = recText(lines), htmlText = recHtml(lines);
+  function done(ok) {
+    btn.innerHTML = ok ? ICON_CHECK : ICON_COPY;
+    btn.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
+    btn.title = ok ? 'Copied' : 'Copy failed';
+    btn.classList.toggle('is-done', ok);
+    setTimeout(function () {
+      btn.innerHTML = ICON_COPY; btn.setAttribute('aria-label', 'Copy'); btn.title = 'Copy';
+      btn.classList.remove('is-done');
+    }, 2000);
+  }
+  function fallback() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta); done(ok);
+    } catch (e) { done(false); }
+  }
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/plain': new Blob([text], { type: 'text/plain' }),
+        'text/html': new Blob([htmlText], { type: 'text/html' })
+      })]).then(function () { done(true); }, function () {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  } catch (e) { fallback(); }
+}
+// Sizing Adjustments, plus the full-open capacity (what the regulator passes if
+// it fails wide open, for sizing a relief valve) as its last row. Used by the
+// page and the PDF alike.
+function adjustmentsOf(body) {
+  var adj = (body.adjustments || []).slice();
+  if (body.failopen) adj.push({ label: 'Full-Open Capacity (CFH)', value: body.failopen });
+  return adj;
+}
 function displaySelection(fields) {
   var out = [];
   for (var i = 0; i < fields.length; i++) {
@@ -1218,19 +1339,10 @@ function render(body) {
     html += alertBox('success', '\u2705&nbsp; ' + esc(body.message || "Regulator selected!"));
 
     html += '<h3 class="usg-h3">Regulator Selection</h3>';
-    var sel = body.selection || [];
-    for (var i = 0; i < sel.length; i++) {
-      html += '<p class="usg-field"><strong>' + esc(sel[i].label) + ':</strong> ' +
-      esc(displayValue(sel[i].label, sel[i].value)) + '</p>';
-    }
-    if (body.capacity) {
-      html += '<p class="usg-field"><strong>Calculated Capacity (CFH):</strong> ' + esc(body.capacity) + '</p>';
-    }
-    // Fail-open capacity, for sizing a relief valve. Stays off the PDF and
-    // the capacity tables.
-    if (body.failopen) {
-      html += '<p class="usg-field"><strong>Fail-Open Capacity (CFH, for sizing relief valves):</strong> ' + esc(body.failopen) + '</p>';
-    }
+    // The relief valve tool's card: one "Label: value" line per field, and a
+    // Copy button. The full-open capacity is in Sizing Adjustments.
+    lastSelLines = selectionLines(body);
+    html += selectionCardHtml(lastSelLines);
 
     var pns = body.part_numbers || [];
     if (pns.length) {
@@ -1291,7 +1403,7 @@ function render(body) {
   capacity: body.capacity || '',
   pns: body.part_numbers || [],
   msgs: warnings,
-  adjustments: body.adjustments || []
+  adjustments: adjustmentsOf(body)
       };
       html += '<hr class="usg-hr">';
       html += '<h3 class="usg-h3">Download PDF Summary</h3>';
@@ -1318,7 +1430,7 @@ function render(body) {
   }
 
   // ---- sizing adjustments ----
-  var adj = body.adjustments || [];
+  var adj = adjustmentsOf(body);
   if (adj.length) {
     html += '<hr class="usg-hr">';
     html += '<h3 class="usg-h3">Sizing Adjustments</h3>';
@@ -1331,6 +1443,8 @@ function render(body) {
 
 
   out.innerHTML = html;
+  var copyBtn = $('copy-btn');
+  if (copyBtn) copyBtn.addEventListener('click', function () { copySelection(copyBtn, lastSelLines); });
   var pdfBtn = $('pdf-btn');
   if (pdfBtn) pdfBtn.addEventListener('click', downloadPdf);
   // Add to Cart is a <button> so that the theme styles it, which means the

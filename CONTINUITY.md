@@ -422,10 +422,9 @@ monitor, and × the gas-type multiplier.
   monitor, and the 046-2 (IRV and partial IRV), which is passed as "IRV" so it
   gets no monitor reduction. All six orifice sizes have a K, so every selection
   gets a value.
-* It shows on the page in **Regulator Selection**, under Calculated Capacity, as
-  "Fail-Open Capacity (CFH, for sizing relief valves)", rounded to whole CFH, on
-  both sites' 046 blocks. It is not in the PDF, the capacity tables or the
-  general tool (see the All Models note below for what it shows).
+* It shows as the **last row of Sizing Adjustments**, "Full-Open Capacity
+  (CFH)", rounded to whole CFH, on both sites' blocks, and so also in the PDF's
+  Sizing Adjustments (see "Where the full-open capacity shows" below).
 * It passes through `wrapper_046.js` and `reference_046.py` as `failopen`,
   formatted like the capacity. The browser test checks it is shown when the
   algorithm gives one and absent when it does not.
@@ -437,8 +436,8 @@ formula with K by **body size** from `body_type121()`: 3/4" or 1" 1400,
 separately), 1-1/4" 1750, 1-1/2" 2750, 2" 4750, 2-1/2" 5250, 3" 11000. Every selection
 branch in `gen_match121()` sets it (121, 121-8-HP, 122, standard and V-Port),
 and the 122 bodies use the same K as the 121 body of the same size. It shows
-under Calculated Capacity on both sites' 121 blocks, through
-`wrapper_121.js` / `reference_121.py`, and not in the PDF or the general tool.
+in Sizing Adjustments on both sites' 121 blocks, through
+`wrapper_121.js` / `reference_121.py`, like the 046's.
 
 Every body size has a K, so every 121/122 selection shows a value. A body
 label missing from `failopen_121()` would give K = 0 and the page would quietly
@@ -464,9 +463,20 @@ The **441/461** is different: its `failopen` is set to `max_capacity`, the same
 number it shows as Calculated Capacity, so the two lines always match. A
 non-selection carries `"N/A"`, which the wrapper skips.
 
-All seven show it under Calculated Capacity on both sites' blocks, through
-each tool's wrapper and reference as `failopen`, and nowhere else. A sweep of
-each tool's random inputs found no selection without a value.
+All seven, and the general tool, carry it through each tool's wrapper and
+reference as `failopen`. A sweep of each tool's random inputs found no
+selection without a value.
+
+**Where the full-open capacity shows** (changed 22 December 2026, on all 16
+blocks). It used to be a line under Calculated Capacity, "Fail-Open Capacity
+(CFH, for sizing relief valves)". It is now the last row of **Sizing
+Adjustments**, labelled **"Full-Open Capacity (CFH)"**. The block adds it, not
+the algorithm: `adjustmentsOf(body)` copies `body.adjustments` and appends the
+row when `body.failopen` is set, and both the page table and `lastRun.adjustments`
+use it, so the PDF's Sizing Adjustments carries the row too. A selection with no
+other adjustments now still shows the table, holding just this row. The
+browser test expects the row after the algorithm's adjustments, and fails if
+the old "Fail-Open Capacity" line comes back.
 
 **All Models** shows the same line, from whichever family was selected,
 through `wrapper_all-models.js` / `reference_all-models.py` (21 December 2026).
@@ -820,7 +830,8 @@ All eight blocks follow the same shape, and the browser test pins the order:
    "text-only" blocks; the separate blocks were deleted from the pages)
 2. Inputs (below)
 3. Run Sizing
-4. **Results**: Regulator Selection (model, sizes, seat, spring, capacity), then
+4. **Results**: Regulator Selection (model, sizes, seat, spring, capacity, as a
+   card with a Copy button; see below), then
    **Items Needed** — an Operating Regulator, a Monitor Regulator when one was
    sized, then the Control Line Kit, each a blue title with its part number
    underneath and its price and lead time below that — then the total, the
@@ -846,6 +857,41 @@ pressures side needs about 470 px to keep its longest label on one line.
 Tools without a min gas load put the units on the second line; every tool has a
 MAIP, so the pressures side always sets the section's height and the sections
 below sit in the same place in every tool.
+
+### Details under inputs, and the Regulator Selection card
+
+Both follow the relief valve sizing block (added 22 December 2026, all 16
+blocks; the script that made the change is kept as `blocks_ui.py` outside the
+repo).
+
+* **Details**: a quiet "› Details" toggle (`<details class="usg-details">`,
+  chevron `usg-chev`, notes `usg-note`, "Note:" in bold) right under the input's
+  label, opening to the explanatory text. The (i) tooltips stay as they were.
+  In Pressures & Flow the toggle takes its own grid row under the field line
+  (`usg-pf-details`, `grid-column: 1 / -1`), so the label | value | units
+  columns do not shift. Inputs with Details: inlet, outlet, MAIP, min gas load,
+  pipe size, overpressure protection, partial IRV, IRV-vs-monitor priority,
+  generator/boiler, V-Port, 441/461-vs-121/122, IRV limit, oversize override —
+  whichever the tool has.
+* The **overpressure protection** text differs by tool: all-models, 243 and 046
+  (IRV or worker-monitor); 143 and 496 (full-capacity IRV); RPC, 461 and 121
+  (worker-monitor).
+* The **IRV limit** default is stated per tool, matching the algorithms: 143,
+  243, 496 use 2 psi below a 2 psi outlet and 5 psi at 2 psi and up; the 046
+  uses the outlet plus 10 psi; the general tool's note gives both. If an
+  algorithm's default changes, change this note.
+* **Regulator Selection card**: `usg-rec-card` with one `usg-rec-line`
+  ("Label: **value**") per selection field and Calculated Capacity, and a Copy
+  button (`usg-copy`, `#usg-copy-btn`) in the top right. Copy puts plain text
+  ("Regulator Selection" then one "Label: value" per line) and simple HTML on
+  the clipboard, falling back to plain text, then to `execCommand('copy')`; the
+  icon turns to a green check for 2 s. The button is guarded with `!important`
+  against the theme's button rules. The browser test checks the card and its
+  button are there.
+* The blocks grew to about 87 KB (HSC) and 58 KB (USG); the browser test's
+  "block carries no capacity data" limit was raised from 80,000 to 120,000
+  bytes. An inlined algorithm would add several hundred KB, so the check still
+  catches that.
 
 Advanced Settings is a native `<details>`, so it works by keyboard and screen
 reader. Everything in it keeps its default and is sent whether or not the

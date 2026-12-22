@@ -153,6 +153,11 @@ function driver(dom) {
         caption: (out.querySelector('.usg-caption') || {}).textContent,
         hasError: !!out.querySelector('.usg-error'),
         hasSuccess: !!out.querySelector('.usg-success'),
+        recCard: (function () {
+          const c = out.querySelector('.usg-rec-card');
+          return c ? { copy: !!c.querySelector('button.usg-copy'),
+            lines: Array.from(c.querySelectorAll('.usg-rec-line')).map(l => l.textContent.trim()) } : null;
+        })(),
         hasWarning: !!out.querySelector('.usg-warning'),
         hasInfo: !!out.querySelector('.usg-info'),
         hasPdfBtn: !!doc.getElementById('usg-pdf-btn')
@@ -215,7 +220,7 @@ async function testTool(slug) {
   }
 
   console.log(`\n=== ${slug}: block contains no algorithm ===`);
-  check('block carries no capacity data', blockHtml.length < 80000, blockHtml.length + ' bytes');
+  check('block carries no capacity data', blockHtml.length < 120000, blockHtml.length + ' bytes');
   if (QUOTE_MODE) {
     // jsdom has no fetch, so the scenarios never reach a price lookup; this is
     // the only check that the lookup really is switched off.
@@ -319,13 +324,18 @@ async function testTool(slug) {
     if (want.capacity && got.text.indexOf('Calculated Capacity (CFH): ' + want.capacity) === -1) {
       problems.push('capacity ' + want.capacity);
     }
-    // Fail-open capacity (046 and 121): shown under the capacity when the
-    // algorithm gives one, and absent when it does not, e.g. on other tools.
-    const FAILOPEN = 'Fail-Open Capacity (CFH, for sizing relief valves): ';
-    if (want.failopen) {
-      if (got.text.indexOf(FAILOPEN + want.failopen) === -1) problems.push('fail-open capacity ' + want.failopen);
-    } else if (got.text.indexOf('Fail-Open Capacity') !== -1) {
-      problems.push('fail-open capacity shown where the algorithm gives none');
+    // Full-open capacity: the last row of Sizing Adjustments when the
+    // algorithm gives one (checked with the adjustments below), and no longer
+    // a line under the selection.
+    if (got.text.indexOf('Fail-Open Capacity') !== -1) problems.push('old fail-open line still shown');
+    if (!want.failopen && got.text.indexOf('Full-Open Capacity') !== -1) {
+      problems.push('full-open capacity shown where the algorithm gives none');
+    }
+    // Regulator Selection is the relief valve tool's card, with a Copy button.
+    if ((want.selection || []).length) {
+      const card = got.recCard;
+      if (!card) problems.push('no selection card');
+      else if (!card.copy) problems.push('selection card has no Copy button');
     }
     if (JSON.stringify(got.codes) !== JSON.stringify(want.part_numbers || [])) {
       problems.push('part numbers ' + JSON.stringify(got.codes) + ' vs ' + JSON.stringify(want.part_numbers));
@@ -489,6 +499,7 @@ async function testTool(slug) {
     // Adjustments render in a plain .usg-table for tools without capacity
     // tables, and in a .usg-dfwrap alongside them for tools that have them.
     const wantAdj = (want.adjustments || []).map(a => [a.label, a.value]);
+    if (want.failopen) wantAdj.push(['Full-Open Capacity (CFH)', want.failopen]);
     const gotAdj = got.adjustments.length
       ? got.adjustments
       : (got.tables.filter(t => t.title === null).pop() || { rows: [] }).rows;
