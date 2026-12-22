@@ -280,6 +280,17 @@ def run(payload) -> Dict[str, Any]:
                 capacity = str(cap)
         out["capacity"] = capacity
 
+        # Fail-open capacity, for sizing a relief valve. Skipped when
+        # missing, 0 or "N/A".
+        fo = matchRPC.get("failopen")
+        failopen = None
+        if fo and fo != "N/A":
+            try:
+                failopen = f"{int(round(float(fo))):,}"
+            except (TypeError, ValueError):
+                failopen = str(fo)
+        out["failopen"] = failopen
+
         # ---- outlet pipe sizing note ----
         out["pipe_note"] = None
         try:

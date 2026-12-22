@@ -562,7 +562,7 @@ def gen_matchRPC(result, opp):
                         'opp': opp,
                         'mon_color': spring_RPC(monset)['color'] if opp == "Monitor" else None,
                         'mon_range': spring_RPC(monset)['range'] if opp == "Monitor" else None,
-                        'failopen': failopen_143(reg, inlet_input, outlet_input, opp),
+                        'failopen': failopen_rpc(reg, inlet_input, outlet_input, opp),
                     }
                     return match
 

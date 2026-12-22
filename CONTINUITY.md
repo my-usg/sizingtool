@@ -201,15 +201,16 @@ README.md, DEPLOYING.md, VERSION
 | all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `08f7d4498b48` | `5e50fa6df261` |
 | model-046 | `…/model-046` | `usg-model-046.js` | `f6895537b494` | `50b756c1ec53` |
 | model-121 | `…/model-121-122` | `usg-model-121.js` | `7d2f5095fb5d` | `a107ae205bb2` |
-| model-143 | `…/model-143` | `usg-model-143.js` | `44b42e7b8685` | `ddccc66697e5` |
-| model-243 | `…/model-243` | `usg-model-243.js` | `f82dfa029475` | `e9eafe6b88f6` |
-| model-461 | `…/model-441-461` | `usg-model-461.js` | `88ff4f73f9ed` | `0666de818623` |
-| model-496 | `…/model-496` | `usg-model-496.js` | `860b588597c6` | `cf51bf643122` |
-| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `8bf4279e24d0` | `bc6888fe47aa` |
+| model-143 | `…/model-143` | `usg-model-143.js` | `5d4e72c041ac` | `e2c779e847c1` |
+| model-243 | `…/model-243` | `usg-model-243.js` | `3ef3438e7b99` | `b7b85b25833a` |
+| model-461 | `…/model-441-461` | `usg-model-461.js` | `78eeeb70d5b9` | `03a6cc9339f1` |
+| model-496 | `…/model-496` | `usg-model-496.js` | `7c928a71915e` | `131749cb3e0d` |
+| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `39b683dba78c` | `77688efc88dc` |
 
 All sixteen blocks, on both sites, load `@main`. These are the hashes after the 2 December 2026
 release (new `data046` in both the 046 and all-models copies), except the 046
-and 121 rows, which are from 22 December 2026 (fail-open capacity, section 6);
+121, 143, 243, 461, 496 and RPC rows, which are from 22 December 2026
+(fail-open capacity, section 6);
 before that they read `cb860a1ca1ef` / `9a008b9c2b9a` and `5dcb0364c49d` /
 `fcd0af94eaca`. Update the table
 whenever a push changes a bundle — CI's rebuild commit lists the files that
@@ -400,7 +401,7 @@ in **two copies** — `tools/model-121/` and the 121 section of
   commented out in both copies — and the 243 keeps its own early "No" for IRV
   at 2 psi and up, so its 5 psi default branch is never reached.
 
-### Fail-open capacity (046 and 121)
+### Fail-open capacity (every tool except the general one)
 
 `failopen_046(reg, inlet_p, outlet_p, opp)` in `algorithm_046.py` gives the
 flow through the selected regulator if it fails wide open, for sizing a relief
@@ -435,6 +436,29 @@ Every body size has a K, so every 121/122 selection shows a value. A body
 label missing from `failopen_121()` would give K = 0 and the page would quietly
 show no fail-open line, which is how the 122-8 1" was caught: if a body size is
 added to `body_type121()`, add its K too.
+
+The **143, 243, 496 and RPC** followed the same day, each with its own
+`failopen_<model>()` using the same formula, K by **orifice** label from
+`orifice_type<model>()`:
+
+| Tool | K by orifice |
+| --- | --- |
+| 143 | 1/8" 33, 9/64" 42, 5/32" 52, 3/16" 74, 1/4" 132, 5/16" 206, 3/8" 292, 1/2" 520, 5/8" 820 |
+| 243 | 0.207" 90, 1/4" 132, 3/8" 292, 1/2" 520, 3/4" (10° or 30°) 1100, 1" 1800, 1-1/4" 2480 |
+| 496 | 1/8" 33, 3/16" 74, 1/4" 132, 5/16" 206, 3/8" 292, 1/2" 520 |
+| RPC | 1/4" 132, 3/8" 292, 1/2" 520, 3/4" 1100, 1" 1800, 1-1/4" 2480 |
+
+Every label each `orifice_type<model>()` can return has a K (checked label by
+label). The 143 and 496 pass `"None"` or `"IRV"` as the protection, so never
+get the monitor reduction; the 243 and RPC pass the real one.
+
+The **441/461** is different: its `failopen` is set to `max_capacity`, the same
+number it shows as Calculated Capacity, so the two lines always match. A
+non-selection carries `"N/A"`, which the wrapper skips.
+
+All seven show it under Calculated Capacity on both sites' blocks, through
+each tool's wrapper and reference as `failopen`, and nowhere else. A sweep of
+each tool's random inputs found no selection without a value.
 
 ### Data tables worth knowing
 
@@ -991,6 +1015,17 @@ Details that were deliberate and are easy to undo by accident:
 ---
 
 ## 14. Things that bit us, in one list
+
+* **A wrong function name took the RPC tool down for every customer.** On 21
+  December 2026 the RPC algorithm called `failopen_143()` - copied from the
+  143 - where its own function is `failopen_rpc()`. Every selection raised an
+  error, so every sizing that should have picked a regulator told the customer
+  to contact Holland, for about an hour. Nothing stopped it: the translation
+  check passed (the JavaScript failed exactly as the Python did), and the
+  expected-results step only *reported* that 20 of 26 RPC cases had stopped
+  selecting (section 3). After any algorithm push, read "Update expected
+  results" in the Actions log; a tool whose selections suddenly drop to zero
+  is broken. When copying a function between tools, rename every call to it.
 
 * **Pinned blocks froze the site.** From October to December 2026 each block
   loaded a commit hash, so a pushed change did nothing until the hash was

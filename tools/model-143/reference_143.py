@@ -274,6 +274,17 @@ def run(payload) -> Dict[str, Any]:
                 capacity = str(cap)
         out["capacity"] = capacity
 
+        # Fail-open capacity, for sizing a relief valve. Skipped when
+        # missing, 0 or "N/A".
+        fo = match143.get("failopen")
+        failopen = None
+        if fo and fo != "N/A":
+            try:
+                failopen = f"{int(round(float(fo))):,}"
+            except (TypeError, ValueError):
+                failopen = str(fo)
+        out["failopen"] = failopen
+
         # hsc_pnc* now return a dict: worker, an optional monitor, and an optional
         # control line kit with its quantity.
         pn = ns["hsc_pnc143"](match143)
