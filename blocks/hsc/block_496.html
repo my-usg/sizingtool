@@ -507,6 +507,15 @@
    answer is a pill, as in the relief valve tool. */
 #usg-sizing-tool table.usg-df tr.usg-row-ok td { color: rgb(23, 114, 51) !important; }
 #usg-sizing-tool table.usg-df tr.usg-row-no td { color: rgb(160, 30, 40) !important; }
+/* 143 and 496: one table for every body size. The merged Body Size cell keeps
+   the plain text colour (it spans green and red rows), and a solid line
+   separates one body size from the next. */
+#usg-sizing-tool table.usg-df tbody tr td.usg-body-cell {
+  color: rgb(49, 51, 63) !important; font-weight: 600; vertical-align: middle;
+  border-right: 1px solid rgba(49, 51, 63, 0.15); background: #fff;
+}
+#usg-sizing-tool table.usg-df tr.usg-group-start td { border-top: 2px solid rgba(49, 51, 63, 0.55); }
+#usg-sizing-tool table.usg-df-bodies tbody tr:hover td.usg-body-cell { background: #fff; }
 #usg-sizing-tool .usg-pill { display: inline-block; padding: 3px 10px; border-radius: 6px; font-weight: 600; white-space: nowrap; line-height: 1.3; }
 #usg-sizing-tool table.usg-df td .usg-pill.is-yes { background: rgba(33, 195, 84, 0.14); color: rgb(23, 114, 51) !important; }
 #usg-sizing-tool table.usg-df td .usg-pill.is-no { background: rgba(255, 43, 43, 0.12); color: rgb(160, 30, 40) !important; }
@@ -1403,10 +1412,8 @@ function render(body) {
   var tables = body.tables || [];
   if (tables.length) {
     html += '<hr class="usg-hr">';
-    html += '<h3 class="usg-h3 usg-h3-orange">Regulator Sizing Tables</h3>';
-    for (var t = 0; t < tables.length; t++) {
-      html += renderTable(tables[t]);
-    }
+    html += '<h3 class="usg-h3 usg-h3-orange">Regulator Sizing Table</h3>';
+    html += renderBodyTable(tables);
   }
 
   // ---- sizing adjustments ----
@@ -1501,6 +1508,47 @@ function renderTable(table) {
       }
     }
     h += '</tr>';
+  }
+  return h + '</tbody></table></div>';
+}
+
+// 143 and 496: the per-body tables are shown as one table, with a Body Size
+// column on the left whose cell is merged down each body's rows, and a solid
+// line where the body size changes. Each body's table is titled
+// "Model 143, 3/4" Body"; the body comes from the title. If the tables ever
+// stop sharing one set of headers, they are shown separately as before.
+function bodyOf(title) {
+  var m = /,\s*(.+?) Body$/.exec(title || '');
+  return m ? m[1] : (title || '');
+}
+function renderBodyTable(tables) {
+  var views = tables.map(tableView);
+  var same = views.every(function (v) { return JSON.stringify(v.headers) === JSON.stringify(views[0].headers); });
+  if (!same) return tables.map(renderTable).join('');
+  var title = (/^(.*?),/.exec(views[0].title || '') || [null, views[0].title])[1];
+  var h = '<p class="usg-df-title">' + esc(title) + '</p>';
+  h += '<div class="usg-dfwrap"><table class="usg-df usg-df-bodies"><thead><tr><th>Body Size</th>';
+  for (var c = 0; c < views[0].headers.length; c++) h += '<th>' + esc(views[0].headers[c]) + '</th>';
+  h += '</tr></thead><tbody>';
+  for (var v = 0; v < views.length; v++) {
+    var t = views[v];
+    for (var r = 0; r < t.rows.length; r++) {
+      var row = t.rows[r], anyNo = false, cls = [];
+      for (var w = 0; w < t.willCols.length; w++) if (row[t.willCols[w]] === 'No') anyNo = true;
+      if (t.willCols.length) cls.push(anyNo ? 'usg-row-no' : 'usg-row-ok');
+      if (r === 0 && v > 0) cls.push('usg-group-start');
+      h += '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>';
+      if (r === 0) h += '<td class="usg-body-cell" rowspan="' + t.rows.length + '">' + esc(bodyOf(t.title)) + '</td>';
+      for (var k = 0; k < row.length; k++) {
+        var cell = row[k];
+        if (t.willCols.indexOf(k) !== -1 && (cell === 'Yes' || cell === 'No')) {
+          h += '<td><span class="usg-pill ' + (cell === 'Yes' ? 'is-yes' : 'is-no') + '">' + cell + '</span></td>';
+        } else {
+          h += '<td>' + esc(cell) + '</td>';
+        }
+      }
+      h += '</tr>';
+    }
   }
   return h + '</tbody></table></div>';
 }

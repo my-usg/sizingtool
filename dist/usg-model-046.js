@@ -8,8 +8,8 @@
  *
  * tool:      model-046
  * version:   1.1.0
- * algorithm: sha256:c55afe249166
- * sources:   sha256:fbd2d2f75b77
+ * algorithm: sha256:6a9966150f15
+ * sources:   sha256:daaa5280a461
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel046(input)  -> result object
@@ -549,9 +549,9 @@ function gen_match046(result, opp) {
   }
   orifice_order = ["12", "38", "56", "14", "36", "18"];
   diff = (inlet_input - outlet_input);
-  seat = "Poly-Tan";
+  seat = "Poly-U Tan";
   if ($truthy((($truthy(($t11 = ((maop < 600))))) ? (((diff < 400))) : $t11))) {
-    seat = "Poly-Tan";
+    seat = "Poly-U Tan";
   }
   monset = 0;
   if ($truthy(($eq(opp, "Monitor")))) {
@@ -1196,7 +1196,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-046'] = {
     version: '1.1.0',
-    algorithm: 'sha256:c55afe249166',
-    sources: 'sha256:fbd2d2f75b77'
+    algorithm: 'sha256:6a9966150f15',
+    sources: 'sha256:daaa5280a461'
   };
 })(typeof window !== 'undefined' ? window : this);

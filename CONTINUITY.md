@@ -1040,6 +1040,16 @@ Details that were deliberate and are easy to undo by accident:
   algorithms and fixtures still carry the old form; the browser test applies the
   same rules (written separately) before comparing, and checks every row's
   colour and pill. Tables are on the page only, not in the PDF.
+* **The 143 and 496 show one sizing table**, not one per body (22 December
+  2026): a Body Size column on the left, its cell merged down each body's rows
+  (`rowspan`) and kept in plain text colour, and a solid line
+  (`usg-group-start`) where the body changes. The heading reads "Regulator
+  Sizing Table" and the table is titled "Model 143" / "Model 496".
+  `renderBodyTable()` builds it from the algorithm's per-body tables (the body
+  comes from each title, "Model 143, 3/4\" Body"); if the per-body tables ever
+  stop sharing headers it falls back to separate tables. The browser test
+  rebuilds the combined table from the fixtures and checks the merge and the
+  break lines (`COMBINED` in `browser_test.js`).
 * The V-Port question is worded per tool: "Standard or V-Port orifice preferred
   if applicable?" on the general tool, which sizes every family, and "Standard
   or V-Port orifice preferred?" on the 121 and 441/461 tools. The (i) note is

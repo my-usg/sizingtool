@@ -149,6 +149,9 @@ function driver(dom) {
           rows: Array.from(w.querySelectorAll('tbody tr'))
             .map(tr => Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim())),
           rowClasses: Array.from(w.querySelectorAll('tbody tr')).map(tr => tr.className),
+          rowspans: Array.from(w.querySelectorAll('tbody tr')).map(tr => {
+            const b = tr.querySelector('td.usg-body-cell'); return b ? Number(b.getAttribute('rowspan')) : null;
+          }),
           pills: Array.from(w.querySelectorAll('tbody tr'))
             .map(tr => Array.from(tr.querySelectorAll('td')).map(td => {
               const p = td.querySelector('.usg-pill'); return p ? p.className : null;
@@ -340,7 +343,7 @@ async function testTool(slug) {
       // The 143 still lists every body size's capacities when nothing fits,
       // unless the algorithm stopped before producing them.
       const wantTableCount = want.tables
-        ? want.tables.length
+        ? (['model-143', 'model-496'].includes(slug) ? Math.min(want.tables.length, 1) : want.tables.length)
         : (want.sections ? want.sections.reduce((n, g) => n + g.tables.length, 0) : null);
       if (wantTableCount !== null) {
         const gotTables = got.tables.filter(t => t.title !== null);
@@ -573,11 +576,12 @@ async function testTool(slug) {
     // when any is No, and each answer is a green or red pill.
     const checkColours = (gotT, wantT) => {
       wantT.rows.forEach((r, i) => {
-        if (!wantT.will.length) return;
-        const anyNo = wantT.will.some(k => r[k] === 'No');
+        const will = wantT.rowWill ? wantT.rowWill[i] : wantT.will;
+        if (!will.length) return;
+        const anyNo = will.some(k => r[k] === 'No');
         const cls = anyNo ? 'usg-row-no' : 'usg-row-ok';
-        if (gotT.rowClasses[i] !== cls) problems.push('row ' + i + ' of "' + wantT.title + '" should be ' + cls);
-        wantT.will.forEach(k => {
+        if (!(gotT.rowClasses[i] || '').split(' ').includes(cls)) problems.push('row ' + i + ' of "' + wantT.title + '" should be ' + cls);
+        will.forEach(k => {
           const pill = r[k] === 'Yes' ? 'usg-pill is-yes' : r[k] === 'No' ? 'usg-pill is-no' : null;
           if (gotT.pills[i][k] !== pill) problems.push('pill in row ' + i + ' of "' + wantT.title + '"');
         });
@@ -614,7 +618,37 @@ async function testTool(slug) {
 
     // Capacity tables, for tools that produce them (the 143's three body
     // sizes). Compared cell for cell against what Python computed.
-    if (want.tables) {
+    // The 143 and 496 show their per-body tables as one table: a Body Size
+    // column on the left, merged (rowspan) down each body's rows, and a solid
+    // line (usg-group-start) where the body changes. Build that table here
+    // from the per-body ones, as the DOM holds it: the body cell only on each
+    // body's first row.
+    const COMBINED = new Set(['model-143', 'model-496']);
+    if (want.tables && COMBINED.has(slug) && want.tables.length) {
+      const views = want.tables.map(shown);
+      const gotTables = got.tables.filter(t => t.title !== null);
+      const comb = { title: views[0].title.replace(/,.*$/, ''), headers: ['Body Size'].concat(views[0].headers),
+        rows: [], rowWill: [], spans: [], starts: [] };
+      views.forEach((v, vi) => v.rows.forEach((r, ri) => {
+        const body = v.title.replace(/^.*,\s*/, '').replace(/ Body$/, '');
+        comb.rows.push(ri === 0 ? [body].concat(r) : r);
+        comb.rowWill.push(v.will.map(k => ri === 0 ? k + 1 : k));
+        comb.spans.push(ri === 0 ? v.rows.length : null);
+        comb.starts.push(ri === 0 && vi > 0);
+      }));
+      if (gotTables.length !== 1) problems.push('143/496 should show one combined table, got ' + gotTables.length);
+      else {
+        const g = gotTables[0];
+        if (g.title !== comb.title) problems.push('combined table title ' + g.title + ' vs ' + comb.title);
+        if (JSON.stringify(g.headers) !== JSON.stringify(comb.headers)) problems.push('combined headers ' + JSON.stringify(g.headers));
+        if (JSON.stringify(g.rows) !== JSON.stringify(comb.rows)) problems.push('combined rows differ');
+        if (JSON.stringify(g.rowspans) !== JSON.stringify(comb.spans)) problems.push('body cells not merged per body');
+        comb.starts.forEach((st, i) => {
+          if (st !== (g.rowClasses[i] || '').split(' ').includes('usg-group-start')) problems.push('body break line at row ' + i);
+        });
+        checkColours(g, comb);
+      }
+    } else if (want.tables) {
       const gotTables = got.tables.filter(t => t.title !== null);
       if (gotTables.length !== want.tables.length) {
         problems.push('table count ' + gotTables.length + ' vs ' + want.tables.length);
@@ -654,7 +688,7 @@ async function testTool(slug) {
     const iCart = html.indexOf('usg-btn-cart');
     const iPdf = html.indexOf('id="usg-pdf-btn"');
     const iAdj = html.indexOf('Sizing Adjustments');
-    const iTables = html.indexOf('Regulator Sizing Tables');
+    const iTables = html.indexOf('Regulator Sizing Table');
     if (iPdf !== -1) {
       if (iCart !== -1 && iPdf < iCart) problems.push('PDF summary appears above Add to Cart');
       if (iAdj !== -1 && iPdf > iAdj) problems.push('PDF summary appears below Sizing Adjustments');
