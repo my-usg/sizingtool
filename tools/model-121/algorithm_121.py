@@ -812,6 +812,7 @@ def gen_match121(result121, result122, vp, opp):
                                     'opp': opp,
                                     'mon_color': mon_color,
                                     'mon_range': spring_121_122(monset, reg)['range'],
+                                    'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                                 }
                                 return match
         # -------- 121 HP --------    
@@ -836,6 +837,7 @@ def gen_match121(result121, result122, vp, opp):
                                 'opp': opp,
                                 'mon_color': mon_color,
                                 'mon_range': spring_121_122(monset, reg)['range'],
+                                'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                             }
                             return match
     
@@ -896,6 +898,7 @@ def gen_match121(result121, result122, vp, opp):
                                     'opp': opp,
                                     'mon_color': mon_color,
                                     'mon_range': spring_121_122(monset, reg)['range'],
+                                    'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                                 }
                                 return match
         
@@ -923,6 +926,7 @@ def gen_match121(result121, result122, vp, opp):
                                     'opp': opp,
                                     'mon_color': mon_color,
                                     'mon_range': spring_121_122(monset, reg)['range'],
+                                    'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                                 }
                                 return match
         # -------- 121 HP --------    
@@ -947,6 +951,7 @@ def gen_match121(result121, result122, vp, opp):
                                 'opp': opp,
                                 'mon_color': mon_color,
                                 'mon_range': spring_121_122(monset, reg)['range'],
+                                'failopen': failopen_121(reg, inlet_input, outlet_input, opp),
                             }
                             return match
 
@@ -1159,6 +1164,9 @@ def print_regulator_selection(match):
     capacity = match['capacity']
     cap_str = f"{capacity:,.0f}" if isinstance(capacity, (int, float)) else str(capacity)
     print(f"Calculated Capacity (CFH): {cap_str}")
+    failopen = match.get('failopen')
+    if failopen != None:
+        print(f"Fail-Open Capacity (CFH, for sizing relief valves): {failopen:,.0f}")
 
     print("")
     print("Sizing Adjustments")
