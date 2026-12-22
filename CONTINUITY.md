@@ -198,8 +198,8 @@ README.md, DEPLOYING.md, VERSION
 
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `2c0e66a9f2fc` | `0423d37f5b7f` |
-| model-046 | `…/model-046` | `usg-model-046.js` | `f6895537b494` | `50b756c1ec53` |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `8cbc8e32436a` | `42f46cf2ff84` |
+| model-046 | `…/model-046` | `usg-model-046.js` | `c55afe249166` | `cdd6434c314d` |
 | model-121 | `…/model-121-122` | `usg-model-121.js` | `7d2f5095fb5d` | `a107ae205bb2` |
 | model-143 | `…/model-143` | `usg-model-143.js` | `5d4e72c041ac` | `e2c779e847c1` |
 | model-243 | `…/model-243` | `usg-model-243.js` | `3ef3438e7b99` | `b7b85b25833a` |
@@ -463,13 +463,12 @@ each tool's random inputs found no selection without a value.
 
 **All Models** shows the same line, from whichever family was selected,
 through `wrapper_all-models.js` / `reference_all-models.py` (21 December 2026).
-Its algorithm carries its own copies of `failopen_121()`, `failopen_143()` and
-`failopen_243()` (identical to the tools'), and the 441/461 section's
-`max_capacity`. It has **no `failopen_046()`**, so a 046 or 046-2 picked by All
-Models shows no fail-open line, though the 046 tool itself does; adding the
-046 tool's function and its two `'failopen'` lines to All Models'
-`gen_match046()` would close that (open item 19). The 496 family is no longer
-in All Models at all.
+Its algorithm carries its own copies of `failopen_046()`, `failopen_121()`,
+`failopen_143()` and `failopen_243()`, each identical to its tool's, and the
+441/461 section's `max_capacity`, so every family it can pick shows a value
+(a sweep of its random inputs found none missing). `failopen_046()` was added
+last (`046update`, 21 December 2026). The 496 family is no longer in All
+Models at all.
 
 ### Data tables worth knowing
 
@@ -1022,11 +1021,6 @@ Details that were deliberate and are easy to undo by accident:
    stale for hours after a purge — a report never confirmed, since the stale
    page seen on 9 November turned out to be pinned. If a page lags more than a
    few minutes after a green run, move `dist/` to GitHub Pages.
-19. **All Models shows no fail-open capacity for a 046 selection** (section 6):
-   its algorithm has no `failopen_046()`. Copy the function from
-   `algorithm_046.py` and add the two `'failopen'` lines to All Models'
-   `gen_match046()`, as in the 046 tool.
-
 ---
 
 ## 14. Things that bit us, in one list
