@@ -32,6 +32,7 @@
     }
    ],
    "capacity": "1,300",
+   "failopen": "9,800",
    "part_numbers": [
     "R.143-1.3/4.16.11"
    ],
@@ -156,6 +157,7 @@
     }
    ],
    "capacity": "23,380",
+   "failopen": "23,380",
    "part_numbers": [
     "R.461-8-S.2FLG125.20D.B.13",
     "R.461-8-S.2FLG125.20D.B.14"
@@ -271,6 +273,7 @@
     }
    ],
    "capacity": "1,308",
+   "failopen": "2,600",
    "part_numbers": [
     "R.143-2.3/4.12.11"
    ],
@@ -385,6 +388,7 @@
     }
    ],
    "capacity": "1,180",
+   "failopen": "8,742",
    "part_numbers": [
     "R.143-2.3/4.16.10"
    ],
@@ -491,6 +495,7 @@
     }
    ],
    "capacity": "5,281",
+   "failopen": "23,870",
    "part_numbers": [
     "R.243-8-1.1-1/4SCD.INT.18.STD.12.ALU"
    ],
@@ -597,6 +602,7 @@
     }
    ],
    "capacity": "10,931",
+   "failopen": "16,942",
    "part_numbers": [
     "R.243.HP.1-1/4SCD.8-HP.INT.15.STD.21.ALU"
    ],
@@ -711,6 +717,7 @@
     }
    ],
    "capacity": "6,028",
+   "failopen": "6,028",
    "part_numbers": [
     "R.461-8-S.2FLG125.22D.B.13"
    ],
@@ -817,6 +824,7 @@
     }
    ],
    "capacity": "3,346",
+   "failopen": "10,036",
    "part_numbers": [
     "R.243-12-1.STD.1-1/2SCD.12-1.INT.21.STD.12.ALU"
    ],
@@ -923,6 +931,7 @@
     }
    ],
    "capacity": "978",
+   "failopen": "3,624",
    "part_numbers": [
     "R.143-1.3/4.14.20"
    ],
@@ -1041,6 +1050,7 @@
     }
    ],
    "capacity": "6,448",
+   "failopen": "6,448",
    "part_numbers": [
     "R.461-8-S.2FLG125.20S.PT.14"
    ],
@@ -1155,6 +1165,7 @@
     }
    ],
    "capacity": "1,302",
+   "failopen": "8,870",
    "part_numbers": [
     "R.143-1.3/4.16.20"
    ],
@@ -1280,6 +1291,7 @@
     }
    ],
    "capacity": "80,080",
+   "failopen": "80,080",
    "part_numbers": [
     "R.461-57S.2FLG125.20D.B.22",
     "R.461-57S.2FLG125.20D.B.22"
@@ -1391,6 +1403,7 @@
     }
    ],
    "capacity": "1,736",
+   "failopen": "5,519",
    "part_numbers": [
     "R.243-8-1.1-1/4SCD.INT.18.STD.02.ALU"
    ],
@@ -1507,6 +1520,7 @@
     }
    ],
    "capacity": "465,080",
+   "failopen": "465,080",
    "part_numbers": [
     "R.461-X57.2FLG300.EXTCON.20D.PT.22.ST",
     "R.461-X57.2FLG300.EXTCON.20D.PT.22.ST"
@@ -1731,6 +1745,7 @@
     }
    ],
    "capacity": "1,142,396",
+   "failopen": "1,142,396",
    "part_numbers": [
     "R.441-X57.2FLG600.EXTCON.23.PT.14.S",
     "R.441-X57.2FLG600.EXTCON.23.PT.14.S"
@@ -1853,6 +1868,7 @@
     }
    ],
    "capacity": "166,566",
+   "failopen": "166,566",
    "part_numbers": [
     "R.441-57S.2FLG.EXTCON.23VP.BUNA.22.I",
     "R.441-57S.2FLG.EXTCON.23VP.BUNA.22.I"
@@ -1995,6 +2011,7 @@
     }
    ],
    "capacity": "2,050",
+   "failopen": "2,753",
    "part_numbers": [
     "R.143-2HP.1.11.15"
    ],
@@ -2126,6 +2143,7 @@
     }
    ],
    "capacity": "1,867",
+   "failopen": "2,679",
    "part_numbers": [
     "R.143-1.3/4.11.11"
    ],
@@ -2233,6 +2251,7 @@
     }
    ],
    "capacity": "7,500",
+   "failopen": "9,200",
    "part_numbers": [
     "R.243-8-1.1-1/4SCD.INT.12.STD.13.ALU"
    ],
@@ -2340,6 +2359,7 @@
     }
    ],
    "capacity": "1,360",
+   "failopen": "1,643",
    "part_numbers": [
     "R.143-1.3/4.11.11"
    ],
