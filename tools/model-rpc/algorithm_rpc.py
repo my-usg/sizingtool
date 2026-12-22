@@ -451,6 +451,9 @@ def body_size_minRPC(body):
     return '3"'
 
 
+# Fail Open Function
+# ------------------------------------------------------------------------------------------------------
+
 def failopen_rpc(reg, inlet_p, outlet_p, opp):
     P1 = inlet_p + Patm
     P2 = outlet_p + Patm

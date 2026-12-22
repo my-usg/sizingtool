@@ -708,7 +708,7 @@ def body_size_min121(ip, op, reg):
     return None
 
 
-# Capacity Function
+# Fail Open Function
 # ------------------------------------------------------------------------------------------------------
 
 def failopen_121(reg, inlet_p, outlet_p, opp):

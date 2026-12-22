@@ -539,6 +539,9 @@ def will_irv_work243(reg, opp):
         return "No"
 
 
+# Fail Open Function
+# ------------------------------------------------------------------------------------------------------
+
 def failopen_243(reg, inlet_p, outlet_p, opp):
     P1 = inlet_p + Patm
     P2 = outlet_p + Patm

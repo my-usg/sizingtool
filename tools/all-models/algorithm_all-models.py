@@ -871,7 +871,7 @@ def will_irv_work143(reg, opp):
         return "No"
 
 
-# Fail Open Functions
+# Fail Open Function
 # ------------------------------------------------------------------------------------------------------
 
 def failopen_143(reg, inlet_p, outlet_p, opp):
