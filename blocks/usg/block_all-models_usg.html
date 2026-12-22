@@ -371,16 +371,15 @@
 #usg-sizing-tool .usg-btn:hover { border-color: rgb(255, 75, 75); color: rgb(255, 75, 75) !important; background: #fff; }
 #usg-sizing-tool .usg-btn-primary { background: rgb(255, 75, 75) !important; border-color: rgb(255, 75, 75) !important; color: #fff !important; }
 #usg-sizing-tool .usg-btn-primary:hover { background: rgb(255, 51, 51) !important; border-color: rgb(255, 51, 51) !important; color: #fff !important; }
-/* Items Needed. Each item is titled in the product-page blue - the colour
-   is sampled from a product page, so it matches by value rather than by
-   inheriting, since nothing in the theme exposes it as a variable - with its
-   part number underneath in regular weight, then its quantity where it has one. */
+/* Items Needed. Each item is titled in bold black at the Regulator Selection
+   card's 16 px, with its part number underneath in regular weight, then
+   its quantity where it has one. */
 #usg-sizing-tool .usg-item { margin: 0 0 18px; }
 #usg-sizing-tool .usg-item-title {
   font-family: inherit !important;
-  font-size: 24px !important; font-weight: 400 !important;
-  color: rgb(49, 65, 122) !important;
-  margin: 0 0 2px !important; line-height: 1.3 !important;
+  font-size: 16px !important; font-weight: 700 !important;
+  color: #000 !important;
+  margin: 0 0 2px !important; line-height: 1.5 !important;
 }
 #usg-sizing-tool .usg-item-pn { margin: 0 0 10px !important; overflow-wrap: break-word; }
 #usg-sizing-tool code.usg-pn {
@@ -484,7 +483,7 @@
 #usg-sizing-tool .usg-note + .usg-note { margin-top: 8px !important; }
 #usg-sizing-tool .usg-note b { color: rgb(49, 51, 63) !important; }
 #usg-sizing-tool .usg-details.usg-pf-details { grid-column: 1 / -1; margin: -8px 0 2px; }
-/* Regulator Selection: the relief valve tool's card, one "Label: value" line
+/* Regulator Selection: the relief valve tool's card, one plain "Label: value" line
    each, with a Copy button in the corner. The button is guarded against the
    theme's button styles, which would otherwise make it a large orange button. */
 #usg-sizing-tool .usg-rec-card {
@@ -492,7 +491,6 @@
   border: 1px solid rgba(49, 51, 63, 0.15); border-radius: 8px; background: #fff;
 }
 #usg-sizing-tool .usg-rec-line { font-size: 16px !important; line-height: 1.75; color: rgb(49, 51, 63) !important; }
-#usg-sizing-tool .usg-rec-line strong { font-weight: 600 !important; }
 #usg-sizing-tool .usg-copy {
   position: absolute; top: 10px; right: 10px; margin: 0 !important;
   font-family: inherit !important; font-size: 14px !important; font-weight: 400 !important; line-height: 1.4 !important;
@@ -649,7 +647,7 @@ function selectionLines(body) {
 }
 function selectionCardHtml(lines) {
   return '<div class="usg-rec-card"><button type="button" class="usg-copy" id="usg-copy-btn" aria-label="Copy" title="Copy">' + ICON_COPY + '</button>' +
-    lines.map(function (l) { return '<div class="usg-rec-line">' + esc(l[0]) + ': <strong>' + esc(l[1]) + '</strong></div>'; }).join('') +
+    lines.map(function (l) { return '<div class="usg-rec-line">' + esc(l[0]) + ': ' + esc(l[1]) + '</div>'; }).join('') +
     '</div>';
 }
 // Copy as plain text for anything, and as simple HTML so Word and email keep one item per line.
@@ -657,8 +655,8 @@ function recText(lines) {
   return [REC_TITLE].concat(lines.map(function (l) { return l[0] + ': ' + l[1]; })).join('\r\n');
 }
 function recHtml(lines) {
-  return '<p style="margin:0"><b>' + esc(REC_TITLE) + '</b></p>' + lines.map(function (l) {
-    return '<p style="margin:0">' + esc(l[0]) + ': <b>' + esc(l[1]) + '</b></p>';
+  return '<p style="margin:0">' + esc(REC_TITLE) + '</p>' + lines.map(function (l) {
+    return '<p style="margin:0">' + esc(l[0]) + ': ' + esc(l[1]) + '</p>';
   }).join('');
 }
 function copySelection(btn, lines) {
@@ -769,9 +767,9 @@ function render(body) {
   lastSelLines = selectionLines(body);
   html += selectionCardHtml(lastSelLines);
 
-  // Items Needed: one block per item - a blue title,
+  // Items Needed: one block per item - a bold title,
   // the part number underneath in regular weight.
-  // The first regulator is the operating regulator, which is the only one when
+  // The first regulator is the worker regulator, which is the only one when
   // no monitor was sized; a second is the monitor. The PDF keeps its own
   // separate "Part Number(s)" section.
   var pns = body.part_numbers || [];
@@ -779,7 +777,7 @@ function render(body) {
     html += '<h3 class="usg-h3">Items Needed</h3>';
   }
   for (var p = 0; p < pns.length; p++) {
-    var itemTitle = (p === 0) ? 'Operating Regulator'
+    var itemTitle = (p === 0) ? 'Worker Regulator'
                   : (p === 1) ? 'Monitor Regulator'
                   : 'Regulator ' + (p + 1);
     html += '<div class="usg-item">';

@@ -832,8 +832,10 @@ All eight blocks follow the same shape, and the browser test pins the order:
 3. Run Sizing
 4. **Results**: Regulator Selection (model, sizes, seat, spring, capacity, as a
    card with a Copy button; see below), then
-   **Items Needed** — an Operating Regulator, a Monitor Regulator when one was
-   sized, then the Control Line Kit, each a blue title with its part number
+   **Items Needed** — a Worker Regulator, a Monitor Regulator when one was
+   sized, then the Control Line Kit, each a bold black 16 px title (the card's
+   size; until 22 December 2026 "Operating Regulator" in 24 px product-page
+   blue) with its part number
    underneath and its price and lead time below that — then the total, the
    account note and Add to Cart, then Download PDF Summary, capacity tables and
    Sizing Adjustments
@@ -881,7 +883,7 @@ repo).
   uses the outlet plus 10 psi; the general tool's note gives both. If an
   algorithm's default changes, change this note.
 * **Regulator Selection card**: `usg-rec-card` with one `usg-rec-line`
-  ("Label: **value**") per selection field and Calculated Capacity, and a Copy
+  ("Label: value", nothing bold, on the page or when copied) per selection field and Calculated Capacity, and a Copy
   button (`usg-copy`, `#usg-copy-btn`) in the top right. Copy puts plain text
   ("Regulator Selection" then one "Label: value" per line) and simple HTML on
   the clipboard, falling back to plain text, then to `execCommand('copy')`; the
@@ -950,8 +952,8 @@ and both slots stay hidden when a lookup fails — the panel with them.
   part number as its worker, and keying on the SKU made the two lines share one
   quantity, with the last one on the page winning.
 
-Item titles are the product-page blue (`rgb(49, 65, 122)`) at 24 px, regular
-weight; part numbers sit under them at 16 px regular, the kit's at 14 px. Seats
+Item titles (Worker Regulator, Monitor Regulator, Control Line Kit) are black,
+bold, 16 px, the same size as the Regulator Selection card; part numbers sit under them at 16 px regular, the kit's at 14 px. Seats
 are shown by their customer-facing names — Buna-N, Poly-U Tan, Poly-U Red — on
 the page and in both PDF routes, while part numbers keep the algorithm's codes.
 

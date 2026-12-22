@@ -341,12 +341,12 @@ async function testTool(slug) {
       problems.push('part numbers ' + JSON.stringify(got.codes) + ' vs ' + JSON.stringify(want.part_numbers));
     }
 
-    // Items Needed on converted tools: an Operating Regulator, a Monitor
+    // Items Needed on converted tools: a Worker Regulator, a Monitor
     // Regulator when one was sized, then the Control Line Kit, each with its
     // part number underneath - in that order, and nothing else.
     if (ITEMS_LAYOUT.has(slug) && (want.part_numbers || []).length) {
       const wantItems = want.part_numbers.map((pn, i) => ({
-        title: i === 0 ? 'Operating Regulator' : i === 1 ? 'Monitor Regulator' : 'Regulator ' + (i + 1),
+        title: i === 0 ? 'Worker Regulator' : i === 1 ? 'Monitor Regulator' : 'Regulator ' + (i + 1),
         pn: pn
       }));
       if (want.control_line) wantItems.push({ title: 'Control Line Kit', pn: want.control_line });
