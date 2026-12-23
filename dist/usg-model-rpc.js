@@ -8,8 +8,8 @@
  *
  * tool:      model-rpc
  * version:   1.1.0
- * algorithm: sha256:083d412342a6
- * sources:   sha256:ce9ccefb2d11
+ * algorithm: sha256:3ecdeb14f743
+ * sources:   sha256:8d1a4ed27243
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModelRPC(input)  -> result object
@@ -525,7 +525,14 @@ function run_regulator_selectionRPC(inlet, outlet, opp) {
   warning = null;
   if ($truthy(($eq(opp, "Monitor")))) {
     monitor = true;
-    warning = "Sized for worker/monitor setup";
+    warning = "Sized for worker-monitor setup";
+    if ($truthy(((outlet_input > 32)))) {
+      warning = "Cannot determine monitor setpoint when worker is set > 32 psi";
+      result = null;
+      match = null;
+      apply = false;
+      return [result, match, apply, warning];
+    }
   } else {
     monitor = false;
     warning = null;
@@ -1037,7 +1044,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-rpc'] = {
     version: '1.1.0',
-    algorithm: 'sha256:083d412342a6',
-    sources: 'sha256:ce9ccefb2d11'
+    algorithm: 'sha256:3ecdeb14f743',
+    sources: 'sha256:8d1a4ed27243'
   };
 })(typeof window !== 'undefined' ? window : this);

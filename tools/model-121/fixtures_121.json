@@ -746,7 +746,7 @@
    "selected": true,
    "errors": [],
    "warnings": [
-    "Sized for worker/monitor setup"
+    "Sized for worker-monitor setup"
    ],
    "message": "Regulator selected!",
    "selection": [
@@ -1056,7 +1056,7 @@
    "selected": true,
    "errors": [],
    "warnings": [
-    "Sized for worker/monitor setup"
+    "Sized for worker-monitor setup"
    ],
    "message": "Regulator selected!",
    "selection": [

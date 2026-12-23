@@ -204,7 +204,7 @@
    "selected": true,
    "errors": [],
    "warnings": [
-    "Sized for worker/monitor setup"
+    "Sized for worker-monitor setup"
    ],
    "message": "Regulator selected!",
    "selection": [
@@ -3555,198 +3555,13 @@
   },
   "expected": {
    "ok": true,
-   "selected": true,
+   "selected": false,
    "errors": [],
    "warnings": [
-    "Sized for worker/monitor setup"
+    "Cannot determine monitor setpoint when worker is set > 32 psi"
    ],
-   "message": "Regulator selected!",
-   "selection": [
-    {
-     "label": "Model",
-     "value": "243-RPC"
-    },
-    {
-     "label": "Body Size",
-     "value": "2\""
-    },
-    {
-     "label": "Orifice Size",
-     "value": "1/4\""
-    },
-    {
-     "label": "Spring",
-     "value": "Brown (10 - 35 psi)"
-    },
-    {
-     "label": "Monitor Spring",
-     "value": "Brown (10 - 35 psi)"
-    }
-   ],
-   "capacity": "5,320",
-   "failopen": "5,285",
-   "pipe_note": "Model 243-RPC regulators have outlet pipe sizing requirements. This regulator was sized for use with 2\" outlet pipe. For capacities with smaller outlet piping, see regulator brochure.",
-   "part_numbers": [
-    "R.243-RPC.2SCD.EXT.12.STD.22.ALU",
-    "R.243-RPC.2SCD.EXT.12.STD.22.ALU"
-   ],
-   "control_line": "CONTROL LINE KIT",
-   "control_line_qty": 2,
-   "tables": [
-    {
-     "title": "243-RPC or 243-RPC-A",
-     "headers": [
-      "Orifice Size",
-      "Calculated Capacity (CFH)",
-      "Will Reg Work"
-     ],
-     "rows": [
-      [
-       "1-1/4\"",
-       "N/A",
-       "No"
-      ],
-      [
-       "1\"",
-       "N/A",
-       "No"
-      ],
-      [
-       "3/4\"",
-       "43,750",
-       "Yes"
-      ],
-      [
-       "1/2\"",
-       "20,860",
-       "Yes"
-      ],
-      [
-       "3/8\"",
-       "11,690",
-       "Yes"
-      ],
-      [
-       "1/4\"",
-       "5,320",
-       "Yes"
-      ]
-     ]
-    },
-    {
-     "title": "243-RPC-B",
-     "headers": [
-      "Orifice Size",
-      "Calculated Capacity (CFH)",
-      "Will Reg Work"
-     ],
-     "rows": [
-      [
-       "1-1/4\"",
-       "N/A",
-       "No"
-      ],
-      [
-       "1\"",
-       "N/A",
-       "No"
-      ],
-      [
-       "3/4\"",
-       "43,750",
-       "Yes"
-      ],
-      [
-       "1/2\"",
-       "19,950",
-       "Yes"
-      ],
-      [
-       "3/8\"",
-       "11,690",
-       "Yes"
-      ],
-      [
-       "1/4\"",
-       "5,320",
-       "Yes"
-      ]
-     ]
-    }
-   ],
-   "tables_caption": "Capacity reduction due to monitor shown.",
-   "adjustments": [
-    {
-     "label": "Oversized By",
-     "value": "25%"
-    },
-    {
-     "label": "Monitor Capacity Reduction",
-     "value": "30%"
-    }
-   ],
-   "summary": [
-    {
-     "label": "Inlet Pressure (psi)",
-     "value": "100.0"
-    },
-    {
-     "label": "Outlet Pressure (psi)",
-     "value": "33.0"
-    },
-    {
-     "label": "Max Flow Rate (CFH)",
-     "value": "500"
-    },
-    {
-     "label": "Max Allowable Inlet Pressure (psi)",
-     "value": "Same as inlet (default)"
-    },
-    {
-     "label": "Desired RPC Model",
-     "value": "N/A (any)"
-    },
-    {
-     "label": "Requested Pipe Size",
-     "value": "N/A"
-    },
-    {
-     "label": "Overpressure Protection Required",
-     "value": "Yes"
-    },
-    {
-     "label": "Feeding a Generator or High-Efficiency Boiler",
-     "value": "No"
-    },
-    {
-     "label": "Percent Load Feeding High-Efficiency Appliance",
-     "value": "0"
-    },
-    {
-     "label": "Override percentage regulator is oversized by",
-     "value": "No"
-    },
-    {
-     "label": "Oversize Regulator By",
-     "value": "25% (default)"
-    },
-    {
-     "label": "Gas Type",
-     "value": "Natural Gas"
-    },
-    {
-     "label": "Specific Gravity",
-     "value": "N/A (set by gas type)"
-    },
-    {
-     "label": "Altitude above 3,000 feet or atmospheric pressure below 13 psi",
-     "value": "No"
-    },
-    {
-     "label": "Atmospheric Pressure (psi)",
-     "value": "14.4 (default)"
-    }
-   ]
+   "message": "Model RPC will not work for this application.",
+   "stopped": true
   }
  },
  {

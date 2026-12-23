@@ -8,8 +8,8 @@
  *
  * tool:      model-121
  * version:   1.1.0
- * algorithm: sha256:5051cfb892df
- * sources:   sha256:6f94a328db90
+ * algorithm: sha256:6ffc1abc5adc
+ * sources:   sha256:9f55b60318de
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel121(input)  -> result object
@@ -616,10 +616,14 @@ function gen_match121(result121, result122, vp, opp) {
         if ($truthy(((outlet_input <= 3)))) {
           monset = $add(outlet_input, 1.25);
         } else {
-          if ($truthy(((outlet_input <= 8)))) {
-            monset = $add(outlet_input, 2);
+          if ($truthy(((outlet_input <= 5)))) {
+            monset = $add(outlet_input, 1.5);
           } else {
-            monset = 10;
+            if ($truthy(((outlet_input <= 8)))) {
+              monset = $add(outlet_input, 2);
+            } else {
+              monset = 10;
+            }
           }
         }
       }
@@ -736,7 +740,11 @@ function run_regulator_selection121(inlet, outlet, opp) {
   if ($truthy((($truthy(($t47 = ($eq(opp, "Monitor"))))) ? $t47 : (($eq(opp, "IRV")))))) {
     opp = "Monitor";
     monitor = true;
-    warning = "Sized for worker/monitor setup";
+    warning = "Sized for worker-monitor setup";
+    if ($truthy(((outlet_input > 8)))) {
+      warning = "Cannot determine monitor setpoint when worker is set > 8 psi";
+      return [null, null, null, null, false, warning];
+    }
   } else {
     opp = "None";
     monitor = false;
@@ -1369,7 +1377,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-121'] = {
     version: '1.1.0',
-    algorithm: 'sha256:5051cfb892df',
-    sources: 'sha256:6f94a328db90'
+    algorithm: 'sha256:6ffc1abc5adc',
+    sources: 'sha256:9f55b60318de'
   };
 })(typeof window !== 'undefined' ? window : this);

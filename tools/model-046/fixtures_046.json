@@ -23,7 +23,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -34,10 +34,10 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "19,900",
-   "failopen": "29,744",
+   "capacity": "15,000",
+   "failopen": "16,702",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.25.ALU"
+    "R.046-1.STD.1.14.TAN.25.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -261,7 +261,7 @@
    "selected": true,
    "errors": [],
    "warnings": [
-    "IRV curves did not work for your application, sized for worker/monitor setup"
+    "IRV curves did not work for your application, sized for worker-monitor setup"
    ],
    "message": "Regulator selected!",
    "selection": [
@@ -275,7 +275,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -290,11 +290,11 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "13,930",
-   "failopen": "20,821",
+   "capacity": "10,500",
+   "failopen": "11,692",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.25.ALU",
-    "R.046-2M.MON.1.IRV.15.TAN.25.ALU"
+    "R.046-1.STD.1.14.TAN.25.ALU",
+    "R.046-2M.MON.1.IRV.14.TAN.25.ALU"
    ],
    "control_line": "CONTROL LINE KIT",
    "control_line_qty": 1,
@@ -667,7 +667,7 @@
    "selected": true,
    "errors": [],
    "warnings": [
-    "Sized for worker/monitor setup"
+    "Sized for worker-monitor setup"
    ],
    "message": "Regulator selected!",
    "selection": [
@@ -681,7 +681,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -696,11 +696,11 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "13,930",
-   "failopen": "20,821",
+   "capacity": "10,500",
+   "failopen": "11,692",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.25.ALU",
-    "R.046-2M.MON.1.IRV.15.TAN.25.ALU"
+    "R.046-1.STD.1.14.TAN.25.ALU",
+    "R.046-2M.MON.1.IRV.14.TAN.25.ALU"
    ],
    "control_line": "CONTROL LINE KIT",
    "control_line_qty": 1,
@@ -1405,7 +1405,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -1416,10 +1416,10 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "19,900",
-   "failopen": "29,744",
+   "capacity": "15,000",
+   "failopen": "16,702",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.25.ALU"
+    "R.046-1.STD.1.14.TAN.25.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -1654,7 +1654,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -1665,10 +1665,10 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "19,900",
-   "failopen": "29,744",
+   "capacity": "15,000",
+   "failopen": "16,702",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.25.ALU"
+    "R.046-1.STD.1.14.TAN.25.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -1902,7 +1902,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -1913,10 +1913,10 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "19,900",
-   "failopen": "29,744",
+   "capacity": "15,000",
+   "failopen": "16,702",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.25.ALU"
+    "R.046-1.STD.1.14.TAN.25.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -2403,7 +2403,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -2414,10 +2414,10 @@
      "value": "Aluminum (8 - 20 psi)"
     }
    ],
-   "capacity": "13,456",
-   "failopen": "20,047",
+   "capacity": "9,589",
+   "failopen": "11,257",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.24.ALU"
+    "R.046-1.STD.1.14.TAN.24.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -2656,7 +2656,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "5/16\""
     },
     {
      "label": "Seat",
@@ -2667,10 +2667,10 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "11,768",
-   "failopen": "28,990",
+   "capacity": "7,926",
+   "failopen": "11,484",
    "part_numbers": [
-    "R.046-1.STD.3/4.15.TAN.25.ALU"
+    "R.046-1.STD.3/4.13.TAN.25.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -3654,7 +3654,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Seat",
@@ -3665,10 +3665,10 @@
      "value": "White (15 \u2013 52 psi)"
     }
    ],
-   "capacity": "19,900",
-   "failopen": "29,744",
+   "capacity": "15,000",
+   "failopen": "16,702",
    "part_numbers": [
-    "R.046-1.STD.1.15.TAN.25.ALU"
+    "R.046-1.STD.1.14.TAN.25.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -4826,7 +4826,7 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Seat",
@@ -4837,10 +4837,10 @@
      "value": "Yellow (3 \u2013 10 psi)"
     }
    ],
-   "capacity": "2,835",
-   "failopen": "7,663",
+   "capacity": "1,956",
+   "failopen": "2,753",
    "part_numbers": [
-    "R.046-2.IRV.3/4.IRV.13.TAN.23.ALU"
+    "R.046-2.IRV.3/4.IRV.11.TAN.23.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
