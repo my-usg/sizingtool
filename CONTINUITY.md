@@ -198,16 +198,19 @@ README.md, DEPLOYING.md, VERSION
 
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `d78050f599a6` | `32482b77bab0` |
-| model-046 | `…/model-046` | `usg-model-046.js` | `6a9966150f15` | `daaa5280a461` |
-| model-121 | `…/model-121-122` | `usg-model-121.js` | `5051cfb892df` | `6f94a328db90` |
-| model-143 | `…/model-143` | `usg-model-143.js` | `8f54ecf7aa1d` | `eaa109f9dff9` |
-| model-243 | `…/model-243` | `usg-model-243.js` | `663e1cd15dc0` | `b2b3f635a71c` |
-| model-461 | `…/model-441-461` | `usg-model-461.js` | `6d96e46e3760` | `bd890d3cfd23` |
-| model-496 | `…/model-496` | `usg-model-496.js` | `a7378f72fa29` | `942e8ab7b52a` |
-| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `083d412342a6` | `ce9ccefb2d11` |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `09e7061b47f1` | `15b7f9d7c3e9` |
+| model-046 | `…/model-046` | `usg-model-046.js` | `eb5541651495` | `8ff31e335984` |
+| model-121 | `…/model-121-122` | `usg-model-121.js` | `6ffc1abc5adc` | `9f55b60318de` |
+| model-143 | `…/model-143` | `usg-model-143.js` | `33f40a7290fd` | `ba76fc9aceab` |
+| model-243 | `…/model-243` | `usg-model-243.js` | `0774cfcb227c` | `6cb133864d5d` |
+| model-461 | `…/model-441-461` | `usg-model-461.js` | `216036c49f40` | `c85867faeb44` |
+| model-496 | `…/model-496` | `usg-model-496.js` | `d4b10a7ed4ca` | `965f62c3f500` |
+| model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `3ecdeb14f743` | `8d1a4ed27243` |
 
-All sixteen blocks, on both sites, load `@main`. The all-models, 046 and 461
+All sixteen blocks, on both sites, load `@main`. **Every row is from 23
+December 2026** (`updated`: monitor setpoint limits, orifice selection, the
+441/461's Single/Double orifice names, worker-monitor wording, plus the two
+return fixes in section 14). The notes that follow give earlier values. The all-models, 046 and 461
 rows are from 22 December 2026 (`updates` and `seats`: new 441/461 inlet
 limits, the general tool's new model choice, seat names); before that they read
 `5f2bf491783e` / `5626979430a3`, `c55afe249166` / `fbd2d2f75b77` and
@@ -842,8 +845,8 @@ All eight blocks follow the same shape, and the browser test pins the order:
 3. Run Sizing
 4. **Results**: Regulator Selection (model, sizes, seat, spring, capacity, as a
    card with a Copy button; see below), then
-   **Items Needed** — a Worker Regulator, a Monitor Regulator when one was
-   sized, then the Control Line Kit, each a bold black 16 px title (the card's
+   **Items Needed** — a Regulator (Worker Regulator plus Monitor Regulator when one was
+   sized), then the Control Line Kit, each a bold black 16 px title (the card's
    size; until 22 December 2026 "Operating Regulator" in 24 px product-page
    blue) with its part number
    underneath and its price and lead time below that — then the total, the
@@ -1035,7 +1038,9 @@ and both slots stay hidden when a lookup fails — the panel with them.
   part number as its worker, and keying on the SKU made the two lines share one
   quantity, with the last one on the page winning.
 
-Item titles (Worker Regulator, Monitor Regulator, Control Line Kit) are black,
+Item titles (Regulator, or Worker Regulator and Monitor Regulator when a
+monitor was sized, then Control Line Kit; since 23 December 2026 a single
+regulator is titled just "Regulator") are black,
 bold, 16 px, the same size as the Regulator Selection card; part numbers sit under them at 16 px regular, the kit's at 14 px. Seats
 are shown by their customer-facing names — Buna-N, Poly-U Tan, Poly-U Red — on
 the page and in both PDF routes, while part numbers keep the codes (PT, PR,
@@ -1228,6 +1233,20 @@ Details that were deliberate and are easy to undo by accident:
 ---
 
 ## 14. Things that bit us, in one list
+
+* **An early return with the wrong number of values.** The 23 December 2026
+  `updated` push gave the 121 and 441/461 selectors a new early exit ("Cannot
+  determine monitor setpoint when worker is set > 8 psi" / "> 225 psi")
+  copied from the 243, returning four values. `run_regulator_selection121()`
+  returns six and `run_regulator_selection461()` three, so every 121 or
+  general-tool monitor sizing raised an error (the page would have said to
+  contact Holland), and on the 441/461 the Python and JavaScript disagreed.
+  The translation check stopped the release, so nothing reached customers.
+  Fixed in both copies (121 and the general tool's) by returning the six or
+  three values the callers expect; the 441/461 reference also lost a dead
+  `result461` branch the JavaScript never had. When adding a return, match the
+  function's other returns, and remember the same warning text can exist in
+  several tools' copies inside the general tool.
 
 * **An indentation slip stopped every release.** The 22 December 2026
   `updates` push left the new model-choice block in `allmodels_selector()`

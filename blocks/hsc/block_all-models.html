@@ -1412,7 +1412,9 @@ function render(body) {
     html += '<h3 class="usg-h3">Items Needed</h3>';
   }
   for (var p = 0; p < pns.length; p++) {
-    var itemTitle = (p === 0) ? 'Worker Regulator'
+    // A single regulator is just "Regulator"; with a monitor the first is the
+    // worker.
+    var itemTitle = (p === 0) ? (pns.length > 1 ? 'Worker Regulator' : 'Regulator')
                   : (p === 1) ? 'Monitor Regulator'
                   : 'Regulator ' + (p + 1);
     html += '<div class="usg-item">';

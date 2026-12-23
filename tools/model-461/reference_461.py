@@ -243,16 +243,6 @@ def run(payload) -> Dict[str, Any]:
 
     warnings = [warning461] if warning461 else []
 
-    if not match461 and result461 is None:
-        return {
-            "ok": True,
-            "selected": False,
-            "errors": [],
-            "warnings": warnings,
-            "message": "Model 441/461 will not work for this application.",
-            "stopped": True,
-        }
-
     # This tool returns an explicit ok flag; the original shows the error box
     # when it is false and never reads the match in that case.
     selected = bool(ok461)

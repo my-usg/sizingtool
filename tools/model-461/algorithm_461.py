@@ -607,10 +607,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
         # Monitor will not work if outlet pressure > 225
         if outlet_input > 225:
             warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 225 psi"
-            result = None
-            match = None
-            apply = False
-            return result, match, apply, warning
+            return None, False, warning   # match, apply, warning, as at the end of this function
 
     else:
         monitor = False

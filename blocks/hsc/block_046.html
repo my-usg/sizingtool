@@ -1455,12 +1455,14 @@ function render(body) {
     if (pns.length) {
       // Items Needed: what goes in the cart, one block per item - a bold title,
       // the part number underneath in regular weight, then its price and lead
-      // time. The first regulator is the worker regulator, which is the only
-      // one when no monitor was sized; a second is the monitor. The PDF keeps
+      // time. The first regulator is the worker regulator, titled just
+      // "Regulator" when it is the only one; a second is the monitor. The PDF keeps
       // its own separate "Part Number(s)" section.
       html += '<h3 class="usg-h3">Items Needed</h3>';
       for (var p = 0; p < pns.length; p++) {
-        var itemTitle = (p === 0) ? 'Worker Regulator'
+        // A single regulator is just "Regulator"; with a monitor the first is the
+        // worker.
+        var itemTitle = (p === 0) ? (pns.length > 1 ? 'Worker Regulator' : 'Regulator')
                       : (p === 1) ? 'Monitor Regulator'
                       : 'Regulator ' + (p + 1);
         html += '<div class="usg-item">';
