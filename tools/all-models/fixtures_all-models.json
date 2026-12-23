@@ -2019,10 +2019,11 @@
    "opp_pref": "Monitor"
   },
   "expected": {
-   "ok": false,
-   "errors": [
-    "This combination could not be sized automatically. Please contact Holland Supply Company to review the selection."
-   ]
+   "ok": true,
+   "selected": false,
+   "errors": [],
+   "warnings": [],
+   "message": "No USG regulators will work for this application."
   }
  },
  {
