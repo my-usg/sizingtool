@@ -198,12 +198,12 @@ README.md, DEPLOYING.md, VERSION
 
 | Tool | Page | Bundle | `algorithm` | `sources` |
 | --- | --- | --- | --- | --- |
-| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `09e7061b47f1` | `15b7f9d7c3e9` |
+| all-models | `/resources/regulator-sizing-tools/general` | `usg-all-models.js` | `d0092981b199` | `16cbe36aaebe` |
 | model-046 | `…/model-046` | `usg-model-046.js` | `eb5541651495` | `8ff31e335984` |
 | model-121 | `…/model-121-122` | `usg-model-121.js` | `6ffc1abc5adc` | `9f55b60318de` |
 | model-143 | `…/model-143` | `usg-model-143.js` | `33f40a7290fd` | `ba76fc9aceab` |
 | model-243 | `…/model-243` | `usg-model-243.js` | `0774cfcb227c` | `6cb133864d5d` |
-| model-461 | `…/model-441-461` | `usg-model-461.js` | `216036c49f40` | `c85867faeb44` |
+| model-461 | `…/model-441-461` | `usg-model-461.js` | `9a2173fa0df2` | `95c5520319f4` |
 | model-496 | `…/model-496` | `usg-model-496.js` | `d4b10a7ed4ca` | `965f62c3f500` |
 | model-rpc | `…/model-243-rpc` | `usg-model-rpc.js` | `3ecdeb14f743` | `8d1a4ed27243` |
 
@@ -625,39 +625,27 @@ raising rather than returning `-1`, and subscript errors raising like Python's.
 
 ## 9. Known algorithm defects
 
-Run `python3 build/fault_sweep.py` after any algorithm change. Current state:
-**six of eight clean, one defect in two tools.**
-
-### all-models and model-461: monitor sizing, 85–100 psi outlet (OPEN)
-
-Both share `spring_57S()` / `spring_X57()`, so both carry it. `gen_match` sets a
-monitor setpoint of `outlet_input + 15`; above 85 psi outlet that exceeds
-100 psi, past the top of the 57S spring table, so `spring_57S()` returns the
-string `'N/A'` and the next line subscripts it.
-
-Reproduce in either tool: inlet 180 psi, outlet 90 psi, flow 800,000 CFH,
-monitor protection. The page catches it and asks the customer to contact
-Holland — safe but unhelpful.
-
-**Left open deliberately: it needs a product decision, not a code fix.** The
-57S series has no spring above 100 psi, so answering it means deciding what
-monitor spring a 57S should use up there. Options, in the order we would
-consider them:
-
-1. **Reject the candidate**, so the selection loop falls through to
-   `461-X57` / `441-X57`, whose table covers 75–250 psi. Safest, and probably
-   what the logic intends.
-2. **Borrow `spring_X57(monset)`** while keeping the 57S body. One line, but it
-   asserts that spring fits that body — only USG can confirm.
-3. **Leave it.** The window is narrow and the customer reaches a human.
-
-Do **not** simply return `None` for the monitor spring: the tool would then
-present a monitor selection with no monitor spring named, which is worse than
-declining. Whichever you choose, apply it to **both**
-`tools/all-models/algorithm_all-models.py` and `tools/model-461/algorithm_461.py` — they hold
-separate copies. The input is pinned as an edge case in both.
+Run `python3 build/fault_sweep.py` after any algorithm change. Current state
+(23 December 2026): **all eight tools clean.**
 
 ### Fixed, for the record
+
+* **all-models and model-461: monitor sizing above an 85 psi outlet** (fixed
+  23 December 2026, `fixissue`). With a monitor, the setpoint for outlets of
+  75-100 psi is `outlet_input + 15`, so above 85 psi it passes 100 psi, the top
+  of the 57S spring table; `spring_57S()` returned `'N/A'` and the next line
+  subscripted it, and the page told the customer to contact Holland. Only
+  candidates offered as a plain "441-57S" reached it (the 4" and 6" bodies with
+  the larger orifices); 2" bodies offered as "441-57S or 441-X57" switch to the
+  X57 above 80 psi. The fix declines such a candidate: a 441-57S on a 4" or 6"
+  body with a monitor and an outlet above 85 psi returns no selection with the
+  warning "Cannot determine monitor setpoint when worker is set > 85 psi for 4-6
+  in models". As pushed, the check had no outlet condition and turned away
+  **every** 4"/6" 441-57S monitor sizing (380 of 6,000 random monitor cases,
+  e.g. 146 psi in / 7.6 psi out / 400,000 CFH); `outlet_input > 85` was added
+  so only the faulting window (26 of the 6,000) changes. Both copies. A
+  monitor spring for a 57S above 100 psi remains a question for USG if those
+  sizings should be offered rather than declined.
 
 * **all-models and model-121**: `hsc_pnc121()` built the diaphragm segment as
   `'8-HP'` where the part number wants `'8HP'`, so every `121-8-HP` came out as
@@ -1139,8 +1127,9 @@ Details that were deliberate and are easy to undo by accident:
 
 ## 13. Open items
 
-1. **The 85–100 psi monitor spring defect** (section 9) — awaiting a product
-   decision from USG; apply to both all-models and model-461.
+1. ~~The 85–100 psi monitor spring defect~~ — fixed 23 December 2026 by
+   declining those sizings (section 9). Ask USG whether a 57S monitor spring
+   exists above 100 psi if they should be offered instead.
 2. **NetSuite SKU reconciliation** (section 10) — HSC loading missing part
    numbers; verify the three control line kits first.
 3. **Promote the SKU lister** to `build/list_skus.py` so regenerating the list
