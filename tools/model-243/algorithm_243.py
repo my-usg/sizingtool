@@ -595,7 +595,7 @@ def gen_match243(result, opp):
             'R243HP1H': '1-1/2"',
             'R243HP02': '2"',
         }
-        orifice_order = ['1030', '3410', '1210', '3810', '1410']
+        orifice_order = ['1410','3810','1210','3410','1030']
 
         hp_pipe_priority = {
             '1-1/4"': 'R243HP1Q',
@@ -627,7 +627,7 @@ def gen_match243(result, opp):
             'R2431202': '2"',
             'R24312EX': '2"',
         }
-        orifice_order = ['1Q10', '1010', '1Q30', '1030', '3430', '3410', '1210', '3810', '1410', '2710']
+        orifice_order = ['1410', '3810', '1210', '3410', '3430', '1010', '1030', '1Q10', '1Q30', '2710']
 
         std_pipe_priority = {
             '1-1/4"': ['R243081Q', 'R243121Q'],
@@ -648,8 +648,6 @@ def gen_match243(result, opp):
             monset = outlet_input + 1
         elif outlet_input <= 5:
             monset = outlet_input + 2
-        elif outlet_input <= 7:
-            monset = outlet_input + 3
         else:
             monset = 10
 
@@ -753,7 +751,7 @@ def run_regulator_selection243(inlet, outlet, opp):
 
     # Correct when user requests IRV but a monitor needs to be used
     if outlet_input >= 2 and opp == "IRV":
-        hp_warning = "IRV cannot be sized >= 2 psi, sized for worker/monitor setup"
+        hp_warning = "IRV cannot be sized >= 2 psi, sized for worker-monitor setup"
         opp = "Monitor"
     
     # Select data - standard or hp
@@ -788,6 +786,14 @@ def run_regulator_selection243(inlet, outlet, opp):
             # Need to change 243 data used to HP data for pressures > 3 psi
             if outlet_input > 3:
                 data_used243 = hpdata243
+
+            # Monitor will not work if outlet pressure > 8
+            if outlet_input > 8:
+                warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 8 psi"
+                result = None
+                match = None
+                apply = False
+                return result, match, apply, warning
                 
             result = interpolate_capacity(data_used243, inlet, outlet, True, False)
             if isinstance(result, str):
@@ -801,12 +807,21 @@ def run_regulator_selection243(inlet, outlet, opp):
 
             if match:
                 apply = True
-                warning = "IRV curves did not work for your application, sized for worker/monitor setup"
+                warning = "IRV curves did not work for your application, sized for worker-monitor setup"
             else:
                 apply = False      
 
     # size for monitor
     elif opp == "Monitor":
+
+        # Monitor will not work if outlet pressure > 8
+        if outlet_input > 8:
+            warning = "Cannot determine monitor setpoint when worker is set > 8 psi"
+            result = None
+            match = None
+            apply = False
+            return result, match, apply, warning
+                
         result = interpolate_capacity(data_used243, inlet, outlet, True, False)
         if isinstance(result, str):
             warning = result
@@ -823,7 +838,7 @@ def run_regulator_selection243(inlet, outlet, opp):
             if hp_warning != None:
                 warning = hp_warning
             else:
-                warning = "Sized for worker/monitor setup"
+                warning = "Sized for worker-monitor setup"
 
     # no overpressure protection or partial IRV
     else:

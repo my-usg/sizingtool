@@ -945,8 +945,8 @@ def gen_match143(result, opp):
     else:
         ordered_prefixes = all_prefixes
 
-    # largest to smallest orifices
-    orifice_order143 = ['58', '12', '38', '56', '14', '36', '53', '96', '18']
+    # smallest to largest orifices
+    orifice_order143 = ['18', '96', '53', '36', '14', '56', '38', '12', '58']
 
     # IRV
     if opp == "IRV" or opp == "Partial":
@@ -1410,7 +1410,7 @@ def gen_match243(result, opp):
             'R243HP1H': '1-1/2"',
             'R243HP02': '2"',
         }
-        orifice_order = ['1030', '3410', '1210', '3810', '1410']
+        orifice_order = ['1410','3810','1210','3410','1030']
 
         hp_pipe_priority = {
             '1-1/4"': 'R243HP1Q',
@@ -1442,7 +1442,7 @@ def gen_match243(result, opp):
             'R2431202': '2"',
             'R24312EX': '2"',
         }
-        orifice_order = ['1Q10', '1010', '1Q30', '1030', '3430', '3410', '1210', '3810', '1410', '2710']
+        orifice_order = ['1410', '3810', '1210', '3410', '3430', '1010', '1030', '1Q10', '1Q30', '2710']
 
         std_pipe_priority = {
             '1-1/4"': ['R243081Q', 'R243121Q'],
@@ -1463,8 +1463,6 @@ def gen_match243(result, opp):
             monset = outlet_input + 1
         elif outlet_input <= 5:
             monset = outlet_input + 2
-        elif outlet_input <= 7:
-            monset = outlet_input + 3
         else:
             monset = 10
 
@@ -1568,7 +1566,7 @@ def run_regulator_selection243(inlet, outlet, opp):
 
     # Correct when user requests IRV but a monitor needs to be used
     if outlet_input >= 2 and opp == "IRV":
-        hp_warning = "IRV could not be sized, sized for worker/monitor setup"
+        hp_warning = "IRV cannot be sized >= 2 psi, sized for worker-monitor setup"
         opp = "Monitor"
     
     # Select data - standard or hp
@@ -1603,6 +1601,14 @@ def run_regulator_selection243(inlet, outlet, opp):
             # Need to change 243 data used to HP data for pressures > 3 psi
             if outlet_input > 3:
                 data_used243 = hpdata243
+
+            # Monitor will not work if outlet pressure > 8
+            if outlet_input > 8:
+                warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 8 psi"
+                result = None
+                match = None
+                apply = False
+                return result, match, apply, warning
                 
             result = interpolate_capacity(data_used243, inlet, outlet, True, False)
             if isinstance(result, str):
@@ -1616,12 +1622,21 @@ def run_regulator_selection243(inlet, outlet, opp):
 
             if match:
                 apply = True
-                warning = "IRV curves did not work for your application, sized for worker/monitor setup"
+                warning = "IRV curves did not work for your application, sized for worker-monitor setup"
             else:
                 apply = False      
 
     # size for monitor
     elif opp == "Monitor":
+
+        # Monitor will not work if outlet pressure > 8
+        if outlet_input > 8:
+            warning = "Cannot determine monitor setpoint when worker is set > 8 psi"
+            result = None
+            match = None
+            apply = False
+            return result, match, apply, warning
+                
         result = interpolate_capacity(data_used243, inlet, outlet, True, False)
         if isinstance(result, str):
             warning = result
@@ -1638,7 +1653,7 @@ def run_regulator_selection243(inlet, outlet, opp):
             if hp_warning != None:
                 warning = hp_warning
             else:
-                warning = "Sized for worker/monitor setup"
+                warning = "Sized for worker-monitor setup"
 
     # no overpressure protection or partial IRV
     else:
@@ -2075,7 +2090,7 @@ def gen_match046(result, opp):
     else:
         ordered_irv_prefixes = all_irv_prefixes
 
-    orifice_order = ['12', '38', '56', '14', '36', '18']
+    orifice_order = ['18', '36', '14', '56', '38', '12']
 
     #seat logic
     diff = inlet_input - outlet_input
@@ -2176,6 +2191,15 @@ def run_regulator_selection046(inlet, outlet, opp):
             warning = "Sized with IRV"
         # IRV does not work- try with Monitor
         else:
+
+            # Monitor will not work if outlet pressure > 191
+            if outlet_input > 191:
+                warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 191 psi"
+                result = None
+                match = None
+                apply = False
+                return result, match, apply, warning
+
             result = interpolate_capacity(data046, inlet, outlet, True, False)
             if isinstance(result, str):
                 warning = result
@@ -2188,14 +2212,24 @@ def run_regulator_selection046(inlet, outlet, opp):
 
             if match:
                 apply = True
-                warning = "IRV curves did not work for your application, sized for worker/monitor setup"
+                warning = "IRV curves did not work for your application, sized for worker-monitor setup"
             else:
                 apply = False
 
     # Monitor or no overpressure protection or partial IRV
     else:
         if opp == "Monitor":
+
+            # Monitor will not work if outlet pressure > 191
+            if outlet_input > 191:
+                warning = "Cannot determine monitor setpoint when worker is set > 191 psi"
+                result = None
+                match = None
+                apply = False
+                return result, match, apply, warning
+
             result = interpolate_capacity(data046, inlet, outlet, True, False)
+
         else:
             result = interpolate_capacity(data046, inlet, outlet, False, False)
         
@@ -2211,7 +2245,7 @@ def run_regulator_selection046(inlet, outlet, opp):
         if match:
             apply = True
             if opp == "Monitor":
-                warning = "Sized for worker/monitor setup"
+                warning = "Sized for worker-monitor setup"
         else:
             apply = False
     
@@ -2772,6 +2806,8 @@ def gen_match121(result121, result122, vp, opp):
             monset = 2
         elif outlet_input <= 3:
             monset = outlet_input + 1.25
+        elif outlet_input <= 5:
+            monset = outlet_input + 1.5
         elif outlet_input <= 8:
             monset = outlet_input + 2
         else:
@@ -2977,7 +3013,16 @@ def run_regulator_selection121(inlet, outlet, opp):
     if opp == "Monitor" or opp == "IRV":
         opp = "Monitor"
         monitor = True
-        warning = "Sized for worker/monitor setup"
+        warning = "Sized for worker-monitor setup"
+
+        # Monitor will not work if outlet pressure > 8
+        if outlet_input > 8:
+            warning = "Cannot determine monitor setpoint when worker is set > 8 psi"
+            result = None
+            match = None
+            apply = False
+            return result, match, apply, warning
+    
     else:
         opp = "None"
         monitor = False
@@ -3147,8 +3192,8 @@ def hsc_pnc121(match):
 # Applicable Models Functions
 # ------------------------------------------------------------------------------------------------------
 
-# Returns 461 single valve models
-def model_461_single(inlet_p, outlet_p):
+# Returns 461 Single valve models
+def model_461_Single(inlet_p, outlet_p):
     if inlet_p <= 175 and maop <= 175:
         if outlet_p < 1:
             return "N/A"
@@ -3183,8 +3228,8 @@ def model_461_single(inlet_p, outlet_p):
     else:
         return "N/A"
     
-# Returns 461 double valve models
-def model_461_double(inlet_p, outlet_p):
+# Returns 461 Double valve models
+def model_461_Double(inlet_p, outlet_p):
     if inlet_p <= 175 and maop <= 175:
         if outlet_p <= 3:
             return "461-S"
@@ -3623,10 +3668,10 @@ def applicable(model_str, qmax, qmin, max_flow, min_flow):
 def build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp):
     rows = [
         # (body,   orifice,         K,      model_fn)
-        ('2"',  '11/16" single',   650,   model_461_single(inlet_p, outlet_p)),
-        ('2"',  '11/16" double',  1000,   model_461_double(inlet_p, outlet_p)),
-        ('2"',  '1" single',      1300,   model_461_single(inlet_p, outlet_p)),
-        ('2"',  '1" double',      2000,   model_461_double(inlet_p, outlet_p)),
+        ('2"',  '11/16" Single',   650,   model_461_Single(inlet_p, outlet_p)),
+        ('2"',  '11/16" Double',  1000,   model_461_Double(inlet_p, outlet_p)),
+        ('2"',  '1" Single',      1300,   model_461_Single(inlet_p, outlet_p)),
+        ('2"',  '1" Double',      2000,   model_461_Double(inlet_p, outlet_p)),
         ('2"',  '1-1/2"',         4270,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('2"',  '1-3/4"',         5450,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('3"',  '1-1/2"',         4270,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
@@ -3666,8 +3711,8 @@ def build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp):
 def build_vport_table(inlet_p, outlet_p, max_flow, min_flow, opp):
     rows = [
         # (body,   orifice,         K,      model_fn)
-        ('2"',  '1" single',      975,   model_461_single(inlet_p, outlet_p)),
-        ('2"',  '1" double',      1500,   model_461_double(inlet_p, outlet_p)),
+        ('2"',  '1" Single',      975,   model_461_Single(inlet_p, outlet_p)),
+        ('2"',  '1" Double',      1500,   model_461_Double(inlet_p, outlet_p)),
         ('2"',  '1-1/2"',         4160,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('2"',  '1-3/4"',         5260,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('3"',  '1-1/2"',         4160,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
@@ -3721,7 +3766,16 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
     if opp == "Monitor" or opp == "IRV":
         monitor = True
         opp = "Monitor"
-        warning = "Sized for worker/monitor setup"
+        warning = "Sized for worker-monitor setup"
+
+        # Monitor will not work if outlet pressure > 225
+        if outlet_input > 225:
+            warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 225 psi"
+            result = None
+            match = None
+            apply = False
+            return result, match, apply, warning
+
     else:
         monitor = False
         opp = "None"
@@ -3774,12 +3828,12 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
         else:
             model = "441-57S"
     elif raw_model == "461-57S or 461-X57":
-        if outlet_input <= 72:
+        if outlet_input <= 80:
             model = "461-57S"
         else:
             model = "461-X57"
     elif raw_model == "441-57S or 441-X57":
-        if outlet_input <= 72:
+        if outlet_input <= 80:
             model = "441-57S"
         else:
             model = "441-X57"
@@ -3817,7 +3871,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
     # Seat Selection based on pressure conditions
     dp = inlet_p - outlet_p
     if maop < 575 and dp < 250:
-        if primary["orifice"] == '11/16" single' or primary["orifice"] == '1" single':
+        if primary["orifice"] == '11/16" Single' or primary["orifice"] == '1" Single':
             seat = "Poly-U Red"
         else:
             seat = "Buna-N"
@@ -3957,17 +4011,17 @@ def hsc_pnc461(match):
         '8" Al': '461-8-S',
     }
     orifice_map = {
-        '11/16" single': '22S',
-        '11/16" double': '22D',
-        '1" single': '20S',
-        '1" double': '20D',
+        '11/16" Single': '22S',
+        '11/16" Double': '22D',
+        '1" Single': '20S',
+        '1" Double': '20D',
         '1-1/2"': '23',
         '1-3/4"': '24',
         '2-1/8"': '25',
         '3"': '26',
         '4-1/4"': '27',
-        '1" single VP': '20VPS',
-        '1" double VP': '20VPD',
+        '1" Single VP': '20VPS',
+        '1" Double VP': '20VPD',
         '1-1/2" VP': '23VP',
         '1-3/4" VP': '24VP',
         '2-1/8" VP': '25VP',

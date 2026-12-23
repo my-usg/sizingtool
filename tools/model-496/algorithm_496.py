@@ -357,8 +357,8 @@ def gen_match496(result, model, opp):
     else:
         ordered_prefixes = all_prefixes
 
-    # largest to smallest orifices
-    orifice_order496 = ['12', '38', '56', '14', '36', '18']
+    # smallest to largest orifices
+    orifice_order496 = ['18', '36', '14', '56', '38', '12']
 
     # IRV
     if opp == "IRV" or opp == "Partial":

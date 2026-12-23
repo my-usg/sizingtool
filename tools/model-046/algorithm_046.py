@@ -600,7 +600,7 @@ def gen_match046(result, opp):
     else:
         ordered_irv_prefixes = all_irv_prefixes
 
-    orifice_order = ['12', '38', '56', '14', '36', '18']
+    orifice_order = ['18', '36', '14', '56', '38', '12']
 
     #seat logic
     diff = inlet_input - outlet_input
@@ -701,6 +701,15 @@ def run_regulator_selection046(inlet, outlet, opp):
             warning = "Sized with IRV"
         # IRV does not work- try with Monitor
         else:
+
+            # Monitor will not work if outlet pressure > 191
+            if outlet_input > 191:
+                warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 191 psi"
+                result = None
+                match = None
+                apply = False
+                return result, match, apply, warning
+
             result = interpolate_capacity(data046, inlet, outlet, True, False)
             if isinstance(result, str):
                 warning = result
@@ -713,14 +722,24 @@ def run_regulator_selection046(inlet, outlet, opp):
 
             if match:
                 apply = True
-                warning = "IRV curves did not work for your application, sized for worker/monitor setup"
+                warning = "IRV curves did not work for your application, sized for worker-monitor setup"
             else:
                 apply = False
 
     # Monitor or no overpressure protection or partial IRV
     else:
         if opp == "Monitor":
+
+            # Monitor will not work if outlet pressure > 191
+            if outlet_input > 191:
+                warning = "Cannot determine monitor setpoint when worker is set > 191 psi"
+                result = None
+                match = None
+                apply = False
+                return result, match, apply, warning
+
             result = interpolate_capacity(data046, inlet, outlet, True, False)
+
         else:
             result = interpolate_capacity(data046, inlet, outlet, False, False)
         
@@ -736,7 +755,7 @@ def run_regulator_selection046(inlet, outlet, opp):
         if match:
             apply = True
             if opp == "Monitor":
-                warning = "Sized for worker/monitor setup"
+                warning = "Sized for worker-monitor setup"
         else:
             apply = False
     

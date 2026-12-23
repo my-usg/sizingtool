@@ -28,8 +28,8 @@
 # Applicable Models Functions
 # ------------------------------------------------------------------------------------------------------
 
-# Returns 461 single valve models
-def model_461_single(inlet_p, outlet_p):
+# Returns 461 Single valve models
+def model_461_Single(inlet_p, outlet_p):
     if inlet_p <= 175 and maop <= 175:
         if outlet_p < 1:
             return "N/A"
@@ -64,8 +64,8 @@ def model_461_single(inlet_p, outlet_p):
     else:
         return "N/A"
     
-# Returns 461 double valve models
-def model_461_double(inlet_p, outlet_p):
+# Returns 461 Double valve models
+def model_461_Double(inlet_p, outlet_p):
     if inlet_p <= 175 and maop <= 175:
         if outlet_p <= 3:
             return "461-S"
@@ -504,10 +504,10 @@ def applicable(model_str, qmax, qmin, max_flow, min_flow):
 def build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp):
     rows = [
         # (body,   orifice,         K,      model_fn)
-        ('2"',  '11/16" single',   650,   model_461_single(inlet_p, outlet_p)),
-        ('2"',  '11/16" double',  1000,   model_461_double(inlet_p, outlet_p)),
-        ('2"',  '1" single',      1300,   model_461_single(inlet_p, outlet_p)),
-        ('2"',  '1" double',      2000,   model_461_double(inlet_p, outlet_p)),
+        ('2"',  '11/16" Single',   650,   model_461_Single(inlet_p, outlet_p)),
+        ('2"',  '11/16" Double',  1000,   model_461_Double(inlet_p, outlet_p)),
+        ('2"',  '1" Single',      1300,   model_461_Single(inlet_p, outlet_p)),
+        ('2"',  '1" Double',      2000,   model_461_Double(inlet_p, outlet_p)),
         ('2"',  '1-1/2"',         4270,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('2"',  '1-3/4"',         5450,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('3"',  '1-1/2"',         4270,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
@@ -547,8 +547,8 @@ def build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp):
 def build_vport_table(inlet_p, outlet_p, max_flow, min_flow, opp):
     rows = [
         # (body,   orifice,         K,      model_fn)
-        ('2"',  '1" single',      975,   model_461_single(inlet_p, outlet_p)),
-        ('2"',  '1" double',      1500,   model_461_double(inlet_p, outlet_p)),
+        ('2"',  '1" Single',      975,   model_461_Single(inlet_p, outlet_p)),
+        ('2"',  '1" Double',      1500,   model_461_Double(inlet_p, outlet_p)),
         ('2"',  '1-1/2"',         4160,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('2"',  '1-3/4"',         5260,   model_441_2(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
         ('3"',  '1-1/2"',         4160,   model_441_3(inlet_p, outlet_p, max_pressure=700, tier2_max=850)),
@@ -602,7 +602,16 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
     if opp == "Monitor" or opp == "IRV":
         monitor = True
         opp = "Monitor"
-        warning = "Sized for worker/monitor setup"
+        warning = "Sized for worker-monitor setup"
+
+        # Monitor will not work if outlet pressure > 225
+        if outlet_input > 225:
+            warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 225 psi"
+            result = None
+            match = None
+            apply = False
+            return result, match, apply, warning
+
     else:
         monitor = False
         opp = "None"
@@ -655,12 +664,12 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
         else:
             model = "441-57S"
     elif raw_model == "461-57S or 461-X57":
-        if outlet_input <= 72:
+        if outlet_input <= 80:
             model = "461-57S"
         else:
             model = "461-X57"
     elif raw_model == "441-57S or 441-X57":
-        if outlet_input <= 72:
+        if outlet_input <= 80:
             model = "441-57S"
         else:
             model = "441-X57"
@@ -698,7 +707,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
     # Seat Selection based on pressure conditions
     dp = inlet_p - outlet_p
     if maop < 575 and dp < 250:
-        if primary["orifice"] == '11/16" single' or primary["orifice"] == '1" single':
+        if primary["orifice"] == '11/16" Single' or primary["orifice"] == '1" Single':
             seat = "Poly-U Red"
         else:
             seat = "Buna-N"
@@ -838,17 +847,17 @@ def hsc_pnc461(match):
         '8" Al': '461-8-S',
     }
     orifice_map = {
-        '11/16" single': '22S',
-        '11/16" double': '22D',
-        '1" single': '20S',
-        '1" double': '20D',
+        '11/16" Single': '22S',
+        '11/16" Double': '22D',
+        '1" Single': '20S',
+        '1" Double': '20D',
         '1-1/2"': '23',
         '1-3/4"': '24',
         '2-1/8"': '25',
         '3"': '26',
         '4-1/4"': '27',
-        '1" single VP': '20VPS',
-        '1" double VP': '20VPD',
+        '1" Single VP': '20VPS',
+        '1" Double VP': '20VPD',
         '1-1/2" VP': '23VP',
         '1-3/4" VP': '24VP',
         '2-1/8" VP': '25VP',

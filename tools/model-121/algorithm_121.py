@@ -763,6 +763,8 @@ def gen_match121(result121, result122, vp, opp):
             monset = 2
         elif outlet_input <= 3:
             monset = outlet_input + 1.25
+        elif outlet_input <= 5:
+            monset = outlet_input + 1.5
         elif outlet_input <= 8:
             monset = outlet_input + 2
         else:
@@ -968,7 +970,16 @@ def run_regulator_selection121(inlet, outlet, opp):
     if opp == "Monitor" or opp == "IRV":
         opp = "Monitor"
         monitor = True
-        warning = "Sized for worker/monitor setup"
+        warning = "Sized for worker-monitor setup"
+
+        # Monitor will not work if outlet pressure > 8
+        if outlet_input > 8:
+            warning = "Cannot determine monitor setpoint when worker is set > 8 psi"
+            result = None
+            match = None
+            apply = False
+            return result, match, apply, warning
+
     else:
         opp = "None"
         monitor = False

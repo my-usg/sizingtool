@@ -576,7 +576,16 @@ def run_regulator_selectionRPC(inlet, outlet, opp):
 
     if opp == "Monitor":
         monitor = True
-        warning = "Sized for worker/monitor setup"
+        warning = "Sized for worker-monitor setup"
+
+        # Monitor will not work if outlet pressure > 32
+        if outlet_input > 32:
+            warning = "Cannot determine monitor setpoint when worker is set > 32 psi"
+            result = None
+            match = None
+            apply = False
+            return result, match, apply, warning
+
     else:
         monitor = False
         warning = None

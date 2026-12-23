@@ -418,8 +418,8 @@ def gen_match143(result, opp):
     else:
         ordered_prefixes = all_prefixes
 
-    # largest to smallest orifices
-    orifice_order143 = ['58', '12', '38', '56', '14', '36', '53', '96', '18']
+    # smallest to largest orifices
+    orifice_order143 = ['18', '96', '53', '36', '14', '56', '38', '12', '58']
 
     # IRV
     if opp == "IRV" or opp == "Partial":
