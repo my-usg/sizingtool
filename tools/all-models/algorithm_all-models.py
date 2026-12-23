@@ -3835,7 +3835,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
         model = raw_model
 
     # Body Selection
-    body = primary["body"]
+    bodysize = primary["body"]
 
     # ANSI Selection
     if model == '441-S' or model == '461-S':
@@ -3857,7 +3857,7 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
         else:
             ansi = 'ANSI600'
 
-    body = f"{body} {ansi}"
+    body = f"{bodysize} {ansi}"
 
     # Orifice Selection (append " VP" suffix when V-Port table is used)
     orifice = primary["orifice"] + (" VP" if is_vport else "")
@@ -3874,6 +3874,11 @@ def run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, vp_pr
 
     # Max Capacity
     max_capacity = primary["qmax"]
+
+    # Monitor will not work if outlet pressure > 85 for 4-6" models
+    if model == "441-57S" and monitor and (bodysize == '4"' or bodysize == '6"'):
+        warning = "Cannot determine monitor setpoint when worker is set > 85 psi for 4-6 in models"
+        return None, False, warning
 
     # Monitor Pressure Setpoint
     monset = 0
