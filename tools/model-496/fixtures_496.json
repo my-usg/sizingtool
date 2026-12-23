@@ -23,17 +23,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "1/8\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "661",
+   "failopen": "650",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.10.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -297,17 +297,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1/2\""
+     "value": "3/8\""
     },
     {
      "label": "Spring",
      "value": "Blue (6\" - 8\" wc)"
     }
    ],
-   "capacity": "1,175",
-   "failopen": "6,215",
+   "capacity": "1,000",
+   "failopen": "3,490",
    "part_numbers": [
-    "R.496-20.3/4.15.11"
+    "R.496-20.3/4.14.11"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -575,17 +575,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "1/8\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "661",
+   "failopen": "650",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.10.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -882,17 +882,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "1/8\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "661",
+   "failopen": "650",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.10.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -1157,17 +1157,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "3/8\""
+     "value": "1/8\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,614",
-   "failopen": "5,752",
+   "capacity": "657",
+   "failopen": "650",
    "part_numbers": [
-    "R.496-20.1.14.10"
+    "R.496-20.1.10.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -1433,17 +1433,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "1/4\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "1,193",
+   "failopen": "2,600",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.12.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -1709,17 +1709,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "1,064",
+   "failopen": "1,458",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -1984,17 +1984,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "1/4\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "835",
-   "failopen": "2,557",
+   "capacity": "752",
+   "failopen": "1,638",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.12.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -2264,17 +2264,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "979",
-   "failopen": "2,997",
+   "capacity": "786",
+   "failopen": "1,077",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -2544,17 +2544,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,220",
-   "failopen": "3,760",
+   "capacity": "979",
+   "failopen": "1,350",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -2824,17 +2824,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Green (6\" - 14\" wc)"
     }
    ],
-   "capacity": "1,324",
-   "failopen": "4,022",
+   "capacity": "1,066",
+   "failopen": "1,445",
    "part_numbers": [
-    "R.496-20.3/4.13.12"
+    "R.496-20.3/4.11.12"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -3100,17 +3100,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,317",
-   "failopen": "4,023",
+   "capacity": "1,056",
+   "failopen": "1,445",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -3375,17 +3375,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "1,064",
+   "failopen": "1,458",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -3650,17 +3650,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "1,064",
+   "failopen": "1,458",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -3925,17 +3925,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "1,064",
+   "failopen": "1,458",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -4201,17 +4201,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "3/16\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "1,064",
+   "failopen": "1,458",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.11.10"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -4798,17 +4798,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "5/16\""
+     "value": "1/8\""
     },
     {
      "label": "Spring",
      "value": "Red (12\" - 28\" wc)"
     }
    ],
-   "capacity": "1,325",
-   "failopen": "4,058",
+   "capacity": "661",
+   "failopen": "650",
    "part_numbers": [
-    "R.496-20.3/4.13.10"
+    "R.496-20.3/4.10.10"
    ],
    "control_line": null,
    "control_line_qty": null,

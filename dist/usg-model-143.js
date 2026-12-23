@@ -8,8 +8,8 @@
  *
  * tool:      model-143
  * version:   1.1.0
- * algorithm: sha256:8f54ecf7aa1d
- * sources:   sha256:eaa109f9dff9
+ * algorithm: sha256:33f40a7290fd
+ * sources:   sha256:ba76fc9aceab
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel143(input)  -> result object
@@ -527,7 +527,7 @@ function gen_match143(result, opp) {
   } else {
     ordered_prefixes = all_prefixes;
   }
-  orifice_order143 = ["58", "12", "38", "56", "14", "36", "53", "96", "18"];
+  orifice_order143 = ["18", "96", "53", "36", "14", "56", "38", "12", "58"];
   if ($truthy((($truthy(($t11 = ($eq(opp, "IRV"))))) ? $t11 : (($eq(opp, "Partial")))))) {
     for (const prefix of $iter(ordered_prefixes)) {
       for (const orifice of $iter(orifice_order143)) {
@@ -1045,7 +1045,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-143'] = {
     version: '1.1.0',
-    algorithm: 'sha256:8f54ecf7aa1d',
-    sources: 'sha256:eaa109f9dff9'
+    algorithm: 'sha256:33f40a7290fd',
+    sources: 'sha256:ba76fc9aceab'
   };
 })(typeof window !== 'undefined' ? window : this);

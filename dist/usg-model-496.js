@@ -8,8 +8,8 @@
  *
  * tool:      model-496
  * version:   1.1.0
- * algorithm: sha256:a7378f72fa29
- * sources:   sha256:942e8ab7b52a
+ * algorithm: sha256:d4b10a7ed4ca
+ * sources:   sha256:965f62c3f500
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel496(input)  -> result object
@@ -472,7 +472,7 @@ function gen_match496(result, model, opp) {
   } else {
     ordered_prefixes = all_prefixes;
   }
-  orifice_order496 = ["12", "38", "56", "14", "36", "18"];
+  orifice_order496 = ["18", "36", "14", "56", "38", "12"];
   if ($truthy((($truthy(($t11 = ($eq(opp, "IRV"))))) ? $t11 : (($eq(opp, "Partial")))))) {
     for (const prefix of $iter(ordered_prefixes)) {
       for (const orifice of $iter(orifice_order496)) {
@@ -997,7 +997,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-496'] = {
     version: '1.1.0',
-    algorithm: 'sha256:a7378f72fa29',
-    sources: 'sha256:942e8ab7b52a'
+    algorithm: 'sha256:d4b10a7ed4ca',
+    sources: 'sha256:965f62c3f500'
   };
 })(typeof window !== 'undefined' ? window : this);

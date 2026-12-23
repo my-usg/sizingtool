@@ -23,17 +23,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "3/4\", 10\u00b0"
+     "value": "3/8\""
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "7,500",
-   "failopen": "21,670",
+   "capacity": "4,500",
+   "failopen": "5,752",
    "part_numbers": [
-    "R.243-8-1.1-1/4SCD.INT.18.STD.12.ALU"
+    "R.243-8-1.1-1/4SCD.INT.14.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -421,17 +421,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "3/4\", 10\u00b0"
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "12,000",
-   "failopen": "35,460",
+   "capacity": "10,000",
+   "failopen": "21,670",
    "part_numbers": [
-    "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
+    "R.243-8-1.1-1/2SCD.INT.18.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -819,17 +819,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "3/4\", 10\u00b0"
     },
     {
      "label": "Spring",
      "value": "Black (2 \u2013 4.5 psi)"
     }
    ],
-   "capacity": "12,250",
-   "failopen": "35,460",
+   "capacity": "9,900",
+   "failopen": "21,670",
    "part_numbers": [
-    "R.243-8-1.1-1/2SCD.INT.20.STD.14.ALU"
+    "R.243-8-1.1-1/2SCD.INT.18.STD.14.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -1499,7 +1499,7 @@
    "selected": true,
    "errors": [],
    "warnings": [
-    "IRV curves did not work for your application, sized for worker/monitor setup"
+    "IRV curves did not work for your application, sized for worker-monitor setup"
    ],
    "message": "Regulator selected!",
    "selection": [
@@ -3198,17 +3198,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "1/2\""
     },
     {
      "label": "Spring",
      "value": "Orange (1 \u2013 2 psi)"
     }
    ],
-   "capacity": "12,125",
-   "failopen": "35,460",
+   "capacity": "7,625",
+   "failopen": "10,244",
    "part_numbers": [
-    "R.243-8-2.1-1/2SCD.INT.20.STD.13.ALU"
+    "R.243-8-2.1-1/2SCD.INT.15.STD.13.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -4405,17 +4405,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "3/4\", 10\u00b0"
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "10,895",
-   "failopen": "32,400",
+   "capacity": "9,079",
+   "failopen": "19,800",
    "part_numbers": [
-    "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
+    "R.243-8-1.1-1/2SCD.INT.18.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -4809,17 +4809,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "3/4\", 10\u00b0"
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "12,000",
-   "failopen": "35,460",
+   "capacity": "10,000",
+   "failopen": "21,670",
    "part_numbers": [
-    "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
+    "R.243-8-1.1-1/2SCD.INT.18.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -5209,17 +5209,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "3/4\", 10\u00b0"
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "12,000",
-   "failopen": "35,460",
+   "capacity": "10,000",
+   "failopen": "21,670",
    "part_numbers": [
-    "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
+    "R.243-8-1.1-1/2SCD.INT.18.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -5608,17 +5608,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "1/2\""
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "17,700",
-   "failopen": "35,460",
+   "capacity": "9,000",
+   "failopen": "10,244",
    "part_numbers": [
-    "R.243-8-1.2SCD.INT.20.STD.12.ALU"
+    "R.243-8-1.2SCD.INT.15.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -6807,17 +6807,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "1\", 30\u00b0"
+     "value": "3/4\", 10\u00b0"
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "12,000",
-   "failopen": "35,460",
+   "capacity": "10,000",
+   "failopen": "21,670",
    "part_numbers": [
-    "R.243-8-1.1-1/2SCD.INT.20.STD.12.ALU"
+    "R.243-8-1.1-1/2SCD.INT.18.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,
@@ -7652,17 +7652,17 @@
     },
     {
      "label": "Orifice Size",
-     "value": "3/4\", 10\u00b0"
+     "value": "3/8\""
     },
     {
      "label": "Spring",
      "value": "Green (12\" \u2013 28\" wc)"
     }
    ],
-   "capacity": "7,500",
-   "failopen": "21,670",
+   "capacity": "4,500",
+   "failopen": "5,752",
    "part_numbers": [
-    "R.243-8-1.1-1/4SCD.INT.18.STD.12.ALU"
+    "R.243-8-1.1-1/4SCD.INT.14.STD.12.ALU"
    ],
    "control_line": null,
    "control_line_qty": null,

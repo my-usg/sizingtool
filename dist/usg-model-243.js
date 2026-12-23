@@ -8,8 +8,8 @@
  *
  * tool:      model-243
  * version:   1.1.0
- * algorithm: sha256:663e1cd15dc0
- * sources:   sha256:b2b3f635a71c
+ * algorithm: sha256:0774cfcb227c
+ * sources:   sha256:6cb133864d5d
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel243(input)  -> result object
@@ -606,7 +606,7 @@ function gen_match243(result, opp) {
   if ($truthy(is_hp_data)) {
     model_labels243 = new Map([["R243HP1Q", "243-8HP"], ["R243HP1H", "243-8HP"], ["R243HP20", "243-8HP"]]);
     body_labels243 = new Map([["R243HP1Q", "1-1/4\""], ["R243HP1H", "1-1/2\""], ["R243HP02", "2\""]]);
-    orifice_order = ["1030", "3410", "1210", "3810", "1410"];
+    orifice_order = ["1410", "3810", "1210", "3410", "1030"];
     hp_pipe_priority = new Map([["1-1/4\"", "R243HP1Q"], ["1-1/2\"", "R243HP1H"], ["2\"", "R243HP02"]]);
     all_prefixes = $list($keys(body_labels243));
     prioritized = $dget(hp_pipe_priority, pipesize_input, null);
@@ -618,7 +618,7 @@ function gen_match243(result, opp) {
   } else {
     model_labels243 = new Map([["R243081Q", "243-8"], ["R243081H", "243-8"], ["R2430802", "243-8"], ["R243121Q", "243-12"], ["R243121H", "243-12"], ["R2431202", "243-12"], ["R24312EX", "243-12-1 with External Control Line"]]);
     body_labels243 = new Map([["R243081Q", "1-1/4\""], ["R243081H", "1-1/2\""], ["R2430802", "2\""], ["R243121Q", "1-1/4\""], ["R243121H", "1-1/2\""], ["R2431202", "2\""], ["R24312EX", "2\""]]);
-    orifice_order = ["1Q10", "1010", "1Q30", "1030", "3430", "3410", "1210", "3810", "1410", "2710"];
+    orifice_order = ["1410", "3810", "1210", "3410", "3430", "1010", "1030", "1Q10", "1Q30", "2710"];
     std_pipe_priority = new Map([["1-1/4\"", ["R243081Q", "R243121Q"]], ["1-1/2\"", ["R243081H", "R243121H"]], ["2\"", ["R2430802", "R2431202"]]]);
     all_prefixes = $list($keys(body_labels243));
     priority_list = $dget(std_pipe_priority, pipesize_input, []);
@@ -635,11 +635,7 @@ function gen_match243(result, opp) {
         if ($truthy(((outlet_input <= 5)))) {
           monset = $add(outlet_input, 2);
         } else {
-          if ($truthy(((outlet_input <= 7)))) {
-            monset = $add(outlet_input, 3);
-          } else {
-            monset = 10;
-          }
+          monset = 10;
         }
       }
     }
@@ -728,7 +724,7 @@ function run_regulator_selection243(inlet, outlet, opp) {
   warning = null;
   hp_warning = null;
   if ($truthy((($truthy(($t25 = ((outlet_input >= 2))))) ? (($eq(opp, "IRV"))) : $t25))) {
-    hp_warning = "IRV cannot be sized >= 2 psi, sized for worker/monitor setup";
+    hp_warning = "IRV cannot be sized >= 2 psi, sized for worker-monitor setup";
     opp = "Monitor";
   }
   if ($truthy(((outlet_input <= 3)))) {
@@ -761,6 +757,13 @@ function run_regulator_selection243(inlet, outlet, opp) {
       if ($truthy(((outlet_input > 3)))) {
         data_used243 = hpdata243;
       }
+      if ($truthy(((outlet_input > 8)))) {
+        warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 8 psi";
+        result = null;
+        match = null;
+        apply = false;
+        return [result, match, apply, warning];
+      }
       result = interpolate_capacity(data_used243, inlet, outlet, true, false);
       if ($truthy(((typeof (result) === 'string')))) {
         warning = result;
@@ -772,13 +775,20 @@ function run_regulator_selection243(inlet, outlet, opp) {
       match = gen_match243(result, "Monitor");
       if ($truthy(match)) {
         apply = true;
-        warning = "IRV curves did not work for your application, sized for worker/monitor setup";
+        warning = "IRV curves did not work for your application, sized for worker-monitor setup";
       } else {
         apply = false;
       }
     }
   } else {
     if ($truthy(($eq(opp, "Monitor")))) {
+      if ($truthy(((outlet_input > 8)))) {
+        warning = "Cannot determine monitor setpoint when worker is set > 8 psi";
+        result = null;
+        match = null;
+        apply = false;
+        return [result, match, apply, warning];
+      }
       result = interpolate_capacity(data_used243, inlet, outlet, true, false);
       if ($truthy(((typeof (result) === 'string')))) {
         warning = result;
@@ -794,7 +804,7 @@ function run_regulator_selection243(inlet, outlet, opp) {
         if ($truthy(((!$eq(hp_warning, null))))) {
           warning = hp_warning;
         } else {
-          warning = "Sized for worker/monitor setup";
+          warning = "Sized for worker-monitor setup";
         }
       }
     } else {
@@ -1380,7 +1390,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-243'] = {
     version: '1.1.0',
-    algorithm: 'sha256:663e1cd15dc0',
-    sources: 'sha256:b2b3f635a71c'
+    algorithm: 'sha256:0774cfcb227c',
+    sources: 'sha256:6cb133864d5d'
   };
 })(typeof window !== 'undefined' ? window : this);

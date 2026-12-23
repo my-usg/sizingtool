@@ -8,8 +8,8 @@
  *
  * tool:      model-046
  * version:   1.1.0
- * algorithm: sha256:6a9966150f15
- * sources:   sha256:daaa5280a461
+ * algorithm: sha256:eb5541651495
+ * sources:   sha256:8ff31e335984
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel046(input)  -> result object
@@ -547,7 +547,7 @@ function gen_match046(result, opp) {
   } else {
     ordered_irv_prefixes = all_irv_prefixes;
   }
-  orifice_order = ["12", "38", "56", "14", "36", "18"];
+  orifice_order = ["18", "36", "14", "56", "38", "12"];
   diff = (inlet_input - outlet_input);
   seat = "Poly-U Tan";
   if ($truthy((($truthy(($t11 = ((maop < 600))))) ? (((diff < 400))) : $t11))) {
@@ -631,6 +631,13 @@ function run_regulator_selection046(inlet, outlet, opp) {
       apply = true;
       warning = "Sized with IRV";
     } else {
+      if ($truthy(((outlet_input > 191)))) {
+        warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 191 psi";
+        result = null;
+        match = null;
+        apply = false;
+        return [result, match, apply, warning];
+      }
       result = interpolate_capacity(data046, inlet, outlet, true, false);
       if ($truthy(((typeof (result) === 'string')))) {
         warning = result;
@@ -642,13 +649,20 @@ function run_regulator_selection046(inlet, outlet, opp) {
       match = gen_match046(result, "Monitor");
       if ($truthy(match)) {
         apply = true;
-        warning = "IRV curves did not work for your application, sized for worker/monitor setup";
+        warning = "IRV curves did not work for your application, sized for worker-monitor setup";
       } else {
         apply = false;
       }
     }
   } else {
     if ($truthy(($eq(opp, "Monitor")))) {
+      if ($truthy(((outlet_input > 191)))) {
+        warning = "Cannot determine monitor setpoint when worker is set > 191 psi";
+        result = null;
+        match = null;
+        apply = false;
+        return [result, match, apply, warning];
+      }
       result = interpolate_capacity(data046, inlet, outlet, true, false);
     } else {
       result = interpolate_capacity(data046, inlet, outlet, false, false);
@@ -664,7 +678,7 @@ function run_regulator_selection046(inlet, outlet, opp) {
     if ($truthy(match)) {
       apply = true;
       if ($truthy(($eq(opp, "Monitor")))) {
-        warning = "Sized for worker/monitor setup";
+        warning = "Sized for worker-monitor setup";
       }
     } else {
       apply = false;
@@ -1196,7 +1210,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-046'] = {
     version: '1.1.0',
-    algorithm: 'sha256:6a9966150f15',
-    sources: 'sha256:daaa5280a461'
+    algorithm: 'sha256:eb5541651495',
+    sources: 'sha256:8ff31e335984'
   };
 })(typeof window !== 'undefined' ? window : this);

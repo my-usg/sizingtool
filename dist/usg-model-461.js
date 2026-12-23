@@ -8,8 +8,8 @@
  *
  * tool:      model-461
  * version:   1.1.0
- * algorithm: sha256:6d96e46e3760
- * sources:   sha256:bd890d3cfd23
+ * algorithm: sha256:216036c49f40
+ * sources:   sha256:c85867faeb44
  *
  * Adds to the shared namespace:
  *   USGSizing.sizeModel461(input)  -> result object
@@ -215,7 +215,7 @@ var $printBuf = [];
 function $print(args) { $printBuf.push(args.map($str).join(' ')); }
 
 var Patm, flow_rate, gastypemult, inlet_input, maop, min_flow, opp_type, outlet_input, oversize_percent, oversizeby, pload;
-function model_461_single(inlet_p, outlet_p) {
+function model_461_Single(inlet_p, outlet_p) {
   let $t1, $t2, $t3, $t4;
   if ($truthy((($truthy(($t1 = ((inlet_p <= 175))))) ? (((maop <= 175))) : $t1))) {
     if ($truthy(((outlet_p < 1)))) {
@@ -275,7 +275,7 @@ function model_461_single(inlet_p, outlet_p) {
     }
   }
 }
-function model_461_double(inlet_p, outlet_p) {
+function model_461_Double(inlet_p, outlet_p) {
   let $t5, $t6, $t7, $t8;
   if ($truthy((($truthy(($t5 = ((inlet_p <= 175))))) ? (((maop <= 175))) : $t5))) {
     if ($truthy(((outlet_p <= 3)))) {
@@ -735,7 +735,7 @@ function applicable(model_str, qmax, qmin, max_flow, min_flow) {
 }
 function build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp) {
   let K, body, model, monitor, orifice, qmax, qmin, rows, table, yn, $t31;
-  rows = [["2\"", "11/16\" single", 650, model_461_single(inlet_p, outlet_p)], ["2\"", "11/16\" double", 1000, model_461_double(inlet_p, outlet_p)], ["2\"", "1\" single", 1300, model_461_single(inlet_p, outlet_p)], ["2\"", "1\" double", 2000, model_461_double(inlet_p, outlet_p)], ["2\"", "1-1/2\"", 4270, model_441_2(inlet_p, outlet_p, 700, 850)], ["2\"", "1-3/4\"", 5450, model_441_2(inlet_p, outlet_p, 700, 850)], ["3\"", "1-1/2\"", 4270, model_441_3(inlet_p, outlet_p, 700, 850)], ["3\"", "1-3/4\"", 6630, model_441_3(inlet_p, outlet_p, 700, 575)], ["3\"", "2-1/8\"", 8880, model_441_3(inlet_p, outlet_p, 500, 400)], ["4\"", "1-3/4\"", 5420, model_441_4(inlet_p, outlet_p, 700)], ["4\"", "2-1/8\"", 8880, model_441_4(inlet_p, outlet_p, 500)], ["4\"", "3\"", 17740, model_441_4(inlet_p, outlet_p, 300)], ["6\"", "2-1/8\"", 8880, model_441_6(inlet_p, outlet_p, 500)], ["6\"", "3\"", 18500, model_441_6(inlet_p, outlet_p, 300)], ["6\"", "4-1/4\"", 33000, model_441_6(inlet_p, outlet_p, 150)]];
+  rows = [["2\"", "11/16\" Single", 650, model_461_Single(inlet_p, outlet_p)], ["2\"", "11/16\" Double", 1000, model_461_Double(inlet_p, outlet_p)], ["2\"", "1\" Single", 1300, model_461_Single(inlet_p, outlet_p)], ["2\"", "1\" Double", 2000, model_461_Double(inlet_p, outlet_p)], ["2\"", "1-1/2\"", 4270, model_441_2(inlet_p, outlet_p, 700, 850)], ["2\"", "1-3/4\"", 5450, model_441_2(inlet_p, outlet_p, 700, 850)], ["3\"", "1-1/2\"", 4270, model_441_3(inlet_p, outlet_p, 700, 850)], ["3\"", "1-3/4\"", 6630, model_441_3(inlet_p, outlet_p, 700, 575)], ["3\"", "2-1/8\"", 8880, model_441_3(inlet_p, outlet_p, 500, 400)], ["4\"", "1-3/4\"", 5420, model_441_4(inlet_p, outlet_p, 700)], ["4\"", "2-1/8\"", 8880, model_441_4(inlet_p, outlet_p, 500)], ["4\"", "3\"", 17740, model_441_4(inlet_p, outlet_p, 300)], ["6\"", "2-1/8\"", 8880, model_441_6(inlet_p, outlet_p, 500)], ["6\"", "3\"", 18500, model_441_6(inlet_p, outlet_p, 300)], ["6\"", "4-1/4\"", 33000, model_441_6(inlet_p, outlet_p, 150)]];
   if ($truthy((($truthy(($t31 = ($eq(opp, "Monitor"))))) ? $t31 : (($eq(opp, "IRV")))))) {
     monitor = true;
     opp = "Monitor";
@@ -754,7 +754,7 @@ function build_standard_table(inlet_p, outlet_p, max_flow, min_flow, opp) {
 }
 function build_vport_table(inlet_p, outlet_p, max_flow, min_flow, opp) {
   let K, body, model, monitor, orifice, qmax, qmin, rows, table, yn, $t32;
-  rows = [["2\"", "1\" single", 975, model_461_single(inlet_p, outlet_p)], ["2\"", "1\" double", 1500, model_461_double(inlet_p, outlet_p)], ["2\"", "1-1/2\"", 4160, model_441_2(inlet_p, outlet_p, 700, 850)], ["2\"", "1-3/4\"", 5260, model_441_2(inlet_p, outlet_p, 700, 850)], ["3\"", "1-1/2\"", 4160, model_441_3(inlet_p, outlet_p, 700, 850)], ["3\"", "1-3/4\"", 6390, model_441_3(inlet_p, outlet_p, 700, 575)], ["3\"", "2-1/8\"", 8440, model_441_3(inlet_p, outlet_p, 500, 400)], ["4\"", "1-3/4\"", 5260, model_441_4(inlet_p, outlet_p, 700)], ["4\"", "2-1/8\"", 8440, model_441_4(inlet_p, outlet_p, 500)], ["4\"", "3\"", 13850, model_441_4(inlet_p, outlet_p, 300)], ["6\"", "2-1/8\"", 8440, model_441_6(inlet_p, outlet_p, 500)], ["6\"", "3\"", 14430, model_441_6(inlet_p, outlet_p, 300)], ["6\"", "4-1/4\"", 25500, model_441_6(inlet_p, outlet_p, 150)]];
+  rows = [["2\"", "1\" Single", 975, model_461_Single(inlet_p, outlet_p)], ["2\"", "1\" Double", 1500, model_461_Double(inlet_p, outlet_p)], ["2\"", "1-1/2\"", 4160, model_441_2(inlet_p, outlet_p, 700, 850)], ["2\"", "1-3/4\"", 5260, model_441_2(inlet_p, outlet_p, 700, 850)], ["3\"", "1-1/2\"", 4160, model_441_3(inlet_p, outlet_p, 700, 850)], ["3\"", "1-3/4\"", 6390, model_441_3(inlet_p, outlet_p, 700, 575)], ["3\"", "2-1/8\"", 8440, model_441_3(inlet_p, outlet_p, 500, 400)], ["4\"", "1-3/4\"", 5260, model_441_4(inlet_p, outlet_p, 700)], ["4\"", "2-1/8\"", 8440, model_441_4(inlet_p, outlet_p, 500)], ["4\"", "3\"", 13850, model_441_4(inlet_p, outlet_p, 300)], ["6\"", "2-1/8\"", 8440, model_441_6(inlet_p, outlet_p, 500)], ["6\"", "3\"", 14430, model_441_6(inlet_p, outlet_p, 300)], ["6\"", "4-1/4\"", 25500, model_441_6(inlet_p, outlet_p, 150)]];
   if ($truthy((($truthy(($t32 = ($eq(opp, "Monitor"))))) ? $t32 : (($eq(opp, "IRV")))))) {
     monitor = true;
     opp = "Monitor";
@@ -785,7 +785,11 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
   if ($truthy((($truthy(($t33 = ($eq(opp, "Monitor"))))) ? $t33 : (($eq(opp, "IRV")))))) {
     monitor = true;
     opp = "Monitor";
-    warning = "Sized for worker/monitor setup";
+    warning = "Sized for worker-monitor setup";
+    if ($truthy(((outlet_input > 225)))) {
+      warning = "IRV curves did not work for your application and cannot determine monitor setpoint when worker is set > 225 psi";
+      return [null, false, warning];
+    }
   } else {
     monitor = false;
     opp = "None";
@@ -824,14 +828,14 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
       }
     } else {
       if ($truthy(($eq(raw_model, "461-57S or 461-X57")))) {
-        if ($truthy(((outlet_input <= 72)))) {
+        if ($truthy(((outlet_input <= 80)))) {
           model = "461-57S";
         } else {
           model = "461-X57";
         }
       } else {
         if ($truthy(($eq(raw_model, "441-57S or 441-X57")))) {
-          if ($truthy(((outlet_input <= 72)))) {
+          if ($truthy(((outlet_input <= 80)))) {
             model = "441-57S";
           } else {
             model = "441-X57";
@@ -876,7 +880,7 @@ function run_regulator_selection461(inlet_p, outlet_p, max_flow, min_flow, opp, 
   orifice = $add($get(primary, "orifice"), ($truthy(is_vport) ? (" VP") : ("")));
   dp = (inlet_p - outlet_p);
   if ($truthy((($truthy(($t36 = ((maop < 575))))) ? (((dp < 250))) : $t36))) {
-    if ($truthy((($truthy(($t37 = ($eq($get(primary, "orifice"), "11/16\" single"))))) ? $t37 : (($eq($get(primary, "orifice"), "1\" single")))))) {
+    if ($truthy((($truthy(($t37 = ($eq($get(primary, "orifice"), "11/16\" Single"))))) ? $t37 : (($eq($get(primary, "orifice"), "1\" Single")))))) {
       seat = "Poly-U Red";
     } else {
       seat = "Buna-N";
@@ -1003,7 +1007,7 @@ function hsc_pnc461(match) {
   let body, body_map, diap, diap_map, end, model, mon_spring, opp, orifice, orifice_map, output, seat, spring, spring_map, $t43, $t44, $t45, $t46, $t47, $t48, $t49, $t50;
   body_map = new Map([["2\" ANSI125", "2FLG125"], ["2\" ANSI250", "2FLG250"], ["2\" ANSI300", "2FLG300"], ["2\" ANSI600", "2FLG600"], ["3\" ANSI125", "3FLG125"], ["3\" ANSI250", "3FLG250"], ["3\" ANSI300", "3FLG300"], ["3\" ANSI600", "3FLG600"], ["4\" ANSI125", "4FLG125"], ["4\" ANSI250", "4FLG250"], ["4\" ANSI300", "4FLG300"], ["6\" ANSI125", "6FLG125"], ["6\" ANSI250", "6FLG250"]]);
   diap_map = new Map([["10\"", "10"], ["12\"", "12"], ["14\"", "14"], ["16\"", "16"], ["18\"", "18"], ["20\"", "20"], ["12\" CI", "461S-12"], ["12\" Al", "461-12-S"], ["8\" Al", "461-8-S"]]);
-  orifice_map = new Map([["11/16\" single", "22S"], ["11/16\" double", "22D"], ["1\" single", "20S"], ["1\" double", "20D"], ["1-1/2\"", "23"], ["1-3/4\"", "24"], ["2-1/8\"", "25"], ["3\"", "26"], ["4-1/4\"", "27"], ["1\" single VP", "20VPS"], ["1\" double VP", "20VPD"], ["1-1/2\" VP", "23VP"], ["1-3/4\" VP", "24VP"], ["2-1/8\" VP", "25VP"], ["3\" VP", "26VP"], ["4-1/4\" VP", "27VP"]]);
+  orifice_map = new Map([["11/16\" Single", "22S"], ["11/16\" Double", "22D"], ["1\" Single", "20S"], ["1\" Double", "20D"], ["1-1/2\"", "23"], ["1-3/4\"", "24"], ["2-1/8\"", "25"], ["3\"", "26"], ["4-1/4\"", "27"], ["1\" Single VP", "20VPS"], ["1\" Double VP", "20VPD"], ["1-1/2\" VP", "23VP"], ["1-3/4\" VP", "24VP"], ["2-1/8\" VP", "25VP"], ["3\" VP", "26VP"], ["4-1/4\" VP", "27VP"]]);
   spring_map = new Map([["Aluminum", "24"], ["Green", "12"], ["Yellow", "23"], ["Gray", "27"], ["Blue", "11"], ["Red", "10"], ["Orange", "13"], ["Black", "14"], ["Cadmium", "15"], ["Cadmium + White", "21"], ["Brown", "22"], ["Brown + White", "31"]]);
   model = $get(match, "model");
   body = $dget(body_map, $get(match, "body"), null);
@@ -1532,7 +1536,7 @@ function sizeTool(rawInput) {
   ns.versions = ns.versions || {};
   ns.versions['model-461'] = {
     version: '1.1.0',
-    algorithm: 'sha256:6d96e46e3760',
-    sources: 'sha256:bd890d3cfd23'
+    algorithm: 'sha256:216036c49f40',
+    sources: 'sha256:c85867faeb44'
   };
 })(typeof window !== 'undefined' ? window : this);
